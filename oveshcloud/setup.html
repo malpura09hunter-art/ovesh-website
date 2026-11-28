@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#080b12">
+<title>Set up your workspace — OV CLOUD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f7f8fb;--muted:#a2a9b7;--line:rgba(255,255,255,.12);--blue:#83aaff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"DM Sans",system-ui,sans-serif;background:#080b12;color:var(--ink)}
+body{min-height:100vh}
+button,input{font:inherit}
+.shell{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 17% 16%,rgba(53,91,157,.25),transparent 36%),radial-gradient(ellipse at 90% 86%,rgba(37,65,115,.19),transparent 34%),#080b12}
+.shell:before,.shell:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(164,192,255,.1);border-radius:50%;width:680px;height:680px;top:-390px;left:-270px;box-shadow:0 0 0 46px rgba(164,192,255,.025),0 0 0 92px rgba(164,192,255,.018)}
+.shell:after{width:520px;height:520px;top:auto;left:auto;right:-330px;bottom:-350px}
+.top{width:min(1180px,100%);margin:auto;padding:34px 34px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:#fff}
+.mark{width:42px;height:42px;border:1px solid rgba(190,211,255,.38);border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#202c43,#0c111b);box-shadow:inset 0 1px 0 #ffffff25,0 8px 24px #0005;font:800 15px Manrope;letter-spacing:-1px}
+.brand-name{font:700 14px Manrope;letter-spacing:.17em}
+.brand-sub{display:block;margin-top:4px;font:10px "DM Sans";letter-spacing:.12em;color:#929bad}
+.secure{display:flex;align-items:center;gap:9px;color:#b7c0d0;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.secure i{width:7px;height:7px;border-radius:50%;background:#7ed6b0;box-shadow:0 0 12px #7ed6b088}
+.main{width:min(1080px,100%);min-height:calc(100vh - 110px);margin:auto;padding:42px 34px 80px;display:grid;grid-template-columns:1fr minmax(390px,480px);align-items:center;gap:clamp(45px,8vw,110px)}
+.intro{max-width:470px}
+.kicker{display:flex;align-items:center;gap:12px;color:#9eabc0;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.kicker:before{content:"";width:30px;height:1px;background:#7899d2}
+.intro h1{margin:24px 0 18px;font:600 clamp(42px,5.5vw,68px)/1.03 Manrope;letter-spacing:-.065em}
+.intro h1 span{color:#9fbaf0}
+.intro p{max-width:400px;margin:0;color:#aeb6c5;font-size:15px;line-height:1.85}
+.benefit{display:flex;align-items:center;gap:16px;margin-top:48px;padding-top:25px;border-top:1px solid var(--line);max-width:390px}
+.benefit-icon{width:42px;height:42px;border:1px solid #ffffff20;border-radius:12px;display:grid;place-items:center;color:#a9c4ff;background:#ffffff08}
+.benefit-icon svg{width:20px;height:20px}
+.benefit strong{display:block;font:600 12px Manrope;color:#edf1f8}
+.benefit small{display:block;margin-top:5px;color:#8993a4;font-size:11px}
+.card{position:relative;padding:38px;border:1px solid rgba(220,229,248,.16);border-radius:22px;background:linear-gradient(145deg,rgba(28,35,49,.92),rgba(13,18,28,.96));box-shadow:0 32px 100px #0008,inset 0 1px 0 #ffffff16;overflow:hidden}
+.card:before{content:"";position:absolute;left:20%;right:20%;top:0;height:1px;background:linear-gradient(90deg,transparent,#9bbaff,transparent);box-shadow:0 0 18px #7ea8ff88}
+.card-label{color:#92a0b5;font-size:10px;letter-spacing:.19em;font-weight:600}
+.card h2{margin:16px 0 9px;font:650 31px/1.15 Manrope;letter-spacing:-.045em}
+.card-copy{margin:0 0 26px;color:#aeb6c4;font-size:13px;line-height:1.7}
+.email-box{display:flex;align-items:center;gap:11px;padding:13px 14px;border:1px solid rgba(178,199,239,.18);border-radius:12px;background:#080d17aa;margin-bottom:23px;min-width:0}
+.email-icon{width:31px;height:31px;flex:none;border-radius:9px;background:#ffffff0c;display:grid;place-items:center;color:#9bbaff}
+.email-icon svg{width:16px;height:16px}
+.email-meta{min-width:0}
+.email-meta small{display:block;color:#8994a7;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.email-meta strong{display:block;margin-top:4px;color:#e9edf5;font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.field-label{display:block;margin:17px 0 8px;color:#c8cfdb;font-size:11px;font-weight:600}
+.input-wrap{position:relative}
+.input-wrap input{width:100%;height:52px;padding:0 48px 0 15px;border:1px solid rgba(190,205,232,.2);border-radius:11px;background:#080d17b8;color:#fff;outline:none;font-size:13px;transition:border-color .2s,box-shadow .2s}
+.input-wrap input::placeholder{color:#667184}
+.input-wrap input:focus{border-color:#86aaff;box-shadow:0 0 0 3px #86aaff20}
+.reveal{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#aab6ca;padding:8px;cursor:pointer;font-size:11px}
+.hint{margin:8px 0 0;color:#8792a5;font-size:10px;line-height:1.6}
+.primary{width:100%;height:55px;margin-top:24px;border:1px solid #a9c4ff55;border-radius:11px;background:linear-gradient(105deg,#dce7ff,#a9c5ff 55%,#89adf4);color:#111827;font:700 12px Manrope;letter-spacing:.035em;cursor:pointer;box-shadow:0 12px 30px #5c86d52b,inset 0 1px 0 #ffffffb0;transition:transform .2s,filter .2s}
+.primary:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.primary:disabled{opacity:.55;cursor:wait;transform:none}
+.status{display:none;margin-top:16px;padding:12px 13px;border:1px solid #ffffff20;border-radius:10px;background:#090f1b;color:#cbd6e8;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+.status.show{display:block}.status.error{border-color:#a75b68;background:#28151c;color:#ffdce2}
+.foot{margin-top:24px;text-align:center;color:#737f92;font-size:10px;line-height:1.7}
+.foot a{color:#a9bde4;text-decoration:none}
+.hidden{display:none!important}
+.loading{display:none;position:absolute;inset:0;background:#0a0f19ed;z-index:3;align-items:center;justify-content:center;flex-direction:column;gap:13px;color:#cbd7eb;font-size:12px}
+.loading.show{display:flex}
+.spinner{width:25px;height:25px;border:2px solid #ffffff25;border-top-color:#a9c5ff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:850px){.main{grid-template-columns:1fr;max-width:560px;gap:34px;padding-top:24px}.intro{max-width:100%}.intro h1{font-size:48px}.intro p{max-width:450px}.benefit{margin-top:24px}.card{padding:30px}}
+@media(max-width:520px){.top{padding:22px 20px}.main{padding:28px 18px 55px}.secure{font-size:9px}.intro h1{font-size:42px}.intro p{font-size:13px}.card{padding:26px 21px;border-radius:18px}.card h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+<a class="brand" href="/client-login.html" aria-label="OV CLOUD">
+<span class="mark">OV</span><span><span class="brand-name">OV CLOUD</span><span class="brand-sub">PRIVATE CLIENT WORKSPACE</span></span>
+</a>
+<div class="secure"><i></i> Secure invitation</div>
+</header>
+<main class="main">
+<section class="intro">
+<div class="kicker">Your workspace is ready</div>
+<h1>A more private<br>way to <span>work.</span></h1>
+<p>Your dedicated OV CLOUD workspace is ready. Create your password to securely access your files, projects and shared work.</p>
+<div class="benefit">
+<span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 20 5.5V12c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V5.5L12 2Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
+<span><strong>Private by design</strong><small>Secure access to your own client workspace.</small></span>
+</div>
+</section>
+<section class="card" aria-labelledby="setupTitle">
+<div class="loading" id="loading"><span class="spinner"></span><span>Securing your workspace…</span></div>
+<div class="card-label">OV CLOUD · ACCOUNT ACTIVATION</div>
+<h2 id="setupTitle">Create your password.</h2>
+<p class="card-copy">One final step before you enter your private workspace.</p>
+<div class="email-box">
+<span class="email-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+<span class="email-meta"><small>Invitation sent to</small><strong id="invitedEmail">Verifying invitation…</strong></span>
+</div>
+<form id="setupForm" novalidate>
+<label class="field-label" for="newPassword">Create password</label>
+<div class="input-wrap"><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required><button class="reveal" type="button" data-target="newPassword">Show</button></div>
+<label class="field-label" for="confirmPassword">Confirm password</label>
+<div class="input-wrap"><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter your password again" minlength="8" required><button class="reveal" type="button" data-target="confirmPassword">Show</button></div>
+<p class="hint">Use at least 8 characters, including a letter and a number.</p>
+<button class="primary" id="submitBtn" type="submit">CREATE PASSWORD &amp; ENTER WORKSPACE&nbsp; →</button>
+</form>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="foot">By continuing, you accept the OV CLOUD <a href="/privacy-policy.html">Privacy Policy</a>.<br>Ovesh Malpura Cyber Labs</div>
+</section>
+</main>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="/firebase-config.js"></script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),code=params.get('oobCode'),mode=params.get('mode');
+ let invitedEmail='';
+ function show(text,error){$('status').textContent=text;$('status').className='status show'+(error?' error':'')}
+ function lock(on){$('loading').classList.toggle('show',on);$('submitBtn').disabled=on}
+ async function boot(){
+  if(mode!=='invite'||!code){$('invitedEmail').textContent='Invitation link unavailable';$('setupForm').classList.add('hidden');show('This invitation link is incomplete. Ask the workspace owner to send you a new invitation.',true);return}
+  try{invitedEmail=await auth.verifyPasswordResetCode(code);$('invitedEmail').textContent=invitedEmail;$('newPassword').focus()}
+  catch(e){$('invitedEmail').textContent='Invitation could not be verified';$('setupForm').classList.add('hidden');show('This invitation may have expired or already been used. Ask the workspace owner to send a fresh invitation.',true)}
+ }
+ document.querySelectorAll('.reveal').forEach(button=>button.addEventListener('click',()=>{const field=$(button.dataset.target),visible=field.type==='password';field.type=visible?'text':'password';button.textContent=visible?'Hide':'Show'}));
+ $('setupForm').addEventListener('submit',async event=>{
+  event.preventDefault();const password=$('newPassword').value,confirmation=$('confirmPassword').value;
+  if(password.length<8||!/[A-Za-z]/.test(password)||!/[0-9]/.test(password)){show('Choose a password with at least 8 characters, including a letter and a number.',true);return}
+  if(password!==confirmation){show('The passwords do not match. Please check and try again.',true);$('confirmPassword').focus();return}
+  lock(true);
+  try{
+   await auth.confirmPasswordReset(code,password);
+   show('Your password is set. Signing you in securely…',false);
+   await auth.signInWithEmailAndPassword(invitedEmail,password);
+   location.replace('/client-cloud.html');
+  }catch(e){
+   console.error('OV CLOUD invitation activation failed:',e.code||'unknown');
+   const messages={'auth/expired-action-code':'This invitation has expired. Ask the workspace owner to send a new one.','auth/invalid-action-code':'This invitation has already been used or is no longer valid. Ask the workspace owner for a fresh invitation.','auth/weak-password':'Choose a stronger password with at least 8 characters.','auth/network-request-failed':'Connection interrupted. Check your internet and try again.'};
+   show(messages[e.code]||'We could not complete setup. Please try again or request a new invitation.',true);lock(false);
+  }
+ });
+ boot();
+})();
+</script>
+</body>
+</html>
