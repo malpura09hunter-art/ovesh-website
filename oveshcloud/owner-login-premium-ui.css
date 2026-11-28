@@ -114,3 +114,48 @@
   #loginView .login-panel h2{margin-top:24px}
 }
 /* Intentionally untouched: #spring-choreography, orbital canvas, and animation scripts. */
+
+/* Quiet, confident typography for the owner sign-in panel. */
+#loginView .login-panel h2{
+  margin:30px 0 9px;
+  color:#f4f6fb;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:clamp(27px,2.2vw,30px);
+  font-weight:560;
+  line-height:1.16;
+  letter-spacing:-.045em;
+  text-shadow:none;
+}
+#loginView .login-panel>.muted{
+  margin:0 0 29px;
+  color:rgba(193,202,218,.72);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:13px;
+  font-weight:400;
+  line-height:1.55;
+  letter-spacing:-.01em;
+}
+#loginView .login-panel label{
+  color:rgba(190,201,219,.76);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.16em;
+}
+#loginView .login-panel input{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:13px;
+  letter-spacing:0;
+}
+#loginView .login-panel #loginBtn{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:10px;
+  font-weight:650;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+#loginView #clientLoginBtn{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-weight:550;
+  letter-spacing:.12em;
+}
