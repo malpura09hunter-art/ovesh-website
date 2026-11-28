@@ -1,0 +1,126 @@
+/* OV CLOUD owner login — visual-only refinement.
+   Scoped to #loginView. No auth markup, handlers, or spring choreography are changed. */
+#loginView {
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(93, 122, 255, .20), transparent 38%),
+    radial-gradient(ellipse at 82% 78%, rgba(62, 198, 226, .12), transparent 34%),
+    linear-gradient(145deg, #05070d 0%, #080d17 52%, #04070d 100%) !important;
+}
+#loginView .login-layout {
+  max-width: 1500px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(370px, 470px);
+  gap: clamp(42px, 7vw, 108px);
+}
+#loginView .brand-stage {
+  min-height: 650px;
+  padding: clamp(10px, 2vw, 28px) 0;
+}
+#loginView .eyebrow {
+  width: fit-content;
+  padding: 10px 14px;
+  border: 1px solid rgba(176, 199, 255, .14);
+  border-radius: 999px;
+  background: rgba(13, 22, 39, .46);
+  box-shadow: inset 0 1px rgba(255,255,255,.04);
+}
+#loginView .brand-stage h1 {
+  text-shadow: 0 12px 55px rgba(119, 151, 255, .12);
+}
+#loginView .brand-stage > p {
+  max-width: 540px;
+  color: rgba(205, 216, 235, .74);
+}
+#loginView .system-line {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 11px 14px;
+  border: 1px solid rgba(114, 230, 161, .13);
+  border-radius: 999px;
+  background: rgba(9, 20, 20, .42);
+}
+#loginView .login-panel {
+  width: 100%;
+  padding: clamp(30px, 3.2vw, 42px);
+  border-radius: 30px;
+  border-color: rgba(196, 213, 255, .17);
+  background:
+    linear-gradient(145deg, rgba(24, 33, 51, .94), rgba(8, 13, 23, .94));
+  box-shadow:
+    0 38px 110px rgba(0, 0, 0, .48),
+    0 0 70px rgba(91, 125, 255, .075),
+    inset 0 1px 0 rgba(255,255,255,.075);
+}
+#loginView .panel-top {
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(206, 220, 255, .09);
+}
+#loginView .oc-mark {
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(140, 174, 255, .22), inset 0 1px rgba(255,255,255,.8);
+}
+#loginView .panel-top > span {
+  padding: 8px 11px;
+  border: 1px solid rgba(176, 199, 255, .13);
+  border-radius: 999px;
+  background: rgba(255,255,255,.025);
+}
+#loginView .login-panel h2 {
+  margin-top: 28px;
+  font-size: clamp(26px, 2.3vw, 30px);
+  letter-spacing: -.05em;
+}
+#loginView .login-panel .muted {
+  margin-bottom: 28px;
+}
+#loginView .login-panel label {
+  margin: 19px 0;
+  color: rgba(194, 207, 229, .76);
+}
+#loginView .login-panel input {
+  min-height: 54px;
+  border-radius: 14px;
+  border-color: rgba(196, 213, 255, .14);
+  background: rgba(3, 7, 14, .58);
+  box-shadow: inset 0 1px 5px rgba(0,0,0,.18);
+}
+#loginView .login-panel input:focus {
+  border-color: rgba(151, 183, 255, .72);
+  box-shadow: 0 0 0 4px rgba(125, 158, 255, .11), 0 0 28px rgba(111, 153, 255, .09);
+}
+#loginView .login-panel #loginBtn,
+#loginView .login-panel .primary-btn {
+  min-height: 54px;
+  margin-top: 8px;
+  border-radius: 14px;
+  background: linear-gradient(105deg, #f8faff 0%, #dce6ff 58%, #c6f4f7 100%);
+  box-shadow: 0 14px 38px rgba(119, 157, 255, .18);
+}
+#loginView #clientLoginBtn {
+  min-height: 49px;
+  margin-top: 12px !important;
+  border-color: rgba(166, 194, 255, .18) !important;
+  background: rgba(255,255,255,.035) !important;
+}
+#loginView #clientLoginBtn:hover {
+  background: rgba(255,255,255,.07) !important;
+}
+#loginView .error {
+  margin-top: 12px;
+}
+@media (max-width: 1050px) {
+  #loginView .login-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 780px;
+    gap: 24px;
+  }
+  #loginView .brand-stage { min-height: 380px; }
+  #loginView .login-panel { max-width: 540px; justify-self: center; }
+}
+@media (max-width: 560px) {
+  #loginView .login-layout { padding: 30px 18px 26px; gap: 12px; }
+  #loginView .brand-stage { min-height: 275px; }
+  #loginView .login-panel { padding: 24px 20px; border-radius: 23px; }
+  #loginView .panel-top { padding-bottom: 17px; }
+}
+/* Deliberately do not target #spring-choreography or any animation scripts. */
