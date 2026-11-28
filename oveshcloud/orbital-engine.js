@@ -92,7 +92,7 @@
       ctx.stroke();
       ctx.restore();
 
-      if (!reducedMotion) angle += .085;
+      if (!reducedMotion) angle += .065;
       raf = window.requestAnimationFrame(draw);
     };
     resize();
@@ -397,15 +397,15 @@
       frameCount++;
 
       if (state.autoRotate && !reducedMotion) {
-        letterO.rotation.y += delta * 12.5;
+        letterO.rotation.y += delta * 9.5;
         letterO.rotation.x = Math.sin(state.time * .45) * .14;
-        crystal.rotation.x += delta * 14.5;
-        crystal.rotation.y += delta * 16.5;
+        crystal.rotation.x += delta * 11;
+        crystal.rotation.y += delta * 12.5;
       }
       if (!reducedMotion) {
-        gyro1.rotation.z -= delta * 8.2;
-        gyro2.rotation.x += delta * 7.2;
-        halo.rotation.z += delta * 1.9;
+        gyro1.rotation.z -= delta * 6.8;
+        gyro2.rotation.x += delta * 6;
+        halo.rotation.z += delta * 1.5;
       }
 
       masterGroup.rotation.y += (state.targetRotY - masterGroup.rotation.y) * .055;
@@ -427,7 +427,7 @@
       camera.position.y += (targetY - camera.position.y) * .05;
       camera.lookAt(0, letterO.position.y * .5, 0);
 
-      if (!reducedMotion) orbits.rotation.y += delta * 1.05;
+      if (!reducedMotion) orbits.rotation.y += delta * .85;
       nodeMeshes.forEach(function (item, index) {
         const data = item.data;
         if (!reducedMotion) data.angle += data.speed * (delta * 60);
