@@ -209,3 +209,55 @@
   transform:translateY(0);
   box-shadow:0 3px 10px rgba(0,0,0,.2),inset 0 1px 2px rgba(18,25,38,.08);
 }
+
+
+/* Owner login: premium client-portal link, distinct from the primary sign-in action. */
+#loginView #clientLoginBtn{
+  min-height:56px!important;
+  margin-top:15px!important;
+  padding:0 17px 0 19px!important;
+  border:1px solid rgba(158,190,244,.25)!important;
+  border-radius:13px!important;
+  background:linear-gradient(110deg,rgba(29,47,75,.78),rgba(13,23,39,.88))!important;
+  color:#dce7f8!important;
+  font-size:10px!important;
+  font-weight:600!important;
+  letter-spacing:.16em!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 7px 20px rgba(0,0,0,.16)!important;
+  transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease!important;
+}
+#loginView #clientLoginBtn>span:first-child{
+  font-size:10px;
+  font-weight:650;
+  letter-spacing:.17em;
+}
+#loginView #clientLoginBtn>span:last-child{
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  border:1px solid rgba(178,204,246,.2);
+  border-radius:50%;
+  background:rgba(211,226,255,.07);
+  color:#d9e8ff;
+  font-size:15px;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease;
+}
+#loginView #clientLoginBtn:hover{
+  transform:translateY(-2px)!important;
+  border-color:rgba(151,190,255,.48)!important;
+  background:linear-gradient(110deg,rgba(39,62,98,.92),rgba(17,31,52,.96))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 28px rgba(0,0,0,.24),0 0 22px rgba(105,155,255,.09)!important;
+}
+#loginView #clientLoginBtn:hover>span:last-child{
+  transform:translateX(3px);
+  background:rgba(211,226,255,.13);
+  border-color:rgba(178,204,246,.34);
+}
+#loginView #clientLoginBtn:focus-visible{
+  outline:2px solid rgba(155,190,255,.85);
+  outline-offset:3px;
+}
+@media(max-width:560px){
+  #loginView #clientLoginBtn{min-height:53px!important}
+}
