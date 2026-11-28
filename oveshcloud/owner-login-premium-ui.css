@@ -1,126 +1,116 @@
-/* OV CLOUD owner login — visual-only refinement.
-   Scoped to #loginView. No auth markup, handlers, or spring choreography are changed. */
-#loginView {
+/* OV CLOUD owner access card — visual-only redesign.
+   Left brand stage and spring choreography remain untouched.
+   No authentication, form, Firebase, redirect, or session logic is changed. */
+#loginView .login-panel{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:100%;
+  padding:clamp(30px,3.4vw,44px);
+  border:1px solid rgba(169,193,255,.2);
+  border-radius:28px;
   background:
-    radial-gradient(ellipse at 18% 18%, rgba(93, 122, 255, .20), transparent 38%),
-    radial-gradient(ellipse at 82% 78%, rgba(62, 198, 226, .12), transparent 34%),
-    linear-gradient(145deg, #05070d 0%, #080d17 52%, #04070d 100%) !important;
+    radial-gradient(ellipse at 88% 0%,rgba(87,128,255,.16),transparent 42%),
+    linear-gradient(150deg,rgba(20,29,47,.97) 0%,rgba(10,16,28,.985) 55%,rgba(7,12,21,.99) 100%);
+  box-shadow:0 38px 110px rgba(0,0,0,.56),0 0 0 1px rgba(255,255,255,.025),0 0 70px rgba(93,128,255,.10),inset 0 1px 0 rgba(255,255,255,.09);
+  backdrop-filter:blur(28px);
 }
-#loginView .login-layout {
-  max-width: 1500px;
-  grid-template-columns: minmax(0, 1.2fr) minmax(370px, 470px);
-  gap: clamp(42px, 7vw, 108px);
+#loginView .login-panel:before{
+  content:"";
+  position:absolute;inset:0 0 auto;height:2px;z-index:0;
+  background:linear-gradient(90deg,transparent 2%,rgba(148,174,255,.9) 35%,rgba(102,226,239,.85) 72%,transparent 100%);
+  opacity:.8;
 }
-#loginView .brand-stage {
-  min-height: 650px;
-  padding: clamp(10px, 2vw, 28px) 0;
+#loginView .login-panel:after{
+  content:"";
+  position:absolute;z-index:0;pointer-events:none;
+  width:230px;height:230px;right:-120px;top:110px;border-radius:50%;
+  border:1px solid rgba(132,165,255,.08);
+  box-shadow:0 0 0 22px rgba(132,165,255,.018),0 0 0 48px rgba(132,165,255,.012);
 }
-#loginView .eyebrow {
-  width: fit-content;
-  padding: 10px 14px;
-  border: 1px solid rgba(176, 199, 255, .14);
-  border-radius: 999px;
-  background: rgba(13, 22, 39, .46);
-  box-shadow: inset 0 1px rgba(255,255,255,.04);
+#loginView .login-panel>*{position:relative;z-index:1}
+#loginView .panel-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:22px;
+  border-bottom:1px solid rgba(190,208,255,.11);
 }
-#loginView .brand-stage h1 {
-  text-shadow: 0 12px 55px rgba(119, 151, 255, .12);
+#loginView .oc-mark{
+  width:48px;height:48px;border-radius:15px;
+  background:linear-gradient(145deg,#fff 0%,#dce6ff 52%,#a9dff0 100%);
+  color:#10182a;
+  box-shadow:0 8px 30px rgba(135,169,255,.24),inset 0 1px 0 #fff;
+  letter-spacing:-.06em;
 }
-#loginView .brand-stage > p {
-  max-width: 540px;
-  color: rgba(205, 216, 235, .74);
+#loginView .panel-top>span{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 12px;border:1px solid rgba(174,196,255,.16);
+  border-radius:999px;background:rgba(255,255,255,.035);
+  color:#aebbd4;font-size:8px;letter-spacing:.2em;
 }
-#loginView .system-line {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: 11px 14px;
-  border: 1px solid rgba(114, 230, 161, .13);
-  border-radius: 999px;
-  background: rgba(9, 20, 20, .42);
+#loginView .panel-top>span:before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:#75e6b0;box-shadow:0 0 12px rgba(117,230,176,.8);
 }
-#loginView .login-panel {
-  width: 100%;
-  padding: clamp(30px, 3.2vw, 42px);
-  border-radius: 30px;
-  border-color: rgba(196, 213, 255, .17);
-  background:
-    linear-gradient(145deg, rgba(24, 33, 51, .94), rgba(8, 13, 23, .94));
-  box-shadow:
-    0 38px 110px rgba(0, 0, 0, .48),
-    0 0 70px rgba(91, 125, 255, .075),
-    inset 0 1px 0 rgba(255,255,255,.075);
+#loginView .login-panel h2{
+  margin:29px 0 8px;
+  color:#f5f7ff;font-size:clamp(27px,2.35vw,32px);
+  line-height:1.12;letter-spacing:-.055em;
+  text-shadow:0 5px 28px rgba(145,170,255,.12);
 }
-#loginView .panel-top {
-  padding-bottom: 22px;
-  border-bottom: 1px solid rgba(206, 220, 255, .09);
+#loginView .login-panel>.muted{
+  margin:0 0 30px;color:#8f9bb2;font-size:12px;line-height:1.7;
 }
-#loginView .oc-mark {
-  border-radius: 14px;
-  box-shadow: 0 8px 28px rgba(140, 174, 255, .22), inset 0 1px rgba(255,255,255,.8);
+#loginView .login-panel label{
+  display:block;margin:20px 0 18px;
+  color:#a9b6ce;font-size:9px;font-weight:700;letter-spacing:.2em;
 }
-#loginView .panel-top > span {
-  padding: 8px 11px;
-  border: 1px solid rgba(176, 199, 255, .13);
-  border-radius: 999px;
-  background: rgba(255,255,255,.025);
+#loginView .login-panel input{
+  width:100%;min-height:56px;margin-top:10px;padding:0 17px;
+  border:1px solid rgba(171,193,239,.16);border-radius:13px;
+  background:linear-gradient(180deg,rgba(3,8,17,.86),rgba(7,12,23,.92));
+  color:#f5f7ff;font-size:13px;letter-spacing:.025em;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.025);
+  transition:border-color .2s,box-shadow .2s,background .2s;
 }
-#loginView .login-panel h2 {
-  margin-top: 28px;
-  font-size: clamp(26px, 2.3vw, 30px);
-  letter-spacing: -.05em;
-}
-#loginView .login-panel .muted {
-  margin-bottom: 28px;
-}
-#loginView .login-panel label {
-  margin: 19px 0;
-  color: rgba(194, 207, 229, .76);
-}
-#loginView .login-panel input {
-  min-height: 54px;
-  border-radius: 14px;
-  border-color: rgba(196, 213, 255, .14);
-  background: rgba(3, 7, 14, .58);
-  box-shadow: inset 0 1px 5px rgba(0,0,0,.18);
-}
-#loginView .login-panel input:focus {
-  border-color: rgba(151, 183, 255, .72);
-  box-shadow: 0 0 0 4px rgba(125, 158, 255, .11), 0 0 28px rgba(111, 153, 255, .09);
+#loginView .login-panel input::placeholder{color:#66738b}
+#loginView .login-panel input:focus{
+  outline:none;border-color:rgba(143,177,255,.78);
+  background:rgba(5,11,22,.98);
+  box-shadow:0 0 0 4px rgba(116,151,255,.12),0 0 28px rgba(98,143,255,.12),inset 0 2px 8px rgba(0,0,0,.2);
 }
 #loginView .login-panel #loginBtn,
-#loginView .login-panel .primary-btn {
-  min-height: 54px;
-  margin-top: 8px;
-  border-radius: 14px;
-  background: linear-gradient(105deg, #f8faff 0%, #dce6ff 58%, #c6f4f7 100%);
-  box-shadow: 0 14px 38px rgba(119, 157, 255, .18);
+#loginView .login-panel .primary-btn{
+  min-height:56px;margin-top:9px;padding:0 18px;
+  border:1px solid rgba(255,255,255,.56);border-radius:14px;
+  background:linear-gradient(105deg,#fbfcff 0%,#e3eaff 53%,#c8f1f4 100%);
+  color:#10182a;font-size:11px;font-weight:800;letter-spacing:.12em;
+  box-shadow:0 14px 38px rgba(105,143,255,.2),inset 0 1px 0 #fff;
+  transition:transform .2s,box-shadow .2s,filter .2s;
 }
-#loginView #clientLoginBtn {
-  min-height: 49px;
-  margin-top: 12px !important;
-  border-color: rgba(166, 194, 255, .18) !important;
-  background: rgba(255,255,255,.035) !important;
+#loginView .login-panel #loginBtn:hover,
+#loginView .login-panel .primary-btn:hover{
+  transform:translateY(-2px);filter:brightness(1.035);
+  box-shadow:0 18px 44px rgba(105,143,255,.28),inset 0 1px 0 #fff;
 }
-#loginView #clientLoginBtn:hover {
-  background: rgba(255,255,255,.07) !important;
+#loginView .login-panel #loginBtn span{font-size:15px;margin-left:12px}
+#loginView #clientLoginBtn{
+  min-height:51px;margin-top:15px!important;padding:0 17px!important;
+  border:1px solid rgba(165,190,239,.17)!important;border-radius:13px!important;
+  background:linear-gradient(100deg,rgba(255,255,255,.045),rgba(255,255,255,.018))!important;
+  color:#c4d0e5!important;font-size:10px;letter-spacing:.17em;
+  transition:background .2s,border-color .2s,transform .2s;
 }
-#loginView .error {
-  margin-top: 12px;
+#loginView #clientLoginBtn:hover{
+  transform:translateY(-1px);border-color:rgba(142,178,255,.38)!important;
+  background:rgba(112,145,220,.09)!important;
 }
-@media (max-width: 1050px) {
-  #loginView .login-layout {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 780px;
-    gap: 24px;
-  }
-  #loginView .brand-stage { min-height: 380px; }
-  #loginView .login-panel { max-width: 540px; justify-self: center; }
+#loginView .error{margin-top:12px}
+@media(max-width:1050px){
+  #loginView .login-panel{max-width:540px;justify-self:center}
 }
-@media (max-width: 560px) {
-  #loginView .login-layout { padding: 30px 18px 26px; gap: 12px; }
-  #loginView .brand-stage { min-height: 275px; }
-  #loginView .login-panel { padding: 24px 20px; border-radius: 23px; }
-  #loginView .panel-top { padding-bottom: 17px; }
+@media(max-width:560px){
+  #loginView .login-panel{padding:25px 21px;border-radius:23px}
+  #loginView .panel-top{padding-bottom:18px}
+  #loginView .login-panel h2{margin-top:24px}
 }
-/* Deliberately do not target #spring-choreography or any animation scripts. */
+/* Intentionally untouched: #spring-choreography, orbital canvas, and animation scripts. */
