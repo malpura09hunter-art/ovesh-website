@@ -48,8 +48,13 @@ button,input{font:inherit}
 .forgot{color:#e2e9f8;text-decoration:none}
 .forgot:hover,.legal a:hover,.extras a:hover{text-decoration:underline;color:#fff}
 .primary,.google{width:100%;min-height:64px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;font-size:15px;font-weight:700;transition:transform .2s,filter .2s,border-color .2s}
-.primary{border:0;background:linear-gradient(105deg,#2463ee,#3478ff);color:#fff;box-shadow:0 12px 32px #1759df55}
-.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.primary{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(190,214,255,.34);background:linear-gradient(105deg,#1748b5 0%,#2464dc 48%,#347cf4 100%);color:#fff;box-shadow:0 10px 28px rgba(20,76,190,.28),inset 0 1px 0 rgba(255,255,255,.22);letter-spacing:.015em;text-shadow:0 1px 1px rgba(0,0,0,.14)}
+.primary:before{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(110deg,rgba(255,255,255,.12),transparent 38%,rgba(255,255,255,.04));z-index:-1;pointer-events:none}
+.primary span{display:inline-grid;place-items:center;width:27px;height:27px;margin-left:3px;border:1px solid rgba(255,255,255,.34);border-radius:50%;font-size:17px;line-height:1;transition:transform .22s,background .22s,border-color .22s}
+.primary:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 15px 34px rgba(20,76,190,.36),inset 0 1px 0 rgba(255,255,255,.25)}
+.primary:hover span{transform:translateX(3px);background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55)}
+.primary:active{transform:translateY(0);box-shadow:0 6px 16px rgba(20,76,190,.24)}
+.primary:focus-visible{outline:2px solid #b8d4ff;outline-offset:4px}
 .primary:disabled,.google:disabled{opacity:.65;cursor:wait;transform:none}
 .or{display:flex;align-items:center;gap:17px;margin:25px 0;color:#d4dced;font-size:12px}
 .or:before,.or:after{content:"";height:1px;flex:1;background:rgba(211,224,255,.24)}
