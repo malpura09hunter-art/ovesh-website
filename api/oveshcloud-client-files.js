@@ -111,8 +111,8 @@ module.exports=async function handler(req,res){
    const crypto=require('crypto'),db=getDb(),ip=String(req.headers['x-forwarded-for']||req.socket?.remoteAddress||'').split(',')[0].trim(),rateId=crypto.createHash('sha256').update(ip+'|ovcloud-access-request').digest('hex'),rateRef=db.collection('oveshCloudAccessRequestRate').doc(rateId),now=Date.now();let allowed=true;
    await db.runTransaction(async tx=>{const snap=await tx.get(rateRef),x=snap.exists?snap.data()||{}:{},windowStart=Number(x.windowStart||0),count=windowStart&&now-windowStart<3600000?Number(x.count||0):0;if(count>=5){allowed=false;return}tx.set(rateRef,{windowStart:count?windowStart:now,count:count+1,updatedAt:new Date(now)},{merge:true})});
    if(!allowed)throw httpError(429,'Too many requests from this connection. Please try again later.');
-   const duplicate=await db.collection('oveshCloudAccessRequests').where('email','==',email).where('status','==','pending').limit(1).get();
-   if(!duplicate.empty)throw httpError(409,'A request for this email is already awaiting review.');
+   const duplicate=await db.collection('oveshCloudAccessRequests').where('email','==',email).limit(10).get();
+   if(duplicate.docs.some(doc=>(doc.data()||{}).status==='pending'))throw httpError(409,'A request for this email is already awaiting review.');
    const created=await db.collection('oveshCloudAccessRequests').add({name,email,status:'pending',source:'client-login',createdAt:new Date(),reviewedAt:null,reviewedBy:null});
    return res.status(201).json({ok:true,requestId:created.id,message:'Your request has been received. We’ll email you when there’s an update.'});
   }
