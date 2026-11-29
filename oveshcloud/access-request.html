@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#080d18">
+<title>OV CLOUD — Client Access</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--white:#f7f9ff;--muted:#b8c0d1;--blue:#2864f0}*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}body{min-height:100vh;background:#070b14;color:var(--white)}
+.page{position:relative;isolation:isolate;min-height:100vh;display:flex;flex-direction:column;overflow:hidden;background-image:linear-gradient(90deg,rgba(3,7,15,.76),rgba(3,7,15,.43) 52%,rgba(3,7,15,.72)),linear-gradient(0deg,rgba(3,7,15,.42),rgba(3,7,15,.2)),url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=90&w=2400&auto=format&fit=crop");background-position:center;background-size:cover;background-attachment:fixed}
+.page:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 28% 34%,rgba(35,91,190,.16),transparent 42%),linear-gradient(180deg,rgba(3,7,15,.18),rgba(3,7,15,.28))}
+.topbar{width:min(100%,1600px);margin:0 auto;padding:28px clamp(24px,5vw,78px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:15px;color:#fff;text-decoration:none;font-size:17px;font-weight:700;letter-spacing:.28em}.brand svg{width:52px;height:42px;filter:drop-shadow(0 0 12px #4384ff55)}
+.secure{display:flex;align-items:center;gap:10px;color:#e5eaf5;font-size:12px}.secure span{color:#a9c8ff}
+.main{width:min(100%,1600px);margin:auto;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,570px);align-items:center;gap:clamp(35px,6vw,100px);padding:28px clamp(24px,5vw,78px) 56px}
+.hero{max-width:650px}.eyebrow{color:#b8d2ff;font-size:11px;letter-spacing:.2em;font-weight:700;margin-bottom:22px}.hero h1{font-size:clamp(42px,5.3vw,72px);line-height:1.02;letter-spacing:-.065em;margin:0 0 20px}.hero p{max-width:470px;color:#e1e6f0;font-size:16px;line-height:1.75;margin:0}
+.card-wrap{width:100%;display:flex;justify-content:flex-end}.card{width:100%;max-width:570px;padding:clamp(28px,3.2vw,48px);border:1px solid rgba(215,226,255,.42);border-radius:25px;background:linear-gradient(135deg,rgba(28,34,49,.86),rgba(9,14,24,.88));backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);box-shadow:0 28px 80px #0008,inset 0 1px 0 #ffffff20;position:relative}
+.card:before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:linear-gradient(90deg,transparent,#4b8cff,transparent);box-shadow:0 0 18px #2864f0}
+h2{font-size:clamp(32px,3.4vw,44px);line-height:1.1;letter-spacing:-.055em;margin:0 0 8px}.sub{color:#d0d7e5;font-size:13px;line-height:1.6;margin:0 0 25px}
+.request{padding:17px 18px 16px;border:1px solid rgba(199,211,239,.25);border-radius:16px;background:rgba(7,12,22,.34)}
+.request-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}.request h3{font-size:15px;letter-spacing:-.02em;margin:0}.tag{font-size:9px;letter-spacing:.13em;color:#9fc3ff;border:1px solid #7faeff44;border-radius:99px;padding:5px 8px;white-space:nowrap}
+.hint{font-size:11px;color:#b8c0d1;line-height:1.5;margin:0 0 13px}
+label{display:block;font-size:10px;letter-spacing:.12em;font-weight:700;color:#d7e2f5;margin:12px 0 7px}
+input{width:100%;height:48px;border:1px solid rgba(199,211,239,.28);border-radius:11px;background:rgba(7,12,22,.55);color:#fff;padding:0 14px;font:14px Inter, sans-serif;outline:none}
+input::placeholder{color:#9ca9bd}input:focus{border-color:#6da0ff;box-shadow:0 0 0 3px #2864f033}
+.submit,.contact{width:100%;min-height:51px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;font:700 13px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,filter .2s}
+.submit{margin-top:16px;border:1px solid #7aa8ff88;background:linear-gradient(105deg,#1748b5,#2464dc 52%,#347cf4);color:white;box-shadow:0 9px 25px #144cbe44}
+.submit:hover,.contact:hover{transform:translateY(-1px);filter:brightness(1.08)}.submit:disabled{opacity:.6;cursor:wait;transform:none}
+.divider{display:flex;align-items:center;gap:14px;color:#aebbd0;font-size:10px;margin:20px 0}.divider:before,.divider:after{content:"";height:1px;flex:1;background:#d3e0ff33}
+.contact{border:1px solid rgba(202,217,247,.62);background:rgba(4,9,17,.26);color:#fff}
+.contact small{font-size:10px;font-weight:500;color:#c5d3e8}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:11px}.foot a{color:#cbd9ee;text-decoration:none}.foot a:hover{text-decoration:underline;color:#fff}
+.status{display:none;margin-top:13px;padding:12px 14px;border:1px solid #74cfa566;border-radius:11px;background:#0b2824;color:#d9fff2;font-size:12px;line-height:1.6}.status.show{display:block}.status.error{border-color:#d98c8c;background:#351719;color:#ffe2e2}
+.trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden}
+@media(max-width:980px){.page{background-attachment:scroll}.main{grid-template-columns:1fr;max-width:700px;gap:25px;padding-top:14px}.hero{text-align:center;margin:auto}.hero p{margin:auto}.card-wrap{justify-content:center}.card{max-width:100%}}
+@media(max-width:560px){.topbar{padding:calc(16px + env(safe-area-inset-top)) 18px 12px}.brand{font-size:12px;letter-spacing:.16em;gap:8px}.brand svg{width:39px;height:33px}.secure{font-size:9px;gap:5px}.main{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:20px 16px calc(26px + env(safe-area-inset-bottom))}.hero{text-align:center}.eyebrow{font-size:9px;margin-bottom:12px}.hero h1{font-size:clamp(34px,9vw,43px);margin-bottom:10px}.hero p{font-size:13px;line-height:1.6;max-width:340px}.card{padding:24px 19px 21px;border-radius:22px}.card h2{font-size:33px}.sub{font-size:12px;margin-bottom:19px}.request{padding:15px 14px}.foot{font-size:10px}.contact{min-height:48px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body><div class="page">
+<header class="topbar"><a class="brand" href="/client-login.html" aria-label="OV CLOUD client login"><svg viewBox="0 0 64 48" fill="none" aria-hidden="true"><path d="M18 36H47.5C56 36 61 30.5 61 23.5C61 16.5 55.5 11 48.5 11C45 3.5 37.5 1 30.5 3.5C24 5.5 20.5 11 20 16.5C11.5 15.5 4 21 4 28C4 32.5 9.5 36 18 36Z" stroke="white" stroke-width="3.2" stroke-linecap="round"/><path d="M42 36H51C56.5 36 61 31.5 61 26" stroke="#69A5FF" stroke-width="3.2" stroke-linecap="round"/></svg><span>OV CLOUD</span></a><div class="secure">SECURE CLIENT SERVICES <span>•</span> PRIVATE ACCESS</div></header>
+<main class="main">
+<section class="hero"><div class="eyebrow">OV CLOUD · CLIENT SERVICES</div><h1>Your workspace<br>starts here.</h1><p>Request private cloud access or contact our team. Every client workspace is provisioned individually and reviewed before access is granted.</p></section>
+<section class="card-wrap"><div class="card">
+<h2>Client access</h2><p class="sub">Choose how you’d like to get in touch with the OV CLOUD team.</p>
+<form class="request" id="requestForm"><div class="request-head"><h3>Request Client Cloud Access</h3><span class="tag">ACCESS REQUEST</span></div><p class="hint">A short request is all we need to get started.</p>
+<label for="name">YOUR NAME</label><input id="name" name="name" autocomplete="name" maxlength="100" placeholder="Full name" required>
+<label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required>
+<label class="trap" for="website">WEBSITE</label><input class="trap" id="website" name="website" tabindex="-1" autocomplete="off">
+<button class="submit" id="submitBtn" type="submit">Send access request <span aria-hidden="true">→</span></button>
+<div class="status" id="status" role="status" aria-live="polite"></div></form>
+<div class="divider">OR CONTACT DIRECTLY</div>
+<a class="contact" href="mailto:team.oveshmalpuracyberlabs@protonmail.com?subject=OV%20CLOUD%20Client%20Access%20Enquiry&amp;body=Hello%20OV%20CLOUD%20Team%2C%0A%0AI%20would%20like%20to%20enquire%20about%20client%20cloud%20access.%0A%0AName%3A%20%0AEmail%3A%20%0A%0AThank%20you.">Contact the OV CLOUD Team <small>Open email</small></a>
+<div class="foot"><a href="/client-login.html">← Back to client login</a><a href="/privacy-policy.html">Privacy policy</a></div>
+</div></section></main></div>
+<script>
+(()=>{'use strict';const form=document.getElementById('requestForm'),btn=document.getElementById('submitBtn'),status=document.getElementById('status');
+form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;btn.disabled=true;btn.textContent='Sending request…';status.className='status';status.textContent='';
+try{const response=await fetch('/api/oveshcloud-client-files',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'access-request',name:form.name.value.trim(),email:form.email.value.trim(),website:form.website.value})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Your request could not be submitted. Please try again.');form.innerHTML='<div class="request-head"><h3>Request received</h3><span class="tag">SUBMITTED</span></div><p class="hint" style="margin:10px 0 0;color:#e4fff5">Your request has been received. We’ll email you when there’s an update.</p>';status.className='status show';status.textContent='Thank you. Your request is now with the OV CLOUD team.'}
+catch(error){status.className='status show error';status.textContent=error.message;btn.disabled=false;btn.innerHTML='Send access request <span aria-hidden="true">→</span>'}
+});
+})();
+</script></body></html>
