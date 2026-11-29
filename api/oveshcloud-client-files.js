@@ -105,7 +105,7 @@ module.exports=async function handler(req,res){
   const body=req.body||{},action=String(body.action||'');
   if(action==='access-request'){
    if(req.method!=='POST')throw httpError(405,'Access requests must use POST.');
-   const name=String(body.name||'').trim().replace(/\\s+/g,' ').slice(0,100),email=String(body.email||'').trim().toLowerCase(),trap=String(body.website||'').trim();
+   const name=String(body.name||'').trim().replace(/\s+/g,' ').slice(0,100),email=String(body.email||'').trim().toLowerCase(),trap=String(body.website||'').trim();
    if(trap)return res.status(200).json({ok:true});
    if(name.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))throw httpError(400,'Enter your name and a valid email address.');
    const crypto=require('crypto'),db=getDb(),ip=String(req.headers['x-forwarded-for']||req.socket?.remoteAddress||'').split(',')[0].trim(),rateId=crypto.createHash('sha256').update(ip+'|ovcloud-access-request').digest('hex'),rateRef=db.collection('oveshCloudAccessRequestRate').doc(rateId),now=Date.now();let allowed=true;
