@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#080d18">
 <title>OV CLOUD — Client Login</title>
@@ -68,8 +68,62 @@ button,input{font:inherit}
 .extras{display:flex;justify-content:space-between;gap:12px;margin-top:19px;font-size:11px}
 .extras a{color:#d5deee;text-decoration:none}
 .hidden{display:none!important}
-@media(max-width:980px){.main{grid-template-columns:1fr;max-width:700px;gap:32px;padding-top:15px}.hero{padding-top:20px}.cloud{width:300px;margin-bottom:20px}.hero h1{font-size:clamp(38px,8vw,58px)}.hero p{font-size:15px}.socials{margin-top:25px}.card-wrap{justify-content:center}.card{max-width:100%}.page{background-attachment:scroll}}
-@media(max-width:560px){.topbar{padding:20px 20px}.brand{font-size:14px;letter-spacing:.2em;gap:9px}.brand svg{width:42px}.secure{font-size:10px;gap:7px}.secure svg{width:22px}.main{padding:10px 18px 35px;gap:28px}.cloud{width:230px}.hero h1{font-size:42px}.hero p{font-size:14px}.socials{margin-top:22px}.socials span{width:37px;height:37px}.card{padding:27px 21px;border-radius:20px}.card h2{font-size:35px}.subtitle{margin-bottom:25px}.field input{height:59px;border-radius:14px}.options{font-size:11px}.primary{min-height:58px;font-size:13px}.google{min-height:54px;font-size:13px}.legal{font-size:10px}}
+@media(max-width:980px){
+.page{background-attachment:scroll}
+.main{grid-template-columns:1fr;max-width:700px;gap:26px;padding-top:12px}
+.hero{padding-top:10px}
+.cloud{width:270px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,7vw,58px)}
+.hero p{font-size:15px}
+.socials{margin-top:22px}
+.card-wrap{justify-content:center}
+.card{max-width:100%}
+}
+@media(max-width:560px){
+html,body{min-height:100%;width:100%;overflow-x:hidden}
+.page{min-height:100svh;background-position:58% center;background-attachment:scroll}
+.page:after{background:linear-gradient(180deg,rgba(3,7,15,.52),rgba(3,7,15,.72)),radial-gradient(ellipse at 50% 30%,rgba(35,91,190,.18),transparent 58%)}
+.topbar{padding:calc(15px + env(safe-area-inset-top)) 19px 12px;gap:10px}
+.brand{font-size:13px;letter-spacing:.17em;gap:8px;white-space:nowrap}
+.brand svg{width:36px;height:32px}
+.secure{font-size:9px;gap:5px;white-space:nowrap}
+.secure svg{width:18px;height:23px}
+.main{display:flex;flex-direction:column;align-items:stretch;gap:19px;padding:10px 16px calc(24px + env(safe-area-inset-bottom));width:100%}
+.hero{padding:0;text-align:center;max-width:none}
+.cloud{display:none}
+.hero h1{font-size:29px;line-height:1.12;letter-spacing:-.045em;margin:0 0 7px}
+.hero h1 br{display:none}
+.hero p{font-size:12px;line-height:1.5;max-width:310px;margin:0 auto;color:#dce5f4}
+.socials{display:none}
+.card-wrap{width:100%;justify-content:center}
+.card{width:100%;max-width:440px;padding:25px 20px 21px;border-radius:21px;background:linear-gradient(145deg,rgba(23,31,47,.94),rgba(7,12,22,.94));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 18px 48px #0009,inset 0 1px 0 #ffffff20}
+.card h2{font-size:32px;letter-spacing:-.05em;margin-bottom:6px}
+.subtitle{font-size:12px;margin-bottom:22px;line-height:1.5}
+.field{margin-bottom:13px}
+.field svg{left:15px;width:19px;height:19px}
+.field input{height:56px;padding:0 48px 0 48px;border-radius:13px;font-size:14px}
+.password-toggle{right:10px;padding:8px}
+.password-toggle svg{width:19px;height:19px}
+.options{margin:18px 1px 21px;gap:9px;font-size:11px;flex-wrap:wrap}
+.remember{gap:7px}
+.remember input{width:15px;height:15px}
+.forgot{white-space:nowrap}
+.primary{min-height:56px;font-size:13px}
+.google{min-height:52px;font-size:13px}
+.or{margin:19px 0;gap:12px;font-size:11px}
+.legal{margin-top:20px;font-size:10px;line-height:1.7}
+.status{font-size:11px;margin-top:14px}
+.extras{margin-top:16px;font-size:10px;gap:8px}
+}
+@media(max-width:370px){
+.topbar{padding-left:14px;padding-right:14px}
+.brand{font-size:11px;letter-spacing:.12em}
+.secure{font-size:8px}
+.main{padding-left:12px;padding-right:12px}
+.card{padding:22px 16px 19px}
+.options{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
 </head>
