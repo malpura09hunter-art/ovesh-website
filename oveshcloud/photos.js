@@ -21,7 +21,7 @@ function headingFor(key){if(key==='undated')return'Recently Added';const d=new D
 async function draw(){const grid=$('#ovPhotosGrid'),count=$('#ovPhotosCount');if(!grid)return;const token=++renderToken,query=searchTerm.trim().toLowerCase();let source=allPhotos;
 if(currentView==='favorites')source=source.filter(f=>library.favorites.includes($key(f)));
 if(currentView.startsWith('album:')){const album=library.albums.find(a=>a.id===currentView.slice(6));const keys=new Set(album?.items||[]);source=source.filter(f=>keys.has($key(f)))}
-visiblePhotos=source.filter(f=>!query||String(f.name||'').toLowerCase().includes(query));
+visiblePhotos=source.filter(f=>{if(!query)return true;const d=dateValue(f),date=d?new Date(d):null;const haystack=[f.name,f.contentType,date?date.toLocaleDateString('en-IN',{month:'long',year:'numeric',day:'numeric'}):'',date?date.getFullYear():''].join(' ').toLowerCase();return haystack.includes(query)});
 if(count)count.textContent=visiblePhotos.length+' '+(visiblePhotos.length===1?'photo':'photos');grid.replaceChildren();
 if(currentView==='deleted'){await drawTrash(grid,count);return}
 if(!visiblePhotos.length){grid.append(makeEmpty(query?'No matching photos':currentView==='favorites'?'No favorites yet':currentView.startsWith('album:')?'This album is empty':'No Photos Yet',query?'Try another search.':currentView==='favorites'?'Mark a photo as a favorite using the heart in the viewer.':currentView.startsWith('album:')?'Open a photo and add it to this album.':'Add your first photos to begin building your private library.'));return}
