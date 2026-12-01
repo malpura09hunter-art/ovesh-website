@@ -5,6 +5,7 @@ const {getDb}=require('../lib/oveshcloud-alerts.js');
 const {PutObjectCommand,GetObjectCommand,DeleteObjectCommand,HeadObjectCommand}=require('@aws-sdk/client-s3');
 const clientAdminHandler=require('../lib/oveshcloud-client-admin-handler.js');
 const GB=1024*1024*1024,MAX_FILE=2*GB;
+const validFileId=id=>/^[A-Za-z0-9_-]{1,150}$/.test(String(id||''));
 
 function b64url(value){return Buffer.from(value).toString('base64url')}
 function normalizeLiveKitUrl(value){
@@ -188,13 +189,13 @@ module.exports=async function handler(req,res){
    return res.status(200).json({ok:true,file:{id,name:r.name,size:Number(head.ContentLength||0)}});
   }
   if(action==='view'){
-   const id=String(body.id||'');if(!/^[a-f0-9-]{36}$/i.test(id))throw httpError(400,'Invalid file reference.');
+   const id=String(body.id||'');if(!validFileId(id))throw httpError(400,'Invalid file reference.');
    const snap=await accountRef.collection('files').doc(id).get();if(!snap.exists)throw httpError(404,'File not found.');
    const f=snap.data(),{bucket,s3}=b2(),name=safeName(f.name),command=new GetObjectCommand({Bucket:bucket,Key:f.objectKey,ResponseContentDisposition:'inline; filename="'+name+'"',ResponseContentType:f.contentType||mimeForName(name)});
    return res.status(200).json({ok:true,viewUrl:await getSignedUrl(s3,command,{expiresIn:300}),expiresIn:300});
   }
   if(action==='create-share'){
-   const id=String(body.id||''),days=Number(body.days||7);if(!/^[a-f0-9-]{36}$/i.test(id))throw httpError(400,'Invalid file reference.');
+   const id=String(body.id||''),days=Number(body.days||7);if(!validFileId(id))throw httpError(400,'Invalid file reference.');
    if(![1,7,30].includes(days))throw httpError(400,'Choose a 1, 7 or 30 day share duration.');
    const snap=await accountRef.collection('files').doc(id).get();if(!snap.exists)throw httpError(404,'File not found.');
    const f=snap.data(),token=crypto.randomBytes(32).toString('hex'),tokenHash=crypto.createHash('sha256').update(token).digest('hex'),shareId=crypto.randomUUID(),expiresAt=Date.now()+days*86400000;
@@ -209,11 +210,11 @@ module.exports=async function handler(req,res){
    await ref.set({revoked:true,revokedAt:new Date()},{merge:true});return res.status(200).json({ok:true,revoked:true});
   }
   if(action==='download'){
-   const id=String(body.id||'');if(!/^[a-f0-9-]{36}$/i.test(id))throw httpError(400,'Invalid file reference.');
+   const id=String(body.id||'');if(!validFileId(id))throw httpError(400,'Invalid file reference.');
    const snap=await accountRef.collection('files').doc(id).get();if(!snap.exists)throw httpError(404,'File not found.');const f=snap.data(),{bucket,s3}=b2(),command=new GetObjectCommand({Bucket:bucket,Key:f.objectKey,ResponseContentDisposition:'attachment; filename="'+safeName(f.name)+'"'});return res.status(200).json({ok:true,downloadUrl:await getSignedUrl(s3,command,{expiresIn:300}),expiresIn:300});
   }
   if(action==='delete'){
-   const id=String(body.id||'');if(!/^[a-f0-9-]{36}$/i.test(id))throw httpError(400,'Invalid file reference.');
+   const id=String(body.id||'');if(!validFileId(id))throw httpError(400,'Invalid file reference.');
    const fr=accountRef.collection('files').doc(id),snap=await fr.get();if(!snap.exists)throw httpError(404,'File not found.');const f=snap.data(),{bucket,s3}=b2();await s3.send(new DeleteObjectCommand({Bucket:bucket,Key:f.objectKey}));
    await db.runTransaction(async tx=>{const [ar,fs]=await Promise.all([tx.get(accountRef),tx.get(fr)]);if(!fs.exists)return;const a=ar.data()||{};tx.update(accountRef,{usedBytes:Math.max(0,Number(a.usedBytes||0)-Number(fs.data().size||0)),updatedAt:new Date()});tx.delete(fr)});
    await accountRef.collection('audit').add({event:'file_deleted',fileId:id,name:f.name||'File',size:Number(f.size||0),actor:c.uid,createdAt:new Date()});
