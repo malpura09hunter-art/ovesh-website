@@ -1,0 +1,34 @@
+
+.ov-photos-studio-nav{margin-top:10px;padding-top:8px;border-top:1px solid #e8e8eb}
+.ov-photos-studio-button{min-height:34px;padding:0 12px;border:1px solid #d8d8dd;border-radius:9px;background:#fff;color:#29292e;font:600 11px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer}
+.ov-photos-studio-toolbar{display:flex;align-items:center;gap:8px;padding:10px 20px;border-bottom:1px solid #ededf0;background:#fafafa}
+.ov-photos-studio-toolbar button{border:1px solid #dedee3;background:#fff;color:#333;border-radius:8px;padding:7px 11px;font-size:11px;cursor:pointer}
+.ov-photos-studio-toolbar span{margin-left:auto;color:#929299;font-size:10px}
+.ov-photos-studio-grid{display:block!important}
+.ov-photos-studio-heading{margin:8px 0 22px}
+.ov-photos-studio-heading h2{font-size:22px;margin:0 0 5px;color:#1d1d1f}
+.ov-photos-studio-heading p,.ov-photos-studio-note{font-size:12px;color:#85858b;line-height:1.6}
+.ov-photos-studio-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.ov-photos-studio-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:14px;border:1px solid #e7e7eb;border-radius:12px;background:#fff;color:#242428;text-align:left;cursor:pointer}
+.ov-photos-studio-card:hover{border-color:#b9b9c1;background:#fafafa}
+.ov-photos-studio-thumb{display:grid;place-items:center;width:100%;height:76px;border-radius:8px;background:#f0f0f3;color:#777;font-size:25px}
+.ov-photos-studio-card strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.ov-photos-studio-card small{color:#888;font-size:10px}
+.ov-photos-place-list{display:grid;gap:10px}
+.ov-photos-place-list a{padding:14px;border:1px solid #e6e6ea;border-radius:10px;color:#246bc2;text-decoration:none;font-size:12px}
+.ov-photos-editor,.ov-photos-slideshow{position:fixed;inset:0;z-index:100050;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.92)}
+.ov-photos-editor-panel{display:flex;flex-direction:column;gap:16px;width:min(100%,1000px);max-height:95vh;padding:18px;border-radius:16px;background:#f8f8fa;color:#222;overflow:auto}
+.ov-photos-editor-panel header{display:flex;align-items:center;justify-content:space-between}
+.ov-photos-editor-panel header div{display:flex;flex-direction:column;gap:4px}
+.ov-photos-editor-panel header small{color:#888;font-size:11px}
+.ov-photos-editor-panel header button,.ov-photos-slide-close{width:36px;height:36px;border:0;border-radius:50%;background:#e9e9ed;font-size:23px;cursor:pointer}
+.ov-photos-editor-panel canvas{display:block;max-width:100%;max-height:55vh;object-fit:contain;margin:auto;background:#eee}
+.ov-photos-editor-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.ov-photos-editor-controls label{display:grid;gap:5px;min-width:130px;color:#555;font-size:11px}
+.ov-photos-editor-controls button{padding:9px 12px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:11px;cursor:pointer}
+.ov-photos-editor-controls button[data-save]{background:#087cf0;color:white;border-color:#087cf0}
+.ov-photos-slideshow{flex-direction:column;gap:16px}
+.ov-photos-slideshow img{max-width:90vw;max-height:82vh;object-fit:contain}
+.ov-photos-slide-close{position:absolute;top:18px;right:20px}
+.ov-photos-slide-caption{color:#fff;font-size:13px}
+@media(max-width:760px){.ov-photos-studio-toolbar{flex-wrap:wrap;padding:8px 12px}.ov-photos-studio-toolbar span{width:100%;margin:0}.ov-photos-studio-button{font-size:10px}.ov-photos-studio-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-photos-editor-controls{display:grid;grid-template-columns:1fr 1fr}.ov-photos-editor-controls label{min-width:0}}
