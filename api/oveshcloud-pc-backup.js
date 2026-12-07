@@ -1,11 +1,14 @@
 const crypto = require('crypto');
 const path = require('path');
 const {
-  S3Client, ListObjectVersionsCommand, HeadObjectCommand, PutObjectCommand
+  S3Client,
+  ListObjectVersionsCommand,
+  HeadObjectCommand,
+  PutObjectCommand
 } = require('@aws-sdk/client-s3');
 const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
 
-const QUOTA_BYTES = 10_000_000_000; // Backblaze's first 10 GB is decimal GB.
+const QUOTA_BYTES = 10_000_000_000;
 const MAX_SINGLE_PUT_BYTES = 5 * 1024 * 1024 * 1024;
 
 function readSession(req) {
@@ -16,13 +19,20 @@ function readSession(req) {
   const token = cookies.ovesh_cloud_session || String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   const [payload, signature] = String(token).split('.');
   const secret = process.env.OVESH_CLOUD_SESSION_SECRET || process.env.OVESH_CLOUD_PASSWORD;
-  if (!payload || !signature || !secret) throw Object.assign(new Error('Sign in to OV CLOUD on this device first.'), { statusCode: 401 });
+  if (!payload || !signature || !secret) {
+    throw Object.assign(new Error('Sign in to OV CLOUD on this device first.'), { statusCode: 401 });
+  }
   const expected = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
   const a = Buffer.from(signature), b = Buffer.from(expected);
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) throw Object.assign(new Error('Your OV CLOUD session is invalid. Sign in again.'), { statusCode: 401 });
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    throw Object.assign(new Error('Your OV CLOUD session is invalid. Sign in again.'), { statusCode: 401 });
+  }
   let data;
-  try { data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')); } catch { throw Object.assign(new Error('Your OV CLOUD session is invalid.'), { statusCode: 401 }); }
-  if (!data.exp || Date.now() > Number(data.exp)) throw Object.assign(new Error('Your OV CLOUD session has expired. Sign in again.'), { statusCode: 401 });
+  try { data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')); }
+  catch { throw Object.assign(new Error('Your OV CLOUD session is invalid.'), { statusCode: 401 }); }
+  if (!data.exp || Date.now() > Number(data.exp)) {
+    throw Object.assign(new Error('Your OV CLOUD session has expired. Sign in again.'), { statusCode: 401 });
+  }
   return { uid: String(data.u || 'OVESH').replace(/[^a-zA-Z0-9._-]/g, '_') };
 }
 
@@ -47,7 +57,10 @@ function storageConfig() {
 }
 
 function safeSegment(value, fallback) {
-  const clean = String(value || '').normalize('NFKC').replace(/[\\/]+/g, '_').replace(/[^a-zA-Z0-9._ -]/g, '_').trim().replace(/\s+/g, ' ').slice(0, 100);
+  const clean = String(value || '').normalize('NFKC')
+    .replace(/[\\/]+/g, '_')
+    .replace(/[^a-zA-Z0-9._ -]/g, '_')
+    .trim().replace(/\s+/g, ' ').slice(0, 100);
   if (!clean || clean === '.' || clean === '..') return fallback;
   return clean;
 }
@@ -64,12 +77,12 @@ function safeRelativePath(value) {
 function contentTypeFor(name) {
   const ext = path.extname(name).toLowerCase();
   return ({
-    '.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.gif':'image/gif','.webp':'image/webp',
-    '.pdf':'application/pdf','.txt':'text/plain','.md':'text/markdown','.csv':'text/csv',
-    '.json':'application/json','.docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.gif':'image/gif', '.webp':'image/webp',
+    '.pdf':'application/pdf', '.txt':'text/plain', '.md':'text/markdown', '.csv':'text/csv',
+    '.json':'application/json', '.docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     '.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     '.pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-    '.mp4':'video/mp4','.mov':'video/quicktime','.mp3':'audio/mpeg','.wav':'audio/wav',
+    '.mp4':'video/mp4', '.mov':'video/quicktime', '.mp3':'audio/mpeg', '.wav':'audio/wav',
     '.zip':'application/zip'
   })[ext] || 'application/octet-stream';
 }
@@ -78,8 +91,10 @@ async function getUsage(s3, bucket) {
   let keyMarker, versionIdMarker, usedBytes = 0, fileCount = 0;
   do {
     const page = await s3.send(new ListObjectVersionsCommand({
-      Bucket: bucket, KeyMarker: keyMarker,
-      VersionIdMarker: versionIdMarker, MaxKeys: 1000
+      Bucket: bucket,
+      KeyMarker: keyMarker,
+      VersionIdMarker: versionIdMarker,
+      MaxKeys: 1000
     }));
     for (const item of page.Versions || []) {
       const key = String(item.Key || '');
@@ -87,11 +102,91 @@ async function getUsage(s3, bucket) {
       usedBytes += Number(item.Size || 0);
       fileCount += 1;
     }
-    keyMarker = page.IsTruncated ? page.NextKeyMarker : undefined;
-    versionIdMarker = page.IsTruncated ? page.NextVersionIdMarker : undefined;
+    if (!page.IsTruncated) break;
+    keyMarker = page.NextKeyMarker;
+    versionIdMarker = page.NextVersionIdMarker;
   } while (keyMarker || versionIdMarker);
+
   return {
-    quotaBytes: QUOTA_BYTES, usedBytes,
-    remainingBytes: Math.max(0, QUOTA_BYTES - usedBytes), fileCount
+    quotaBytes: QUOTA_BYTES,
+    usedBytes,
+    remainingBytes: Math.max(0, QUOTA_BYTES - usedBytes),
+    fileCount
   };
 }
+
+module.exports = async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed.' });
+
+  try {
+    const user = readSession(req);
+    const { bucket, s3 } = storageConfig();
+    const body = req.body || {};
+
+    if (body.action === 'status') {
+      const storage = await getUsage(s3, bucket);
+      return res.status(200).json({ ok: true, storage, backupRoot: 'PC BACKUP' });
+    }
+
+    if (body.action === 'presign') {
+      const size = Number(body.size);
+      if (!Number.isSafeInteger(size) || size < 0) {
+        return res.status(400).json({ ok: false, error: 'Invalid file size.' });
+      }
+      if (size > MAX_SINGLE_PUT_BYTES) {
+        return res.status(413).json({ ok: false, code: 'FILE_TOO_LARGE', error: 'This file is larger than the 5 GB single-upload limit.' });
+      }
+
+      const folder = safeSegment(body.folderName, 'Selected folder');
+      const relativePath = safeRelativePath(body.relativePath);
+      const objectKey = `users/${user.uid}/PC BACKUP/${folder}/${relativePath}`;
+      const storage = await getUsage(s3, bucket);
+
+      // B2 retains previous versions of overwritten objects. Count the complete
+      // incoming version so the quota reflects actual stored bytes, not just latest files.
+      if (storage.usedBytes + size > QUOTA_BYTES) {
+        return res.status(413).json({
+          ok: false,
+          code: 'STORAGE_QUOTA_EXCEEDED',
+          error: 'The configured OV CLOUD storage bucket has reached its 10 GB limit. Remove cloud data to make space.',
+          storage
+        });
+      }
+
+      const contentType = contentTypeFor(relativePath);
+      const command = new PutObjectCommand({ Bucket: bucket, Key: objectKey, ContentType: contentType });
+      const uploadUrl = await getSignedUrl(s3, command, { expiresIn: 900 });
+      return res.status(200).json({
+        ok: true, uploadUrl, objectKey, contentType, expectedSize: size, expiresIn: 900, storage
+      });
+    }
+
+    if (body.action === 'verify') {
+      const objectKey = String(body.objectKey || '');
+      const expectedSize = Number(body.size);
+      if (!objectKey.startsWith(`users/${user.uid}/PC BACKUP/`) || objectKey.includes('..')) {
+        return res.status(403).json({ ok: false, error: 'Backup object access denied.' });
+      }
+      if (!Number.isSafeInteger(expectedSize) || expectedSize < 0) {
+        return res.status(400).json({ ok: false, error: 'Invalid expected file size.' });
+      }
+      const head = await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: objectKey }));
+      const actualSize = Number(head.ContentLength || 0);
+      if (actualSize !== expectedSize) {
+        return res.status(409).json({ ok: false, error: 'Uploaded file size verification failed.' });
+      }
+      const storage = await getUsage(s3, bucket);
+      return res.status(200).json({ ok: true, verified: true, objectKey, size: actualSize, storage });
+    }
+
+    return res.status(400).json({ ok: false, error: 'Unknown PC backup action.' });
+  } catch (error) {
+    console.error('OV CLOUD PC BACKUP:', error);
+    const status = Number(error?.statusCode) || 500;
+    const message = status >= 500
+      ? 'OV CLOUD could not complete this backup request. Try again later.'
+      : String(error.message || 'Request failed.');
+    return res.status(status).json({ ok: false, error: message });
+  }
+};
