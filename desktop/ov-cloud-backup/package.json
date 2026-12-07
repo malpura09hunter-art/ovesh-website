@@ -16,8 +16,8 @@
     "electron-builder": "^26.18.1"
   },
   "build": {
-    "appId": "tech.oveshmalpura.ovcloud.backup",
-    "productName": "OV CLOUD Backup",
+    "appId": "tech.oveshmalpura.ovdesktop",
+    "productName": "OV Desktop",
     "directories": {
       "output": "dist"
     },
