@@ -3,8 +3,8 @@ let latest = null;
 
 function bytes(value) {
   const n = Number(value || 0);
-  if (n < 1024 ** 3) return (n / 1024 ** 2).toFixed(n ? 1 : 0) + ' MB';
-  return (n / 1024 ** 3).toFixed(2) + ' GB';
+  if (n < 1_000_000_000) return (n / 1_000_000).toFixed(n ? 1 : 0) + ' MB';
+  return (n / 1_000_000_000).toFixed(2) + ' GB';
 }
 function render(state) {
   latest = state;
@@ -16,7 +16,7 @@ function render(state) {
   $('statusDot').style.background = /attention|required|full/i.test(state.syncStatus || '') ? '#e4a65b' : '#35c78b';
   $('folderCount').textContent = (state.folders || []).length + ' selected';
   $('storageUsed').textContent = bytes(used);
-  $('storageCaption').textContent = 'of 10 GB used across your OV CLOUD account';
+  $('storageCaption').textContent = 'of 10 GB allowed in this OV CLOUD storage bucket';
   $('storageMeter').style.width = percent + '%';
   $('storagePercent').textContent = percent.toFixed(1) + '% used';
   $('storageRemaining').textContent = bytes(remaining) + ' available';
