@@ -224,6 +224,8 @@ function attachWatcher(folder) {
   watcher.on('change', file => enqueue(file, folder.path, folder.name));
   watcher.on('error', error => {
     state.lastError = 'Folder watcher: ' + error.message;
+    folder.available = false;
+    saveState().catch(() => {});
     watchers.delete(folder.id);
     watcher.close().catch(() => {});
     emitState();
@@ -413,7 +415,13 @@ setInterval(async () => {
       await saveState();
       emitState();
       processQueue();
-    } catch { folder.available = false; }
+    } catch {
+      if (folder.available !== false) {
+        folder.available = false;
+        await saveState();
+        emitState();
+      }
+    }
   }
 }, 30000);
 app.on('before-quit', async () => {
