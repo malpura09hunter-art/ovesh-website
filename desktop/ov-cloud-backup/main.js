@@ -144,6 +144,7 @@ async function uploadEntry(entry) {
   });
   await httpsPut(signed.uploadUrl, entry.filePath, stat.size, signed.contentType);
   const verified = await apiRequest({ action: 'verify', objectKey: signed.objectKey, size: stat.size });
+  if (!verified.verified) throw new Error('OV CLOUD could not verify the uploaded file.');
 
   state.synced[entry.filePath] = {
     size: stat.size,
