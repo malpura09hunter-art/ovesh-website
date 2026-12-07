@@ -3,6 +3,8 @@ const path = require('path');
 const {
   S3Client,
   ListObjectVersionsCommand,
+  ListObjectsV2Command,
+  GetObjectCommand,
   HeadObjectCommand,
   PutObjectCommand
 } = require('@aws-sdk/client-s3');
@@ -146,6 +148,37 @@ module.exports = async function handler(req, res) {
       await ensureBackupRoot(s3, bucket, user.uid);
       const storage = await getUsage(s3, bucket);
       return res.status(200).json({ ok: true, storage, backupRoot: 'PC BACKUP AUTO' });
+    }
+
+
+    if (body.action === 'list') {
+      const prefix = `users/${user.uid}/PC BACKUP AUTO/`;
+      let continuationToken; const files = [];
+      do {
+        const page = await s3.send(new ListObjectsV2Command({ Bucket: bucket, Prefix: prefix, ContinuationToken: continuationToken, MaxKeys: 1000 }));
+        for (const item of page.Contents || []) {
+          const key = String(item.Key || '');
+          if (!key || key.endsWith('/.ovesh-folder')) continue;
+          const relative = key.slice(prefix.length).split('/');
+          const folder = relative.shift() || 'PC';
+          const relativePath = relative.join('/');
+          const name = relative[relative.length - 1] || folder;
+          files.push({ objectKey:key, folder, relativePath, name, size:Number(item.Size||0), lastModified:item.LastModified||null });
+        }
+        continuationToken = page.IsTruncated ? page.NextContinuationToken : undefined;
+      } while (continuationToken);
+      files.sort((a,b)=>String(b.lastModified||'').localeCompare(String(a.lastModified||'')));
+      const storage = await getUsage(s3,bucket);
+      return res.status(200).json({ok:true,files,storage});
+    }
+
+    if (body.action === 'download') {
+      const objectKey = String(body.objectKey || '');
+      if (!objectKey.startsWith(`users/${user.uid}/PC BACKUP AUTO/`) || objectKey.includes('..')) {
+        return res.status(403).json({ok:false,error:'Backup object access denied.'});
+      }
+      const command = new GetObjectCommand({Bucket:bucket,Key:objectKey,ResponseContentDisposition:`attachment; filename="${path.basename(objectKey).replace(/["\\\\]/g,'_')}"`});
+      return res.status(200).json({ok:true,downloadUrl:await getSignedUrl(s3,command,{expiresIn:900})});
     }
 
     if (body.action === 'presign') {
