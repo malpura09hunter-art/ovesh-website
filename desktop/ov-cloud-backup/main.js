@@ -10,6 +10,7 @@ const CLOUD_ORIGIN = (process.env.OV_CLOUD_ORIGIN || 'https://oveshmalpura.tech'
 const CLOUD_HOME = CLOUD_ORIGIN + '/oveshcloud/';
 const API_URL = CLOUD_ORIGIN + '/api/oveshcloud-pc-backup';
 const MAX_FILE_BYTES = 5 * 1024 * 1024 * 1024;
+app.setName('OV Desktop');
 
 let mainWindow;
 let loginWindow;
@@ -56,7 +57,7 @@ function publicState() {
 }
 function emitState() {
   if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('backup:state', publicState());
-  if (tray) tray.setToolTip('OV CLOUD Backup — ' + state.syncStatus);
+  if (tray) tray.setToolTip('OV Desktop — ' + state.syncStatus);
 }
 async function cloudCookie() {
   const cookies = await session.defaultSession.cookies.get({ url: CLOUD_ORIGIN, name: 'ovesh_cloud_session' });
@@ -348,7 +349,7 @@ async function removeFolder(id) {
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1040, height: 760, minWidth: 760, minHeight: 600,
-    title: 'OV CLOUD Backup',
+    title: 'OV Desktop',
     backgroundColor: '#080d16',
     autoHideMenuBar: true,
     webPreferences: {
@@ -370,9 +371,9 @@ function createWindow() {
 function createTray() {
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="9" fill="#111b2c"/><path d="M16 5.5 26 16 16 26.5 6 16Z" fill="none" stroke="#78aaff" stroke-width="2.2"/><circle cx="16" cy="16" r="3" fill="#78aaff"/></svg>';
   tray = new Tray(nativeImage.createFromDataURL('data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')));
-  tray.setToolTip('OV CLOUD Backup');
+  tray.setToolTip('OV Desktop');
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Open OV CLOUD Backup', click: () => mainWindow?.show() },
+    { label: 'Open OV Desktop', click: () => mainWindow?.show() },
     { label: 'Back up now', click: () => { for (const folder of state.folders) walkFolder(folder.path, folder.name); } },
     { label: state.paused ? 'Resume backup' : 'Pause backup', click: async () => { state.paused = !state.paused; await saveState(); if (!state.paused) { for (const folder of state.folders) walkFolder(folder.path, folder.name); processQueue(); } emitState(); } },
     { type: 'separator' },
