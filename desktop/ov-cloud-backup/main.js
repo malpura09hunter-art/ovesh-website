@@ -83,7 +83,7 @@ async function apiRequest(body) {
 async function refreshStorage() {
   const result = await apiRequest({ action: 'status' });
   state.storage = result.storage;
-  quotaBlocked = Number(state.storage.remainingBytes) <= 0;
+  quotaBlocked = false; // A full quota may still permit replacing an existing backup object.
   await saveState();
   emitState();
   return result.storage;
@@ -167,7 +167,7 @@ async function processQueue() {
         await uploadEntry(entry);
       } catch (error) {
         state.lastError = error.message || 'Backup failed.';
-        if (error.code === 'STORAGE_QUOTA_EXCEEDED' || error.status === 413) {
+        if (error.code === 'STORAGE_QUOTA_EXCEEDED') {
           quotaBlocked = true;
           state.syncStatus = 'Storage full';
           queue.set(key, entry);
