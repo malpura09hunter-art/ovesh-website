@@ -8,7 +8,7 @@ A Windows desktop backup agent that lets a signed-in OV CLOUD owner select **any
 
 - The application uses the existing OV CLOUD session cookie; it does not store the cloud password or Backblaze credentials.
 - The API signs short-lived Backblaze B2 upload URLs. File bytes travel directly from the PC to B2, not through a Vercel Function.
-- The API checks the account's **shared 10 GB quota** before issuing an upload URL. Existing files and retained B2 versions in OV CLOUD count toward the same quota.
+- The API checks a **10 GB (10,000,000,000-byte) bucket-wide cap** before issuing an upload URL. All objects and retained versions in the configured B2 bucket count toward it, not just this PC backup.
 - Re-uploading a changed file creates a new Backblaze object version at the same deterministic key. Every retained version is counted against the 10 GB quota, so backup history cannot silently exceed the limit.
 - A single PUT is limited to 5 GiB. Larger files need a future multipart-upload implementation.
 - Removing a folder from the app only stops monitoring it. It does not delete the cloud copy.
@@ -46,7 +46,7 @@ The NSIS installer is written to `dist/`.
 
 1. Test sign-in and session expiry against the production OV CLOUD login before distributing.
 2. Confirm the Backblaze application key is restricted to the intended bucket and permissions.
-3. Confirm the existing 10 GiB account quota is the policy intended for this account. The API counts all objects under the user's storage prefix, not only PC Backup.
+3. Confirm this configured B2 bucket is the only bucket using the account's free 10 GB allowance. This endpoint counts every object version in the configured bucket, including other OV CLOUD files.
 4. Test quota exhaustion, interrupted uploads, external-drive removal, and app restart. B2 keeps previous object versions; these intentionally consume the same quota as backup history.
 5. Sign and code-sign the Windows installer before public distribution.
 6. Add multipart uploads for files larger than 5 GiB before claiming support for them.
