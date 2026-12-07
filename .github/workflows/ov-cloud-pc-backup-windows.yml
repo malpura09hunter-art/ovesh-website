@@ -1,9 +1,17 @@
 name: Build OV CLOUD PC Backup
 on:
+  push:
+    branches: [feature/ov-cloud-windows-pc-backup]
+    paths:
+      - "api/oveshcloud-pc-backup.js"
+      - "api/backblaze.js"
+      - "desktop/ov-cloud-backup/**"
+      - ".github/workflows/ov-cloud-pc-backup-windows.yml"
   pull_request:
     branches: [main]
     paths:
       - "api/oveshcloud-pc-backup.js"
+      - "api/backblaze.js"
       - "desktop/ov-cloud-backup/**"
       - ".github/workflows/ov-cloud-pc-backup-windows.yml"
   workflow_dispatch:
@@ -22,6 +30,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check api/oveshcloud-pc-backup.js
+          node --check api/backblaze.js
           node --check desktop/ov-cloud-backup/main.js
           node --check desktop/ov-cloud-backup/preload.js
           node --check desktop/ov-cloud-backup/renderer/app.js
