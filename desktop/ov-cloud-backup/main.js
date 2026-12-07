@@ -120,7 +120,7 @@ async function waitUntilStable(filePath) {
 }
 function enqueue(filePath, root, folder) {
   if (state.paused || quotaBlocked) return;
-  queue.set(filePath, { filePath, root, folder });
+  queue.set(filePath, { filePath, root, folder, attempts: 0 });
   emitState();
   processQueue().catch(err => console.error('OV CLOUD queue:', err));
 }
