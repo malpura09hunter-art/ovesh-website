@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 const path = require('path');
 const {
-  S3Client, ListObjectVersionsCommand, HeadObjectCommand, PutObjectCommand, DeleteObjectCommand
+  S3Client, ListObjectVersionsCommand, HeadObjectCommand, PutObjectCommand
 } = require('@aws-sdk/client-s3');
 const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
 
@@ -72,26 +72,6 @@ function contentTypeFor(name) {
     '.mp4':'video/mp4','.mov':'video/quicktime','.mp3':'audio/mpeg','.wav':'audio/wav',
     '.zip':'application/zip'
   })[ext] || 'application/octet-stream';
-}
-
-async function listKeyVersions(s3, bucket, key) {
-  let keyMarker, versionIdMarker;
-  const versions = [];
-  do {
-    const page = await s3.send(new ListObjectVersionsCommand({
-      Bucket: bucket, Prefix: key, KeyMarker: keyMarker,
-      VersionIdMarker: versionIdMarker, MaxKeys: 1000
-    }));
-    for (const item of page.Versions || []) if (item.Key === key) versions.push({
-      versionId: item.VersionId, size: Number(item.Size || 0)
-    });
-    for (const item of page.DeleteMarkers || []) if (item.Key === key) versions.push({
-      versionId: item.VersionId, size: 0, deleteMarker: true
-    });
-    keyMarker = page.IsTruncated ? page.NextKeyMarker : undefined;
-    versionIdMarker = page.IsTruncated ? page.NextVersionIdMarker : undefined;
-  } while (keyMarker || versionIdMarker);
-  return versions;
 }
 
 async function getUsage(s3, bucket, uid) {
