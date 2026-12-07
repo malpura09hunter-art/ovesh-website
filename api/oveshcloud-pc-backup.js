@@ -195,8 +195,9 @@ module.exports = async function handler(req, res) {
       if (actualSize !== expectedSize) {
         return res.status(409).json({ ok: false, error: 'Uploaded file size verification failed.' });
       }
-      const storage = await getUsage(s3, bucket);
-      return res.status(200).json({ ok: true, verified: true, objectKey, size: actualSize, storage });
+      // Presign already performed the bucket-wide quota scan. Keep verification to a
+      // single-object HEAD so large folder backups do not rescan the whole bucket twice per file.
+      return res.status(200).json({ ok: true, verified: true, objectKey, size: actualSize });
     }
 
     return res.status(400).json({ ok: false, error: 'Unknown PC backup action.' });
