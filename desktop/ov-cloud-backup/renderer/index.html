@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OV Desktop — OV CLOUD</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#080d16;color:#e9eef8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,rgba(48,92,155,.18),transparent 38%),#080d16}
+.shell{max-width:900px;margin:0 auto;padding:34px 30px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:34px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #314765;border-radius:14px;display:grid;place-items:center;color:#8db9ff;font-size:22px;background:#101a2b}
+.brand strong{display:block;font-size:16px;letter-spacing:.04em}.brand small{display:block;color:#77869d;margin-top:4px;font-size:11px;letter-spacing:.12em}
+.status{font-size:12px;color:#9baac0;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#35c78b;box-shadow:0 0 12px #35c78b66}
+.hero{padding:26px 28px;border:1px solid #202e43;border-radius:22px;background:linear-gradient(135deg,rgba(20,34,55,.94),rgba(12,19,31,.96));display:flex;align-items:center;justify-content:space-between;gap:20px}
+.eyebrow{color:#83aeea;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:26px;letter-spacing:-.04em;margin:9px 0 8px}.hero p{margin:0;color:#98a7bd;font-size:13px;line-height:1.6;max-width:510px}
+button{font:inherit;cursor:pointer;border:0}.primary{background:#397fe0;color:white;border-radius:11px;padding:12px 17px;font-size:12px;font-weight:700;white-space:nowrap}.primary:hover{background:#4b8ff0}.secondary{background:#172338;border:1px solid #2a3c57;color:#d8e5f7;border-radius:10px;padding:10px 13px;font-size:11px}.danger{background:transparent;color:#d58d8d;border:1px solid #53353a;border-radius:9px;padding:7px 10px;font-size:10px}
+.grid{display:grid;grid-template-columns:1.3fr .7fr;gap:15px;margin-top:16px}.panel{border:1px solid #202d41;border-radius:18px;background:rgba(12,19,31,.88);padding:19px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.panel h2{font-size:13px;margin:0}.muted{color:#77869d;font-size:11px}.folder-list{display:grid;gap:9px}.folder{display:flex;align-items:center;gap:12px;border:1px solid #1d2a3e;background:#0d1625;border-radius:12px;padding:12px}.folder-icon{width:36px;height:36px;border-radius:10px;background:#192943;color:#e1b96e;display:grid;place-items:center;font-size:17px;flex:0 0 auto}.folder-meta{min-width:0;flex:1}.folder-name{font-size:12px;font-weight:650}.folder-path{font-size:10px;color:#71819a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.folder-status{font-size:9px;color:#62c99c;margin-top:5px}.folder-status.offline{color:#e4a65b}.empty{border:1px dashed #2a3b55;border-radius:13px;padding:26px 16px;text-align:center;color:#8190a7;font-size:12px;line-height:1.7}
+.storage-number{font-size:30px;font-weight:700;letter-spacing:-.05em;margin:9px 0 2px}.storage-caption{color:#8493aa;font-size:10px}.meter{height:7px;border-radius:99px;background:#1d2a3d;overflow:hidden;margin:17px 0 9px}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#3983e8,#48c99b);border-radius:99px;transition:width .25s}
+.storage-foot{display:flex;justify-content:space-between;color:#8291a7;font-size:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.note{margin-top:14px;color:#6f7f96;font-size:10px;line-height:1.6}.activity{margin-top:15px}.activity-line{font-size:11px;color:#a9b6c9;line-height:1.6}.error{color:#ffaaa5}.footer{margin-top:24px;color:#64748a;font-size:10px;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:700px){.shell{padding:22px 16px}.hero{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><div class="mark">◈</div><div><strong>OV DESKTOP</strong><small>CONNECTED TO OV CLOUD</small></div></div>
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Checking connection…</span></div>
+  </header>
+  <section class="hero">
+    <div><div class="eyebrow">OV DESKTOP · PC BACKUP</div><h1>Your files. Always protected.</h1><p>Select any folder from your PC or connected drive. OV CLOUD watches for new and changed files and backs them up automatically in the background.</p></div>
+    <button class="primary" id="addFolder">＋ Add folder</button>
+  </section>
+  <section class="grid">
+    <div class="panel">
+      <div class="panel-head"><h2>Folders on this PC</h2><span class="muted" id="folderCount">0 selected</span></div>
+      <div class="folder-list" id="folderList"><div class="empty">No folders selected yet.<br>Choose any folder on C:, D:, E: or an external drive.</div></div>
+      <div class="actions"><button class="secondary" id="signIn">Sign in to OV CLOUD</button><button class="secondary" id="syncNow">Back up now</button><button class="secondary" id="pause">Pause backup</button></div>
+      <div class="note">Removing a folder here only stops monitoring it. Existing cloud backups are kept and are never deleted by this action.</div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>Cloud storage</h2>
+        <div class="storage-number" id="storageUsed">0 GB</div>
+        <div class="storage-caption" id="storageCaption">of 10 GB used across your OV CLOUD account</div>
+        <div class="meter"><span id="storageMeter"></span></div>
+        <div class="storage-foot"><span id="storagePercent">0% used</span><span id="storageRemaining">10 GB available</span></div>
+        <div class="note">The 10 GB limit is shared with your other OV CLOUD files. Uploads stop at the limit. No automatic paid upgrade.</div>
+      </div>
+      <div class="panel activity">
+        <div class="panel-head"><h2>Backup activity</h2><span class="muted" id="queueCount">0 queued</span></div>
+        <div class="activity-line" id="currentActivity">Waiting for folders.</div>
+        <div class="activity-line muted" id="lastSync" style="margin-top:7px">No completed backup yet.</div>
+        <div class="activity-line error" id="lastError" style="margin-top:7px"></div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer"><span>OV CLOUD Backup · Windows</span><button class="secondary" id="openCloud">Open OV CLOUD</button></footer>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>

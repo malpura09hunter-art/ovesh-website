@@ -1,0 +1,49 @@
+{
+  "name": "ov-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OV Desktop — automatic PC backup for OV CLOUD",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.1"
+  },
+  "build": {
+    "appId": "tech.oveshmalpura.ovcloud.backup",
+    "productName": "OV CLOUD Backup",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "productName": "OV Desktop"
+}
