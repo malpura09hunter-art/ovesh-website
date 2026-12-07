@@ -1,18 +1,37 @@
-name: Build OV CLOUD Windows Backup
+name: Build OV CLOUD PC Backup
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "api/oveshcloud-pc-backup.js"
+      - "desktop/ov-cloud-backup/**"
+      - ".github/workflows/ov-cloud-pc-backup-windows.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check api/oveshcloud-pc-backup.js
+          node --check desktop/ov-cloud-backup/main.js
+          node --check desktop/ov-cloud-backup/preload.js
+          node --check desktop/ov-cloud-backup/renderer/app.js
+          node -e "JSON.parse(require('fs').readFileSync('desktop/ov-cloud-backup/package.json','utf8'))"
+
   build-windows:
     runs-on: windows-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install desktop app dependencies
@@ -21,7 +40,7 @@ jobs:
       - name: Build Windows installer
         working-directory: desktop/ov-cloud-backup
         run: npm run dist:win
-      - name: Upload installer artifact
+      - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
           name: OV-CLOUD-PC-Backup-Windows
