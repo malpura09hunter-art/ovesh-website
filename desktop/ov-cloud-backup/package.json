@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "electron": "^45.6.1",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.18.1"
   },
   "build": {
     "appId": "tech.oveshmalpura.ovcloud.backup",
