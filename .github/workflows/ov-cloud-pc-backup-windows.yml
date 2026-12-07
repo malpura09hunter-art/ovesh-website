@@ -22,6 +22,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check api/oveshcloud-pc-backup.js
+          node --check api/backblaze.js
           node --check desktop/ov-cloud-backup/main.js
           node --check desktop/ov-cloud-backup/preload.js
           node --check desktop/ov-cloud-backup/renderer/app.js
