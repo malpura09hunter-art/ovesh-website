@@ -163,6 +163,10 @@ async function processQueue() {
     while (queue.size && !state.paused && !quotaBlocked) {
       const [key, entry] = queue.entries().next().value;
       queue.delete(key);
+      if (entry.retryAt && entry.retryAt > Date.now()) {
+        await new Promise(resolve => setTimeout(resolve, entry.retryAt - Date.now()));
+      }
+      if (state.paused) { queue.set(key, entry); break; }
       try {
         await uploadEntry(entry);
       } catch (error) {
@@ -173,6 +177,10 @@ async function processQueue() {
           queue.set(key, entry);
         } else {
           console.error('OV CLOUD file backup failed:', error);
+          const attempts = Number(entry.attempts || 0) + 1;
+          if (attempts < 4) {
+            queue.set(key, { ...entry, attempts, retryAt: Date.now() + Math.min(30000, 2000 * (2 ** attempts)) });
+          }
           state.syncStatus = 'Needs attention';
         }
         emitState();
