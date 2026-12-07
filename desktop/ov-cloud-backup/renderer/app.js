@@ -9,7 +9,7 @@ function bytes(value) {
 function render(state) {
   latest = state;
   const used = Number(state.storage?.usedBytes || 0);
-  const quota = Number(state.storage?.quotaBytes || 10 * 1024 ** 3);
+  const quota = Number(state.storage?.quotaBytes || 10_000_000_000);
   const remaining = Math.max(0, quota - used);
   const percent = quota ? Math.min(100, used / quota * 100) : 0;
   $('statusText').textContent = state.syncStatus || 'Ready';
