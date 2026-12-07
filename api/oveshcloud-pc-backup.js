@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 const path = require('path');
 const {
-  S3Client, ListObjectsV2Command, HeadObjectCommand, PutObjectCommand
+  S3Client, ListObjectVersionsCommand, HeadObjectCommand, PutObjectCommand, DeleteObjectCommand
 } = require('@aws-sdk/client-s3');
 const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
 
@@ -74,92 +74,45 @@ function contentTypeFor(name) {
   })[ext] || 'application/octet-stream';
 }
 
+async function listKeyVersions(s3, bucket, key) {
+  let keyMarker, versionIdMarker;
+  const versions = [];
+  do {
+    const page = await s3.send(new ListObjectVersionsCommand({
+      Bucket: bucket, Prefix: key, KeyMarker: keyMarker,
+      VersionIdMarker: versionIdMarker, MaxKeys: 1000
+    }));
+    for (const item of page.Versions || []) if (item.Key === key) versions.push({
+      versionId: item.VersionId, size: Number(item.Size || 0)
+    });
+    for (const item of page.DeleteMarkers || []) if (item.Key === key) versions.push({
+      versionId: item.VersionId, size: 0, deleteMarker: true
+    });
+    keyMarker = page.IsTruncated ? page.NextKeyMarker : undefined;
+    versionIdMarker = page.IsTruncated ? page.NextVersionIdMarker : undefined;
+  } while (keyMarker || versionIdMarker);
+  return versions;
+}
+
 async function getUsage(s3, bucket, uid) {
   const prefix = `users/${uid}/`;
-  let continuationToken, usedBytes = 0, fileCount = 0;
+  let keyMarker, versionIdMarker, usedBytes = 0, fileCount = 0;
   do {
-    const page = await s3.send(new ListObjectsV2Command({
-      Bucket: bucket, Prefix: prefix, ContinuationToken: continuationToken, MaxKeys: 1000
+    const page = await s3.send(new ListObjectVersionsCommand({
+      Bucket: bucket, Prefix: prefix, KeyMarker: keyMarker,
+      VersionIdMarker: versionIdMarker, MaxKeys: 1000
     }));
-    for (const item of page.Contents || []) {
+    for (const item of page.Versions || []) {
       const key = String(item.Key || '');
       if (!key || key.endsWith('/.ovesh-folder')) continue;
       usedBytes += Number(item.Size || 0);
       fileCount += 1;
     }
-    continuationToken = page.IsTruncated ? page.NextContinuationToken : undefined;
-  } while (continuationToken);
+    keyMarker = page.IsTruncated ? page.NextKeyMarker : undefined;
+    versionIdMarker = page.IsTruncated ? page.NextVersionIdMarker : undefined;
+  } while (keyMarker || versionIdMarker);
   return {
     quotaBytes: QUOTA_BYTES, usedBytes,
     remainingBytes: Math.max(0, QUOTA_BYTES - usedBytes), fileCount
   };
 }
-
-module.exports = async function handler(req, res) {
-  res.setHeader('Cache-Control', 'no-store');
-  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Method not allowed.' });
-  try {
-    const user = readSession(req);
-    const { bucket, s3 } = storageConfig();
-    const body = req.body || {};
-
-    if (body.action === 'status') {
-      const storage = await getUsage(s3, bucket, user.uid);
-      return res.status(200).json({ ok: true, storage, backupRoot: 'PC BACKUP' });
-    }
-
-    if (body.action === 'presign') {
-      const size = Number(body.size);
-      if (!Number.isSafeInteger(size) || size < 0) return res.status(400).json({ ok: false, error: 'Invalid file size.' });
-      if (size > MAX_SINGLE_PUT_BYTES) return res.status(413).json({ ok: false, error: 'This file is larger than the 5 GB single-upload limit.' });
-
-      const folder = safeSegment(body.folderName, 'Selected folder');
-      const relativePath = safeRelativePath(body.relativePath);
-      const objectKey = `users/${user.uid}/PC BACKUP/${folder}/${relativePath}`;
-
-      let previousSize = 0;
-      try {
-        const existing = await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: objectKey }));
-        previousSize = Number(existing.ContentLength || 0);
-      } catch (error) {
-        if (error?.name !== 'NotFound' && error?.name !== 'NoSuchKey' && error?.$metadata?.httpStatusCode !== 404) throw error;
-      }
-
-      const storage = await getUsage(s3, bucket, user.uid);
-      const projected = storage.usedBytes - previousSize + size;
-      if (projected > QUOTA_BYTES) {
-        return res.status(413).json({
-          ok: false, code: 'STORAGE_QUOTA_EXCEEDED',
-          error: 'Your OV CLOUD account has reached its shared 10 GB storage limit. Remove cloud files to make space.',
-          storage
-        });
-      }
-
-      const contentType = contentTypeFor(relativePath);
-      const command = new PutObjectCommand({ Bucket: bucket, Key: objectKey, ContentType: contentType });
-      const uploadUrl = await getSignedUrl(s3, command, { expiresIn: 900 });
-      return res.status(200).json({ ok: true, uploadUrl, objectKey, contentType, expectedSize: size, expiresIn: 900, storage });
-    }
-
-    if (body.action === 'verify') {
-      const objectKey = String(body.objectKey || '');
-      const expectedSize = Number(body.size);
-      if (!objectKey.startsWith(`users/${user.uid}/PC BACKUP/`) || objectKey.includes('..')) {
-        return res.status(403).json({ ok: false, error: 'Backup object access denied.' });
-      }
-      if (!Number.isSafeInteger(expectedSize) || expectedSize < 0) return res.status(400).json({ ok: false, error: 'Invalid expected file size.' });
-      const head = await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: objectKey }));
-      const actualSize = Number(head.ContentLength || 0);
-      if (actualSize !== expectedSize) return res.status(409).json({ ok: false, error: 'Uploaded file size verification failed.' });
-      const storage = await getUsage(s3, bucket, user.uid);
-      return res.status(200).json({ ok: true, verified: true, objectKey, size: actualSize, storage });
-    }
-
-    return res.status(400).json({ ok: false, error: 'Unknown PC backup action.' });
-  } catch (error) {
-    console.error('OV CLOUD PC BACKUP:', error);
-    const status = Number(error?.statusCode) || 500;
-    const message = status >= 500 ? 'OV CLOUD could not complete this backup request. Try again later.' : String(error.message || 'Request failed.');
-    return res.status(status).json({ ok: false, error: message });
-  }
-};
