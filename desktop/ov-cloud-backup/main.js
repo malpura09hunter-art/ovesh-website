@@ -83,7 +83,7 @@ async function apiRequest(body) {
 async function refreshStorage() {
   const result = await apiRequest({ action: 'status' });
   state.storage = result.storage;
-  quotaBlocked = false; // A full quota may still permit replacing an existing backup object.
+  quotaBlocked = false;
   await saveState();
   emitState();
   return result.storage;
@@ -191,7 +191,7 @@ async function processQueue() {
     processing = false;
     if (!state.paused && !quotaBlocked && queue.size === 0) {
       state.currentFile = '';
-      state.syncStatus = 'Up to date';
+      if (!state.lastError) state.syncStatus = 'Up to date';
       emitState();
     }
   }
