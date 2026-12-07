@@ -131,7 +131,7 @@ module.exports = async function handler(req, res) {
 
     if (body.action === 'status') {
       const storage = await getUsage(s3, bucket);
-      return res.status(200).json({ ok: true, storage, backupRoot: 'PC BACKUP' });
+      return res.status(200).json({ ok: true, storage, backupRoot: 'PC BACKUP AUTO' });
     }
 
     if (body.action === 'presign') {
@@ -145,7 +145,7 @@ module.exports = async function handler(req, res) {
 
       const folder = safeSegment(body.folderName, 'Selected folder');
       const relativePath = safeRelativePath(body.relativePath);
-      const objectKey = `users/${user.uid}/PC BACKUP/${folder}/${relativePath}`;
+      const objectKey = `users/${user.uid}/PC BACKUP AUTO/${folder}/${relativePath}`;
       const storage = await getUsage(s3, bucket);
 
       // B2 retains previous versions of overwritten objects. Count the complete
@@ -170,7 +170,7 @@ module.exports = async function handler(req, res) {
     if (body.action === 'verify') {
       const objectKey = String(body.objectKey || '');
       const expectedSize = Number(body.size);
-      if (!objectKey.startsWith(`users/${user.uid}/PC BACKUP/`) || objectKey.includes('..')) {
+      if (!objectKey.startsWith(`users/${user.uid}/PC BACKUP AUTO/`) || objectKey.includes('..')) {
         return res.status(403).json({ ok: false, error: 'Backup object access denied.' });
       }
       if (!Number.isSafeInteger(expectedSize) || expectedSize < 0) {
@@ -187,7 +187,7 @@ module.exports = async function handler(req, res) {
 
     return res.status(400).json({ ok: false, error: 'Unknown PC backup action.' });
   } catch (error) {
-    console.error('OV CLOUD PC BACKUP:', error);
+    console.error('OV CLOUD PC BACKUP AUTO:', error);
     const status = Number(error?.statusCode) || 500;
     const message = status >= 500
       ? 'OV CLOUD could not complete this backup request. Try again later.'
