@@ -19,6 +19,7 @@ A Windows desktop backup agent that lets a signed-in OV CLOUD owner select **any
 ## Requirements
 
 - Windows 10/11 x64
+- Electron 45 stable runtime and electron-builder 26 stable toolchain
 - Node.js 20 or newer for development
 - Existing OV CLOUD owner sign-in and a working `ovesh_cloud_session` cookie
 - Existing Vercel API environment variables: `OVESH_CLOUD_SESSION_SECRET` (or `OVESH_CLOUD_PASSWORD`), `B2_ENDPOINT`, `B2_REGION`, `B2_BUCKET`, `B2_KEY_ID`, and `B2_APPLICATION_KEY`
