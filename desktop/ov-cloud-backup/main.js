@@ -22,7 +22,7 @@ let state = {
   folders: [],
   paused: false,
   synced: {},
-  storage: { quotaBytes: 10 * 1024 * 1024 * 1024, usedBytes: 0, remainingBytes: 10 * 1024 * 1024 * 1024, fileCount: 0 },
+  storage: { quotaBytes: 10_000_000_000, usedBytes: 0, remainingBytes: 10_000_000_000, fileCount: 0 },
   syncStatus: 'Not connected',
   currentFile: '',
   lastError: '',
