@@ -8,8 +8,8 @@ A Windows desktop backup agent that lets a signed-in OV CLOUD owner select **any
 
 - The application uses the existing OV CLOUD session cookie; it does not store the cloud password or Backblaze credentials.
 - The API signs short-lived Backblaze B2 upload URLs. File bytes travel directly from the PC to B2, not through a Vercel Function.
-- The API checks the account's **shared 10 GiB quota** before issuing an upload URL. Existing files and retained B2 versions in OV CLOUD count toward the same quota.
-- Re-uploading a changed file creates a new Backblaze object version at the same deterministic key. Every retained version is counted against the 10 GiB quota, so backup history cannot silently exceed the limit.
+- The API checks the account's **shared 10 GB quota** before issuing an upload URL. Existing files and retained B2 versions in OV CLOUD count toward the same quota.
+- Re-uploading a changed file creates a new Backblaze object version at the same deterministic key. Every retained version is counted against the 10 GB quota, so backup history cannot silently exceed the limit.
 - A single PUT is limited to 5 GiB. Larger files need a future multipart-upload implementation.
 - Removing a folder from the app only stops monitoring it. It does not delete the cloud copy.
 - Deleting a local file does not delete the cloud copy.
