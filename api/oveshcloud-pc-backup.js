@@ -143,6 +143,7 @@ module.exports = async function handler(req, res) {
     const body = req.body || {};
 
     if (body.action === 'status') {
+      await ensureBackupRoot(s3, bucket, user.uid);
       const storage = await getUsage(s3, bucket);
       return res.status(200).json({ ok: true, storage, backupRoot: 'PC BACKUP AUTO' });
     }
