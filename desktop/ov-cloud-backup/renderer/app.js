@@ -13,7 +13,7 @@ function render(state) {
   const remaining = Math.max(0, quota - used);
   const percent = quota ? Math.min(100, used / quota * 100) : 0;
   $('statusText').textContent = state.syncStatus || 'Ready';
-  $('statusDot').style.background = /attention|required|full/i.test(state.syncStatus || '') ? '#e4a65b' : '#35c78b';
+  $('statusDot').style.background = /attention|required|full|not connected/i.test(state.syncStatus || '') ? '#e4a65b' : '#35c78b';
   $('folderCount').textContent = (state.folders || []).length + ' selected';
   $('storageUsed').textContent = bytes(used);
   $('storageCaption').textContent = 'of 10 GB allowed in this OV CLOUD storage bucket';
@@ -50,7 +50,10 @@ function render(state) {
     location.className = 'folder-path';
     location.textContent = folder.path;
     location.title = folder.path;
-    meta.append(name, location);
+    const availability = document.createElement('div');
+    availability.className = 'folder-status' + (folder.available === false ? ' offline' : '');
+    availability.textContent = folder.available === false ? 'Drive unavailable · reconnect to resume' : 'Automatic backup enabled';
+    meta.append(name, location, availability);
     const remove = document.createElement('button');
     remove.className = 'danger';
     remove.textContent = 'Remove';
