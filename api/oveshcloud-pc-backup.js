@@ -60,10 +60,12 @@ function storageConfig() {
 }
 
 function safeSegment(value, fallback) {
-  const clean = String(value || '').normalize('NFKC')
+  // S3 object keys are UTF-8: preserve real file names (including non-English text)
+  // while removing path separators and control characters.
+  const clean = String(value || '').normalize('NFC')
     .replace(/[\\/]+/g, '_')
-    .replace(/[^a-zA-Z0-9._ -]/g, '_')
-    .trim().replace(/\s+/g, ' ').slice(0, 100);
+    .replace(/[\u0000-\u001f\u007f]/g, '_')
+    .trim().slice(0, 255);
   if (!clean || clean === '.' || clean === '..') return fallback;
   return clean;
 }
