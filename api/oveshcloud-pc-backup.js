@@ -74,8 +74,7 @@ function contentTypeFor(name) {
   })[ext] || 'application/octet-stream';
 }
 
-async function getUsage(s3, bucket, uid) {
-  const prefix = `users/${uid}/`;
+async function getUsage(s3, bucket) {
   let keyMarker, versionIdMarker, usedBytes = 0, fileCount = 0;
   do {
     const page = await s3.send(new ListObjectVersionsCommand({
