@@ -92,6 +92,19 @@ function contentTypeFor(name) {
   })[ext] || 'application/octet-stream';
 }
 
+async function ensureBackupRoot(s3, bucket, uid) {
+  const key = `users/${uid}/PC BACKUP AUTO/.ovesh-folder`;
+  try {
+    await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: key }));
+  } catch (error) {
+    if (error?.name !== 'NotFound' && error?.name !== 'NoSuchKey' && error?.$metadata?.httpStatusCode !== 404) throw error;
+    await s3.send(new PutObjectCommand({
+      Bucket: bucket, Key: key, Body: Buffer.from(''),
+      ContentType: 'application/x-ovesh-folder'
+    }));
+  }
+}
+
 async function getUsage(s3, bucket) {
   let keyMarker, versionIdMarker, usedBytes = 0, fileCount = 0;
   do {
