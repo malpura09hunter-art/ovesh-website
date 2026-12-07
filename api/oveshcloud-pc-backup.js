@@ -5,7 +5,7 @@ const {
 } = require('@aws-sdk/client-s3');
 const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
 
-const QUOTA_BYTES = 10 * 1024 * 1024 * 1024;
+const QUOTA_BYTES = 10_000_000_000; // Backblaze's first 10 GB is decimal GB.
 const MAX_SINGLE_PUT_BYTES = 5 * 1024 * 1024 * 1024;
 
 function readSession(req) {
@@ -79,7 +79,7 @@ async function getUsage(s3, bucket, uid) {
   let keyMarker, versionIdMarker, usedBytes = 0, fileCount = 0;
   do {
     const page = await s3.send(new ListObjectVersionsCommand({
-      Bucket: bucket, Prefix: prefix, KeyMarker: keyMarker,
+      Bucket: bucket, KeyMarker: keyMarker,
       VersionIdMarker: versionIdMarker, MaxKeys: 1000
     }));
     for (const item of page.Versions || []) {
