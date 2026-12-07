@@ -2,7 +2,7 @@
 
 A Windows desktop backup agent that lets a signed-in OV CLOUD owner select **any local folder** using the native Windows folder picker. It watches selected folders and uploads new or changed files to:
 
-`OV CLOUD / PC BACKUP / <selected-folder-name> / <relative-file-path>`
+`OV CLOUD / PC BACKUP AUTO / <selected-folder-name> / <relative-file-path>`
 
 ## Safety and quota behaviour
 
