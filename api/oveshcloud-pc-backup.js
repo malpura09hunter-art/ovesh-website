@@ -30,7 +30,7 @@ function readSession(req) {
   let data;
   try { data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')); }
   catch { throw Object.assign(new Error('Your OV CLOUD session is invalid.'), { statusCode: 401 }); }
-  if (!data.exp || Date.now() > Number(data.exp)) {
+  if (data.u !== (process.env.OVESH_CLOUD_USERNAME || 'OVESH')) {\n    throw Object.assign(new Error('This OV CLOUD account is not authorised for PC Backup.'), { statusCode: 403 });\n  }\n  if (!data.exp || Date.now() > Number(data.exp)) {
     throw Object.assign(new Error('Your OV CLOUD session has expired. Sign in again.'), { statusCode: 401 });
   }
   return { uid: String(data.u || 'OVESH').replace(/[^a-zA-Z0-9._-]/g, '_') };
