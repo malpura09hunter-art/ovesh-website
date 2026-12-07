@@ -143,7 +143,7 @@ async function uploadEntry(entry) {
     size: stat.size
   });
   await httpsPut(signed.uploadUrl, entry.filePath, stat.size, signed.contentType);
-  await apiRequest({ action: 'verify', objectKey: signed.objectKey, size: stat.size });
+  const verified = await apiRequest({ action: 'verify', objectKey: signed.objectKey, size: stat.size });
 
   state.synced[entry.filePath] = {
     size: stat.size,
@@ -152,7 +152,7 @@ async function uploadEntry(entry) {
     uploadedAt: new Date().toISOString()
   };
   state.lastSyncedAt = new Date().toISOString();
-  state.storage = signed.storage || state.storage;
+  state.storage = verified.storage || state.storage;
   await saveState();
   emitState();
 }
@@ -384,6 +384,21 @@ app.whenReady().then(async () => {
   startBackup();
 });
 app.on('activate', () => { if (!mainWindow) createWindow(); else mainWindow.show(); });
+setInterval(async () => {
+  if (state.paused || !await cloudCookie().catch(() => null)) return;
+  for (const folder of state.folders) {
+    if (watchers.has(folder.id)) continue;
+    try {
+      await fsp.access(folder.path);
+      folder.available = true;
+      attachWatcher(folder);
+      await walkFolder(folder.path, folder.name);
+      await saveState();
+      emitState();
+      processQueue();
+    } catch { folder.available = false; }
+  }
+}, 30000);
 app.on('before-quit', async () => {
   app.isQuitting = true;
   for (const watcher of watchers.values()) await watcher.close().catch(() => {});
