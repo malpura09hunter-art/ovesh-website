@@ -318,6 +318,9 @@ async function removeFolder(id) {
   if (watcher) await watcher.close();
   watchers.delete(id);
   state.folders = state.folders.filter(f => f.id !== id);
+  for (const [key, entry] of queue.entries()) {
+    if (path.resolve(entry.root).toLowerCase() === path.resolve(folder.path).toLowerCase()) queue.delete(key);
+  }
   await saveState();
   // Deliberately retain the cloud copy and local sync history.
   emitState();
