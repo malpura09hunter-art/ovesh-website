@@ -214,10 +214,7 @@ function attachWatcher(folder) {
   });
   watcher.on('add', file => enqueue(file, folder.path, folder.name));
   watcher.on('change', file => enqueue(file, folder.path, folder.name));
-  watcher.on('error', error => {
-    state.lastError = 'Folder watcher: ' + error.message;
-    emitState();
-  });
+  watcher.on('error', error => {\n    state.lastError = 'Folder watcher: ' + error.message;\n    watchers.delete(folder.id);\n    watcher.close().catch(() => {});\n    emitState();\n  });
   watchers.set(folder.id, watcher);
 }
 async function startBackup() {
