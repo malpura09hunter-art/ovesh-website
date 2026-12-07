@@ -152,7 +152,15 @@ async function uploadEntry(entry) {
     uploadedAt: new Date().toISOString()
   };
   state.lastSyncedAt = new Date().toISOString();
-  state.storage = verified.storage || state.storage;
+  const snapshot = signed.storage || state.storage;
+  const usedBytes = Number(snapshot.usedBytes || 0) + stat.size;
+  const quotaBytes = Number(snapshot.quotaBytes || 10_000_000_000);
+  state.storage = {
+    ...snapshot,
+    usedBytes,
+    remainingBytes: Math.max(0, quotaBytes - usedBytes),
+    fileCount: Number(snapshot.fileCount || 0) + 1
+  };
   await saveState();
   emitState();
 }
