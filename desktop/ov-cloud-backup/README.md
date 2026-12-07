@@ -8,8 +8,8 @@ A Windows desktop backup agent that lets a signed-in OV CLOUD owner select **any
 
 - The application uses the existing OV CLOUD owner session cookie; the API validates its HMAC signature, expiry, and configured owner username. The desktop app does not store the cloud password or Backblaze credentials.
 - The API signs short-lived Backblaze B2 upload URLs. File bytes travel directly from the PC to B2, not through a Vercel Function.
-- The API checks a **10 GB (10,000,000,000-byte) bucket-wide cap** before issuing an upload URL. All objects and retained versions in the configured B2 bucket count toward it, not just this PC backup.
-- Re-uploading a changed file creates a new Backblaze object version at the same deterministic key. Every retained version is counted against the 10 GB quota, so backup history cannot silently exceed the limit.
+- Both PC Backup and the regular OV CLOUD Backblaze upload API check a **10 GB (10,000,000,000-byte) bucket-wide cap** before authorising a new file upload. All objects and retained versions in the configured B2 bucket count toward it, not just this PC backup.
+- Re-uploading a changed file creates a new Backblaze object version at the same deterministic key. Every retained version is counted against the 10 GB quota. Backblaze keeps old versions by default, so repeated edits consume quota until old versions are removed by a lifecycle rule or manually in B2.
 - A single PUT is limited to 5 GiB. Larger files need a future multipart-upload implementation.
 - Removing a folder from the app only stops monitoring it. It does not delete the cloud copy.
 - Deleting a local file does not delete the cloud copy.
@@ -47,7 +47,7 @@ The NSIS installer is written to `dist/`.
 1. Test sign-in and session expiry against the production OV CLOUD login before distributing.
 2. Confirm the Backblaze application key is restricted to the intended bucket and permissions.
 3. Confirm this configured B2 bucket is the only bucket using the account's free 10 GB allowance. This endpoint counts every object version in the configured bucket, including other OV CLOUD files.
-4. Test quota exhaustion, interrupted uploads, external-drive removal, and app restart. B2 keeps previous object versions; these intentionally consume the same quota as backup history.
+4. Test quota exhaustion, interrupted uploads, external-drive removal, and app restart. The 10 GB application cap is a software guardrail; also set a Backblaze storage spending cap in the B2 console as an independent billing safeguard. Configure a lifecycle rule only after choosing how long you want old file versions retained.
 5. Sign and code-sign the Windows installer before public distribution.
 6. Add multipart uploads for files larger than 5 GiB before claiming support for them.
 
