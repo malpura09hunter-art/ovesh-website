@@ -7,6 +7,8 @@ on:
       - "api/backblaze.js"
       - "oveshcloud/app.js"
       - "oveshcloud/index.html"
+      - "oveshcloud/app.js"
+      - "oveshcloud/index.html"
       - "desktop/ov-cloud-backup/**"
       - ".github/workflows/ov-cloud-pc-backup-windows.yml"
   pull_request:
@@ -33,6 +35,7 @@ jobs:
         run: |
           node --check api/oveshcloud-pc-backup.js
           node --check api/backblaze.js
+          node --check oveshcloud/app.js
           node --check oveshcloud/app.js
           node --check desktop/ov-cloud-backup/main.js
           node --check desktop/ov-cloud-backup/preload.js
