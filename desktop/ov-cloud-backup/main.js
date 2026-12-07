@@ -350,7 +350,7 @@ function createTray() {
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: 'Open OV CLOUD Backup', click: () => mainWindow?.show() },
     { label: 'Back up now', click: () => { for (const folder of state.folders) walkFolder(folder.path, folder.name); } },
-    { label: state.paused ? 'Resume backup' : 'Pause backup', click: async () => { state.paused = !state.paused; await saveState(); if (!state.paused) processQueue(); emitState(); } },
+    { label: state.paused ? 'Resume backup' : 'Pause backup', click: async () => { state.paused = !state.paused; await saveState(); if (!state.paused) { for (const folder of state.folders) walkFolder(folder.path, folder.name); processQueue(); } emitState(); } },
     { type: 'separator' },
     { label: 'Open OV CLOUD', click: () => shell.openExternal(CLOUD_HOME) },
     { label: 'Quit', click: () => { app.isQuitting = true; app.quit(); } }
@@ -362,8 +362,12 @@ ipcMain.handle('backup:choose-folder', () => chooseFolder());
 ipcMain.handle('backup:remove-folder', (_event, id) => removeFolder(id));
 ipcMain.handle('backup:set-paused', async (_event, paused) => {
   state.paused = Boolean(paused);
-  if (!state.paused) { quotaBlocked = false; await refreshStorage().catch(() => {}); processQueue(); }
-  else state.syncStatus = 'Paused';
+  if (!state.paused) {
+    quotaBlocked = false;
+    await refreshStorage().catch(() => {});
+    for (const folder of state.folders) await walkFolder(folder.path, folder.name);
+    processQueue();
+  } else state.syncStatus = 'Paused';
   await saveState(); emitState(); return publicState();
 });
 ipcMain.handle('backup:sign-in', () => signIn());
