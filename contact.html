@@ -91,7 +91,13 @@
       </article>
     </section>
     <p class="note">Ovesh Malpura Cyber Labs is founded by Ovesh Malpura. For personal professional information, visit the <a href="/" style="color:var(--green)">official website</a>.</p>
-    <footer>© 2026 Ovesh Malpura Cyber Labs</footer>
+    <footer>© <span data-current-year>2026</span> Ovesh Malpura Cyber Labs</footer>
   </main>
+
+<script>
+  document.querySelectorAll('[data-current-year]').forEach(function (node) {
+    node.textContent = new Date().getFullYear();
+  });
+</script>
 </body>
 </html>
