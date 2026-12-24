@@ -143,6 +143,12 @@ footer{border-top:1px solid var(--line);padding:30px 20px 42px;text-align:center
 </main>
 </div>
 
-<footer>© 2026 Ovesh Malpura Cyber Labs · <a href="index.html">Home</a> · <a href="about-ovesh-malpura.html">About Ovesh Malpura</a> · <a href="blog/index.html">Blog</a> · <a href="services/index.html">Services</a> · <a href="privacy-policy.html">Privacy Policy</a></footer>
+<footer>© <span data-current-year>2026</span> Ovesh Malpura Cyber Labs · <a href="index.html">Home</a> · <a href="about-ovesh-malpura.html">About Ovesh Malpura</a> · <a href="blog/index.html">Blog</a> · <a href="services/index.html">Services</a> · <a href="privacy-policy.html">Privacy Policy</a></footer>
+
+<script>
+  document.querySelectorAll('[data-current-year]').forEach(function (node) {
+    node.textContent = new Date().getFullYear();
+  });
+</script>
 </body>
 </html>
