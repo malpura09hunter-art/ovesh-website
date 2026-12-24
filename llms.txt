@@ -50,6 +50,25 @@ These image files are publicly accessible assets associated with the website. Us
 - [Privacy policy](https://oveshmalpura.tech/privacy-policy.html): Website privacy and data handling information.
 - [Shop](https://oveshmalpura.tech/shop.html): Available services and offerings.
 
+
+## Individual service pages
+
+- [Web Development](https://oveshmalpura.tech/services/web-development/)
+- [AI Automation](https://oveshmalpura.tech/services/ai-automation/)
+- [AI Development](https://oveshmalpura.tech/services/ai-development/)
+- [App Development](https://oveshmalpura.tech/services/app-development/)
+- [Technical SEO](https://oveshmalpura.tech/services/technical-seo/)
+- [Website Security](https://oveshmalpura.tech/services/website-security/)
+- [Penetration Testing](https://oveshmalpura.tech/services/penetration-testing/)
+- [Vulnerability Assessment](https://oveshmalpura.tech/services/vulnerability-assessment/)
+- [Security Audits](https://oveshmalpura.tech/services/security-audits/)
+- [API Security](https://oveshmalpura.tech/services/api-security/)
+- [Cloud Security](https://oveshmalpura.tech/services/cloud-security/)
+- [OSINT Solutions](https://oveshmalpura.tech/services/osint-solutions/)
+- [Digital Investigation](https://oveshmalpura.tech/services/digital-investigation/)
+- [Security Consulting](https://oveshmalpura.tech/services/security-consulting/)
+- [Custom Software Development](https://oveshmalpura.tech/services/custom-software-development/)
+
 ## Individual public articles
 
 - [Online safety guide](https://oveshmalpura.tech/blog/articles/online-safety-guide.html)
