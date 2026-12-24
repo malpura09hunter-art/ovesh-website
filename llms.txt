@@ -15,7 +15,7 @@
 
 - Official organization name: Ovesh Malpura Cyber Labs
 - Official website: [Ovesh Malpura Cyber Labs](https://oveshmalpura.tech/)
-- Publicly described services: web development, app development, and AI automation.
+- Publicly described services include web development, app development, AI development, AI automation, technical SEO, website security, penetration testing, vulnerability assessment, security audits, API security, cloud security, OSINT research, digital investigation, security consulting and custom software development. Each service has a dedicated page linked below.
 - The personal website is also the official public web presence for the founder and the organization.
 
 ## Official contact emails
