@@ -158,7 +158,13 @@
         </div>
       </section>
     </main>
-    <footer>© 2026 Ovesh Malpura · Ovesh Malpura Cyber Labs · <a href="/">Official website</a></footer>
+    <footer>© <span data-current-year>2026</span> Ovesh Malpura · Ovesh Malpura Cyber Labs · <a href="/">Official website</a></footer>
   </div>
+
+<script>
+  document.querySelectorAll('[data-current-year]').forEach(function (node) {
+    node.textContent = new Date().getFullYear();
+  });
+</script>
 </body>
 </html>
