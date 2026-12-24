@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/api/send-reset",
+      "destination": "/api/account-mail?handler=reset"
+    },
+    {
+      "source": "/api/send-welcome",
+      "destination": "/api/account-mail?handler=welcome"
+    },
+    {
       "source": "/api/oveshcloud-client-admin",
       "destination": "/api/oveshcloud-client-files"
     },
@@ -10,11 +18,11 @@
     },
     {
       "source": "/api/verify-reset-token",
-      "destination": "/api/send-reset"
+      "destination": "/api/account-mail?handler=reset"
     },
     {
       "source": "/api/send-login-alert",
-      "destination": "/api/send-welcome"
+      "destination": "/api/account-mail?handler=welcome"
     },
     {
       "source": "/api/sign-shop-agreement",
