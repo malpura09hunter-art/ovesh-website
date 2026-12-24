@@ -1078,7 +1078,7 @@ nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.4); }
 </section>
 
 <footer>
-  <div>© 2025 <span>Ovesh Malpura</span> · Ovesh Malpura Cyber Labs</div>
+  <div>© <span data-current-year>2026</span> <span>Ovesh Malpura</span> · Ovesh Malpura Cyber Labs</div>
   <div>Built with ❤️ for <span>Digital Safety</span></div>
   <div><span>@im.ovesh</span> · Educational Purposes Only</div>
 </footer>
@@ -1109,5 +1109,11 @@ window.addEventListener('scroll', () => { navEl.classList.toggle('scrolled', win
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
 <script src="../firebase-config.js"></script>
 <script src="../cms-public.js?v=20261110-pricing"></script>
+
+<script>
+  document.querySelectorAll('[data-current-year]').forEach(function (node) {
+    node.textContent = new Date().getFullYear();
+  });
+</script>
 </body>
 </html>
