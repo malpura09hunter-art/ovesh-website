@@ -1021,7 +1021,7 @@ nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.4); }
 </section>
 
 <footer>
-  <div>© 2025 <span>Ovesh Malpura</span> · Ovesh Malpura Cyber Labs</div>
+  <div>© <span data-current-year>2026</span> <span>Ovesh Malpura</span> · Ovesh Malpura Cyber Labs</div>
   <div>Built with ❤️ for <span>Digital Safety</span></div>
   <div><span>@im.ovesh</span> · Educational Purposes Only</div>
 </footer>
@@ -1054,6 +1054,12 @@ document.querySelectorAll('.reveal-up').forEach((el, i) => {
 
 const navEl = document.querySelector('nav');
 window.addEventListener('scroll', () => { navEl.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+</script>
+
+<script>
+  document.querySelectorAll('[data-current-year]').forEach(function (node) {
+    node.textContent = new Date().getFullYear();
+  });
 </script>
 </body>
 </html>
