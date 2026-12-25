@@ -78,6 +78,7 @@
     <p class="eyebrow">Official company contact</p>
     <h1>Contact Ovesh Malpura Cyber Labs</h1>
     <p class="intro">Use the appropriate official email address below to contact Ovesh Malpura Cyber Labs. Both addresses are published here with their specific purpose.</p>
+    <p id="service-context" class="intro" hidden></p>
     <section class="contacts" aria-label="Official company email addresses">
       <article class="email">
         <h2>General enquiries</h2>
@@ -98,6 +99,17 @@
   document.querySelectorAll('[data-current-year]').forEach(function (node) {
     node.textContent = new Date().getFullYear();
   });
+</script>
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var service = params.get("service");
+    var context = document.getElementById("service-context");
+    if (service && context) {
+      context.textContent = "You are enquiring about: " + service + ". Include your project goals and requirements in your email so the team can direct your enquiry appropriately.";
+      context.hidden = false;
+    }
+  })();
 </script>
 </body>
 </html>

@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://oveshmalpura.tech/sitemap.xml
+
+# AI-readable summary of public website content
+# https://oveshmalpura.tech/llms.txt
