@@ -467,8 +467,12 @@ function openUserModal(uid) {
 
   const toggleBtn = document.getElementById('umToggleAdminBtn');
   const isAdmin = u.role === 'admin';
-  toggleBtn.textContent = isAdmin ? 'Revoke Admin' : 'Make Admin';
+  const isPermanentOwner = ['malpura09hunter@gmail.com', 'oveshmalpuracyberlab@gmail.com']
+    .includes(String(u.email || '').trim().toLowerCase());
+  toggleBtn.textContent = isPermanentOwner ? 'Permanent Owner Admin' : (isAdmin ? 'Revoke Admin' : 'Make Admin');
   toggleBtn.className = isAdmin ? 'btn-sm danger' : 'btn-sm';
+  toggleBtn.disabled = isPermanentOwner;
+  toggleBtn.title = isPermanentOwner ? 'Owner accounts cannot be demoted from the dashboard.' : '';
   toggleBtn.onclick = () => toggleAdmin(u.id, isAdmin);
 
   document.getElementById('userModal').classList.add('open');
@@ -476,6 +480,12 @@ function openUserModal(uid) {
 function closeUserModal() { document.getElementById('userModal').classList.remove('open'); }
 
 async function toggleAdmin(uid, currentlyAdmin) {
+  const targetUser = allUsers.find(u => u.id === uid);
+  const targetEmail = String(targetUser?.email || '').trim().toLowerCase();
+  if (['malpura09hunter@gmail.com', 'oveshmalpuracyberlab@gmail.com'].includes(targetEmail)) {
+    alert('This account is a permanent Cyber Labs owner admin and cannot be demoted.');
+    return;
+  }
   if (uid === currentAdminUid && currentlyAdmin) {
     alert("You can't revoke your own admin access from here.");
     return;
