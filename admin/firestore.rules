@@ -7,9 +7,21 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function isOwnerAdminEmail() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'malpura09hunter@gmail.com',
+          'oveshmalpuracyberlab@gmail.com'
+        ];
+    }
+
     function isAdmin() {
       return isSignedIn()
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+        && (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          || isOwnerAdminEmail()
+        );
     }
 
     function isOwner(uid) {
@@ -24,7 +36,17 @@ service cloud.firestore {
     }
 
     match /admins/{uid} {
-      allow read, write: if isAdmin();
+      // Owners can bootstrap only their own admin record after email verification.
+      // Existing admins can manage other admin records from the Cyber Labs console.
+      allow read: if isAdmin();
+      allow create: if isAdmin() && (
+        request.auth.uid == uid
+          && isOwnerAdminEmail()
+          && request.resource.data.email == request.auth.token.email
+          && request.resource.data.role == 'admin'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+      allow update, delete: if exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
     match /service_requests/{requestId} {
