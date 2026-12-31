@@ -1,6 +1,22 @@
 {
   "rewrites": [
     {
+      "source": "/api/send-welcome",
+      "destination": "/api/account-mail?handler=welcome"
+    },
+    {
+      "source": "/api/send-reset",
+      "destination": "/api/account-mail?handler=reset"
+    },
+    {
+      "source": "/api/shop-country",
+      "destination": "/api/account-mail?handler=country"
+    },
+    {
+      "source": "/api/contact",
+      "destination": "/api/account-mail?handler=contact"
+    },
+    {
       "source": "/p/dashboard",
       "destination": "/p/dashboard.html"
     },
@@ -18,15 +34,15 @@
     },
     {
       "source": "/api/verify-reset-token",
-      "destination": "/api/send-reset"
+      "destination": "/api/account-mail?handler=reset"
     },
     {
       "source": "/api/complete-reset",
-      "destination": "/api/send-reset"
+      "destination": "/api/account-mail?handler=reset"
     },
     {
       "source": "/api/send-login-alert",
-      "destination": "/api/send-welcome"
+      "destination": "/api/account-mail?handler=welcome"
     },
     {
       "source": "/api/sign-shop-agreement",
