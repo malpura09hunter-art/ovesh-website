@@ -1,4 +1,33 @@
+# Ovesh Malpura Cyber Labs — robots.txt
+# Public content is allowed. Client portal, APIs, auth and internal systems are blocked.
+
 User-agent: *
 Allow: /
+
+# Backend / client / auth — locked from crawling
+Disallow: /admin/
+Disallow: /mail/
+Disallow: /oveshcloud/
+Disallow: /api/
+Disallow: /p/
+Disallow: /client-cloud.html
+Disallow: /client-login.html
+Disallow: /client-reset-password.html
+Disallow: /client-share.html
+Disallow: /client-access.html
+Disallow: /client-forgot-password.html
+Disallow: /dashboard.html
+Disallow: /login.html
+Disallow: /reset-password.html
+Disallow: /sign-agreement.html
+Disallow: /offline.html
+Disallow: /firebase-messaging-sw.js
+Disallow: /sw.js
+
+# Allow important public assets
+Allow: /images/
+Allow: /ovesh-malpura-founder.jpg
+Allow: /ovesh-malpura-profile.jpg
+Allow: /favicon.png
 
 Sitemap: https://oveshmalpura.tech/sitemap.xml

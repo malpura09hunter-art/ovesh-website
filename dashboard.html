@@ -1,870 +1,315 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Client Dashboard | OveshMalpura Cyber Labs</title>
-<meta name="robots" content="noindex, follow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Client Portal | Ovesh Malpura Cyber Labs</title>
+
+<meta content="#f5f5f7" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="/favicon.png" rel="icon" type="image/png"/>
 <style>
-:root{--bg:#020503;--bg2:#07100a;--bg3:#0a160d;--green:#55ff91;--green2:#18d66b;--cyan:#6df6d1;--text:#edfff2;--muted:#789482;--border:rgba(130,255,175,.14);--border2:rgba(85,255,145,.3);--glass:rgba(8,20,12,.72);--shadow:0 24px 80px rgba(0,0,0,.35)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:radial-gradient(circle at 15% 0,rgba(85,255,145,.08),transparent 28%),radial-gradient(circle at 90% 20%,rgba(109,246,209,.055),transparent 24%),linear-gradient(145deg,#010302,#061009 52%,#020503);color:var(--text);font-family:Rajdhani,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px);background-size:100% 4px;opacity:.18}
-nav{display:flex;align-items:center;justify-content:space-between;padding:17px 34px;border-bottom:1px solid var(--border);background:rgba(3,10,6,.78);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;box-shadow:0 10px 40px rgba(0,0,0,.18)}
-.nav-logo{font-family:Orbitron,sans-serif;font-weight:900;color:var(--green);letter-spacing:2px;text-decoration:none;font-size:14px}.nav-right{display:flex;align-items:center;gap:18px}.nav-right a{color:var(--muted);text-decoration:none;font-size:14px;transition:.2s}.nav-right a:hover{color:var(--green)}
-#logoutBtn{background:rgba(255,80,100,.05);border:1px solid rgba(255,80,100,.25);color:#ff8291;padding:9px 15px;border-radius:10px;cursor:pointer;font-family:Rajdhani;font-size:13px;transition:.2s}#logoutBtn:hover{background:rgba(255,80,100,.1);transform:translateY(-1px)}
-.layout{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1400px;margin:0 auto;min-height:calc(100vh - 64px)}.sidebar{padding:28px 14px;border-right:1px solid var(--border);min-height:calc(100vh - 64px);background:rgba(3,11,6,.38);backdrop-filter:blur(16px);position:sticky;top:64px;height:calc(100vh - 64px)}
-.side-btn{display:flex;align-items:center;width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--muted);font-family:Rajdhani;font-weight:700;font-size:14px;padding:12px 14px;border-radius:12px;cursor:pointer;margin-bottom:5px;transition:.2s;white-space:nowrap}.side-btn:hover{background:rgba(85,255,145,.045);color:var(--text);border-color:rgba(85,255,145,.08)}.side-btn.active{background:linear-gradient(135deg,rgba(85,255,145,.12),rgba(85,255,145,.035));color:var(--green);border-color:var(--border2);box-shadow:inset 3px 0 0 var(--green),0 8px 25px rgba(0,0,0,.12)}
-.content{padding:42px 42px 90px;min-width:0}.section{display:none;animation:sectionIn .28s ease}.section.active{display:block}@keyframes sectionIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.eyebrow{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--green2);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}h1{font-family:Orbitron,sans-serif;font-size:30px;letter-spacing:-.5px;color:var(--text);margin-bottom:28px}h2{font-family:Orbitron,sans-serif;font-size:16px;color:#d8ffe4;margin-bottom:16px}
-.panel{background:linear-gradient(145deg,rgba(12,28,17,.68),rgba(5,12,8,.7));border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:20px;box-shadow:0 15px 50px rgba(0,0,0,.18);backdrop-filter:blur(18px);position:relative;overflow:hidden}.panel:after{content:"";position:absolute;right:-100px;top:-100px;width:220px;height:220px;border-radius:50%;background:rgba(85,255,145,.035);filter:blur(8px);pointer-events:none}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}.stat-card{background:rgba(7,17,10,.7);border:1px solid var(--border);border-radius:16px;padding:20px;transition:.22s;position:relative;overflow:hidden}.stat-card:hover{transform:translateY(-2px);border-color:var(--border2);box-shadow:0 14px 35px rgba(0,0,0,.22)}.stat-card .num{font-family:Orbitron;font-size:27px;color:var(--green)}.stat-card .label{font-size:11px;color:var(--muted);margin-top:7px;font-family:'Share Tech Mono';letter-spacing:1px}
-.profile-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(130,255,175,.07);font-size:14px}.profile-row span:first-child{color:var(--muted)}.verify-badge{display:inline-block;margin-top:14px;font-size:12px;padding:7px 11px;border-radius:999px}.verify-badge.yes{background:rgba(85,255,145,.08);color:var(--green);border:1px solid var(--border2)}.verify-badge.no{background:rgba(255,170,0,.08);color:#ffc45b;border:1px solid rgba(255,170,0,.22);cursor:pointer}
-.portal-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.portal-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--text);background:rgba(5,14,8,.68);border:1px solid var(--border);border-radius:15px;padding:18px;transition:.22s;min-height:125px}.portal-card:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:0 16px 38px rgba(0,0,0,.22);background:rgba(15,34,20,.75)}.portal-card .icon{color:var(--green);font-size:21px}.portal-card strong{font-family:Orbitron;font-size:11px;letter-spacing:.2px}.portal-card span{font-size:12px;color:var(--muted);line-height:1.45}
-.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}.service-card{background:rgba(5,14,8,.7);border:1px solid var(--border);border-radius:15px;padding:19px;display:flex;flex-direction:column;transition:.22s}.service-card:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:0 16px 38px rgba(0,0,0,.2)}.service-card h3{font-family:Orbitron;font-size:14px;color:var(--green);margin-bottom:8px}.service-card p{font-size:13px;color:var(--muted);flex:1;margin-bottom:14px;line-height:1.55}.service-card ul{font-size:12px;color:#b8d8c1;margin:0 0 14px 17px}
-.btn-request,.btn-primary,.btn-danger,.btn-cancel{transition:.2s}.btn-request{background:rgba(85,255,145,.025);border:1px solid var(--border2);color:var(--green);padding:9px 13px;border-radius:10px;cursor:pointer;font-family:Rajdhani;font-weight:800;font-size:12px;letter-spacing:.4px}.btn-request:hover{background:rgba(85,255,145,.09);transform:translateY(-1px)}
-.btn-primary{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#8dffb1,var(--green2));color:#021107;border:0;border-radius:10px;padding:11px 17px;font-family:Orbitron;font-weight:900;font-size:11px;cursor:pointer;text-transform:uppercase;box-shadow:0 10px 28px rgba(24,214,107,.12)}.btn-primary:hover{transform:translateY(-1px);box-shadow:0 15px 35px rgba(24,214,107,.18)}.btn-primary:disabled{opacity:.5;cursor:not-allowed}
-.project-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.project-search{flex:1;min-width:220px;background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:11px;padding:12px 14px;color:var(--text);font-family:Rajdhani;font-size:14px;outline:none}.project-search:focus{border-color:var(--border2);box-shadow:0 0 0 4px rgba(85,255,145,.04)}.project-filter{background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:11px;padding:12px 14px;color:var(--text);font-family:Rajdhani;font-size:13px}
-.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.project-card{background:linear-gradient(145deg,rgba(11,28,17,.8),rgba(3,9,5,.8));border:1px solid var(--border);border-radius:17px;padding:20px;position:relative;overflow:hidden;transition:.22s}.project-card:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:0 18px 45px rgba(0,0,0,.25)}.project-title{font-family:Orbitron;color:var(--green);font-size:14px;line-height:1.4}.project-id{font-family:'Share Tech Mono';color:#587363;font-size:10px;margin-top:5px}.project-status{font-family:'Share Tech Mono';font-size:9px;text-transform:uppercase;letter-spacing:1px;padding:6px 9px;border:1px solid var(--border);border-radius:999px;color:var(--green);white-space:nowrap}.project-status.pending{color:#64d9ff;border-color:rgba(100,217,255,.25);background:rgba(100,217,255,.05)}.project-status.review{color:#ffc45b;border-color:rgba(255,196,91,.25);background:rgba(255,196,91,.05)}.progress-wrap{margin:18px 0 9px}.progress-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:7px}.progress-track{height:6px;background:rgba(255,255,255,.045);border-radius:99px;overflow:hidden}.progress-bar{height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:99px;box-shadow:0 0 14px rgba(85,255,145,.28)}.project-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.project-meta div{padding:10px;background:rgba(255,255,255,.018);border:1px solid rgba(130,255,175,.07);border-radius:10px}.project-meta span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1px}.project-meta strong{display:block;color:var(--text);font-size:12px;margin-top:3px}.project-next{font-size:12px;color:#9db9a5;line-height:1.5;min-height:36px;margin-bottom:14px}.project-actions{display:flex;gap:8px;flex-wrap:wrap}
-.timeline{position:relative;margin:4px 0 0 5px;padding-left:23px}.timeline:before{content:'';position:absolute;left:5px;top:7px;bottom:7px;width:1px;background:var(--border)}.timeline-item{position:relative;padding:0 0 18px}.timeline-dot{position:absolute;left:-22px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(85,255,145,.45)}
-.requests-table{width:100%;border-collapse:collapse;font-size:13px}.requests-table th{text-align:left;color:var(--muted);font-weight:600;padding:10px;border-bottom:1px solid var(--border);font-family:'Share Tech Mono';font-size:10px;text-transform:uppercase;letter-spacing:1px}.requests-table td{padding:12px 10px;border-bottom:1px solid rgba(130,255,175,.06)}.status-pill{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}.status-Pending,.status-New{background:rgba(100,217,255,.08);color:#64d9ff}.status-Contacted{background:rgba(255,196,91,.08);color:#ffc45b}.status-Completed{background:rgba(85,255,145,.08);color:var(--green)}
-.empty,.muted{color:var(--muted);font-size:13px;line-height:1.6}.loading{color:var(--muted);font-size:13px}
-.field{margin-bottom:14px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.field input,.field textarea,.field select{width:100%;background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:10px;padding:11px 13px;color:var(--text);font-family:Rajdhani;font-size:14px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--border2);box-shadow:0 0 0 4px rgba(85,255,145,.04)}.field textarea{resize:vertical;min-height:95px}
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);align-items:center;justify-content:center;z-index:500;padding:20px}.modal-overlay.open{display:flex}.modal{background:linear-gradient(145deg,#0a170e,#030805);border:1px solid var(--border2);border-radius:20px;padding:27px;max-width:520px;width:100%;box-shadow:0 30px 100px rgba(0,0,0,.55),0 0 45px rgba(85,255,145,.06);max-height:90vh;overflow-y:auto}.modal h3{font-family:Orbitron;color:var(--green);margin-bottom:18px;font-size:17px}.modal-actions{display:flex;gap:10px;margin-top:16px}.btn-cancel{background:rgba(255,255,255,.02);border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:11px 18px;cursor:pointer;font-family:Rajdhani}.btn-cancel:hover{color:var(--text);border-color:var(--border2)}
-.next-action{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:15px;padding:16px;border:1px solid rgba(85,255,145,.16);border-radius:14px;background:linear-gradient(135deg,rgba(85,255,145,.055),rgba(255,255,255,.012));margin-top:12px}.next-action-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(85,255,145,.08);border:1px solid rgba(85,255,145,.18);color:var(--green);font-family:Orbitron;font-weight:900}.next-action-copy strong{display:block;color:var(--text);font-family:Orbitron;font-size:12px}.next-action-copy span{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:4px}.next-action-meta{font-family:'Share Tech Mono';font-size:9px;color:var(--green);letter-spacing:1px;text-transform:uppercase}.file-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.file-card{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--border);border-radius:14px;background:rgba(5,14,8,.68);transition:.2s}.file-card:hover{transform:translateY(-2px);border-color:var(--border2);box-shadow:0 12px 30px rgba(0,0,0,.2)}.file-icon{width:40px;height:44px;border-radius:9px;display:grid;place-items:center;background:rgba(85,255,145,.06);border:1px solid rgba(85,255,145,.12);color:var(--green);font-family:Orbitron;font-size:13px}.file-info{min-width:0;flex:1}.file-info strong{display:block;color:var(--text);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file-info span{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.4}.file-card .btn-request{white-space:nowrap}.request-ref{font-family:'Share Tech Mono';font-size:9px;color:#587363;margin-top:4px}@media(max-width:520px){.next-action{grid-template-columns:auto 1fr}.next-action .btn-primary{grid-column:1/-1;width:100%}}.msg{padding:11px 13px;border-radius:10px;font-size:13px;margin-bottom:14px}.billing-hero{display:flex;justify-content:space-between;align-items:center;gap:20px}.billing-kicker{font-family:'Share Tech Mono';font-size:9px;letter-spacing:2px;color:var(--green2);text-transform:uppercase}.billing-hero h2{font-size:19px;margin:7px 0 5px}.billing-lock{width:58px;height:58px;border:1px solid var(--border2);border-radius:16px;display:grid;place-items:center;color:var(--green);font-family:Orbitron;font-size:20px;background:rgba(85,255,145,.05)}.billing-lock span{font-family:'Share Tech Mono';font-size:7px;letter-spacing:1px}.billing-list{display:grid;gap:12px}.billing-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px;border:1px solid var(--border);border-radius:15px;background:rgba(5,14,8,.68)}.billing-card h3{font-family:Orbitron;color:var(--text);font-size:13px;margin-bottom:5px}.billing-meta{display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:11px}.billing-status{font-family:'Share Tech Mono';font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1px solid var(--border);color:var(--green)}.billing-status.pending{color:#ffc45b;border-color:rgba(255,196,91,.25);background:rgba(255,196,91,.05)}.billing-status.paid{color:var(--green);border-color:var(--border2);background:rgba(85,255,145,.05)}.billing-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:14px}.message-compose{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.2fr);gap:25px;align-items:start}.message-compose form{padding-left:20px;border-left:1px solid var(--border)}.message-row{padding:15px 0;border-bottom:1px solid rgba(130,255,175,.07)}.message-row:last-child{border-bottom:0}.message-row-head{display:flex;justify-content:space-between;gap:12px}.message-row strong{font-family:Orbitron;font-size:12px;color:var(--text)}.message-row small{color:var(--muted);font-size:10px}.message-row p{color:#b8d8c1;font-size:12px;line-height:1.55;margin-top:7px;white-space:pre-wrap}.message-tag{display:inline-block;font-family:'Share Tech Mono';font-size:8px;letter-spacing:1px;color:var(--green);border:1px solid var(--border);padding:4px 7px;border-radius:999px;margin-top:8px}@media(max-width:700px){.billing-hero,.message-compose{display:block}.billing-lock{margin-top:16px}.message-compose form{padding-left:0;border-left:0;margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}.billing-card{grid-template-columns:1fr}.billing-actions{justify-content:flex-start}.panel-head{align-items:flex-start}}.msg.success{background:rgba(85,255,145,.06);border:1px solid var(--border2);color:var(--green)}.msg.error{background:rgba(255,68,85,.07);border:1px solid rgba(255,68,85,.25);color:#ff8291}
-@media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,1fr)}.portal-actions{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:800px){nav{padding:14px 17px}.nav-logo{font-size:11px}.nav-right{gap:9px}.nav-right a{display:none}.layout{display:block}.sidebar{position:sticky;top:58px;height:auto;min-height:auto;display:flex;gap:5px;overflow-x:auto;padding:9px;border-right:0;border-bottom:1px solid var(--border);z-index:90}.side-btn{width:auto;margin:0;padding:10px 13px;font-size:12px}.side-btn.active{box-shadow:inset 0 -2px 0 var(--green)}.content{padding:27px 15px 60px}h1{font-size:24px;margin-bottom:22px}.panel{padding:18px;border-radius:15px}.portal-actions{grid-template-columns:1fr 1fr}.stats-grid{gap:9px}.stat-card{padding:15px}.stat-card .num{font-size:22px}}
-@media(max-width:520px){.portal-actions,.stats-grid{grid-template-columns:1fr 1fr}.project-grid{grid-template-columns:1fr}.project-meta{gap:7px}.project-card{padding:17px}.content{padding-left:12px;padding-right:12px}h1{font-size:21px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}.client-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;overflow:hidden;border:1px solid var(--border2);background:linear-gradient(145deg,rgba(85,255,145,.12),rgba(109,246,209,.05));color:var(--green);font-family:Orbitron;font-size:12px;font-weight:900;flex:0 0 auto}.client-avatar img{width:100%;height:100%;object-fit:cover;display:block}.client-avatar.large{width:86px;height:86px;font-size:22px;border-width:2px}.profile-hero{display:flex;align-items:center;gap:20px;margin-bottom:22px}.profile-avatar-wrap{position:relative;flex:0 0 auto}.avatar-edit{position:absolute;right:-3px;bottom:-3px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--green2);color:#021107;border:3px solid #061009;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}.profile-hero-copy h2{margin:0 0 5px}.profile-hero-copy p{color:var(--muted);font-size:12px}.avatar-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.avatar-help{color:var(--muted);font-size:10px;line-height:1.5;margin-top:9px}.avatar-file{display:none}.avatar-actions .btn-cancel{display:inline-flex;align-items:center;justify-content:center}@media(max-width:520px){.profile-hero{align-items:flex-start}.client-avatar.large{width:74px;height:74px}.profile-hero-copy h2{font-size:14px}}
-
-/* ---- Project Command Center V2 ---- */
-.project-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;margin-bottom:18px;padding:25px;border:1px solid var(--border);border-radius:20px;background:radial-gradient(circle at 85% 10%,rgba(109,246,209,.08),transparent 35%),linear-gradient(145deg,rgba(13,34,20,.82),rgba(3,9,5,.84));box-shadow:0 18px 55px rgba(0,0,0,.22);overflow:hidden;position:relative}
-.project-hero:before{content:"";position:absolute;inset:auto -80px -110px auto;width:260px;height:260px;border-radius:50%;border:1px solid rgba(85,255,145,.12);box-shadow:0 0 0 34px rgba(85,255,145,.018),0 0 0 68px rgba(85,255,145,.012);pointer-events:none}
-.project-hero h2{font-size:20px;margin-bottom:7px}.project-hero p{max-width:680px;color:var(--muted);font-size:13px;line-height:1.55}
-.project-hero-badge{display:inline-flex;align-items:center;gap:7px;font-family:'Share Tech Mono';font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--green);border:1px solid var(--border2);background:rgba(85,255,145,.05);padding:8px 11px;border-radius:999px;margin-bottom:11px}
-.project-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.project-summary-card{padding:15px 16px;border:1px solid var(--border);border-radius:14px;background:rgba(5,14,8,.66)}.project-summary-card b{display:block;font-family:Orbitron;color:var(--text);font-size:20px}.project-summary-card span{display:block;margin-top:5px;color:var(--muted);font-family:'Share Tech Mono';font-size:9px;letter-spacing:1px;text-transform:uppercase}
-.project-toolbar-v2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.project-toolbar-v2 .project-search{min-width:230px}.project-view{display:flex;gap:4px;margin-left:auto;padding:4px;border:1px solid var(--border);background:rgba(0,0,0,.16);border-radius:11px}.project-view button,.project-quick-filter{border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 10px;border-radius:8px;font:700 11px Rajdhani;cursor:pointer}.project-view button.active,.project-view button:hover,.project-quick-filter:hover{color:var(--green);background:rgba(85,255,145,.07);border-color:rgba(85,255,145,.13)}
-.project-quick-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.project-quick-filter.active{color:var(--green);border-color:var(--border2);background:rgba(85,255,145,.06)}
-.project-card .project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.project-card .project-title{max-width:72%}.project-stage-line{display:flex;align-items:center;gap:7px;color:#8cae98;font-size:11px;margin-top:8px}.project-stage-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px rgba(85,255,145,.45)}
-.project-card .project-next{padding:11px 12px;border:1px solid rgba(130,255,175,.07);background:rgba(255,255,255,.014);border-radius:11px}.project-card .btn-request{flex:1}.project-card .btn-primary{padding:9px 13px}
-.project-list-view .project-grid{display:block}.project-list-view .project-card{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(180px,1fr) auto;align-items:center;gap:18px;margin-bottom:10px}.project-list-view .project-card .progress-wrap{margin:0}.project-list-view .project-card .project-meta{margin:0}.project-list-view .project-card .project-next{display:none}.project-list-view .project-card .project-actions{justify-content:flex-end}
-.detail-modal-wide{max-width:820px}.detail-header{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.detail-header h3{font-family:Orbitron;color:var(--text);font-size:22px;margin-bottom:7px}.detail-section{margin-top:22px;padding-top:20px;border-top:1px solid rgba(130,255,175,.08)}.detail-section h2{margin-bottom:12px}.detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.workspace-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.workspace-tile{padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.014)}.workspace-tile strong{display:block;color:var(--text);font-size:12px}.workspace-tile span{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.45}
-@media(max-width:800px){.project-hero{grid-template-columns:1fr}.project-summary{grid-template-columns:repeat(2,1fr)}.project-view{margin-left:0}.project-list-view .project-card{display:block}.project-list-view .project-card .progress-wrap{margin:18px 0 9px}.project-list-view .project-card .project-meta{margin:14px 0}.project-list-view .project-card .project-actions{justify-content:flex-start}.workspace-grid{grid-template-columns:1fr}}
-
-/* ---- Phase 5: Files & Deliverables Center ---- */
-.files-hero{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:22px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,rgba(13,34,20,.78),rgba(3,9,5,.82));margin-bottom:16px}.files-hero h2{font-size:18px;margin:6px 0}.files-hero p{color:var(--muted);font-size:12px;line-height:1.5;max-width:650px}.files-shield{width:52px;height:52px;border:1px solid var(--border2);border-radius:15px;display:grid;place-items:center;color:var(--green);font-family:Orbitron;background:rgba(85,255,145,.05)}.files-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.files-filter{background:rgba(0,0,0,.2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 12px;font-family:Rajdhani;font-size:12px}.files-count{font-family:'Share Tech Mono';font-size:9px;color:var(--muted);letter-spacing:1px;padding:10px 2px}.deliverable-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:13px;align-items:center;padding:16px;border:1px solid var(--border);border-radius:15px;background:rgba(5,14,8,.68);transition:.2s}.deliverable-card:hover{transform:translateY(-2px);border-color:var(--border2);box-shadow:0 12px 30px rgba(0,0,0,.2)}.deliverable-icon{width:44px;height:48px;border-radius:10px;display:grid;place-items:center;background:rgba(85,255,145,.06);border:1px solid rgba(85,255,145,.13);color:var(--green);font-family:Orbitron;font-size:11px}.deliverable-info{min-width:0}.deliverable-info strong{display:block;color:var(--text);font-size:13px}.deliverable-info span{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.45}.deliverable-badge{display:inline-block;margin-top:7px;font-family:'Share Tech Mono';font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:4px 7px;border-radius:999px;color:var(--green);border:1px solid var(--border2);background:rgba(85,255,145,.04)}.deliverable-actions{display:flex;gap:7px;align-items:center}.file-note{margin-top:13px;color:#789482;font-size:10px;line-height:1.5}@media(max-width:650px){.files-hero{display:block}.files-shield{margin-top:14px}.deliverable-card{grid-template-columns:auto 1fr}.deliverable-actions{grid-column:1/-1}.deliverable-actions button{width:100%}}
+:root{--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;--canvas:#fff;--soft:#f5f5f7;--hair:rgba(0,0,0,.08);--hair2:#d2d2d7;--primary:#0066cc;--primary-h:#0071e3;--success:#34c759;--warn:#ff9f0a;--error:#ff3b30;--r:12px;--rl:18px;--pill:980px;--font:"SF Pro Text","Inter",system-ui,-apple-system,sans-serif;--fd:"SF Pro Display","Inter",system-ui,-apple-system,sans-serif;--sh:0 1px 2px rgba(0,0,0,.04);--shm:0 4px 16px rgba(0,0,0,.06);--side:240px}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}body{min-height:100vh;font-family:var(--font);font-size:15px;line-height:1.47;color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased}a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}button{font-family:inherit;cursor:pointer;border:none;background:none}
+.app{display:grid;grid-template-columns:var(--side) 1fr;min-height:100vh}
+.sidebar{background:var(--canvas);border-right:1px solid var(--hair);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:40}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:20px 18px 16px;border-bottom:1px solid var(--hair)}
+.logo-mark{width:auto;min-width:32px;height:32px;border-radius:0;background:transparent;display:flex;align-items:center;justify-content:center;overflow:visible}.logo-mark img{width:auto;height:28px;max-width:130px;object-fit:contain}
+.brand-text{font-size:13px;font-weight:600;letter-spacing:-.02em;line-height:1.25}.brand-text span{display:block;font-weight:400;font-size:11px;color:var(--ink3)}
+.nav-list{padding:12px 10px;flex:1;display:flex;flex-direction:column;gap:2px}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:10px;font-size:13.5px;font-weight:500;color:var(--ink2);text-align:left;transition:.15s}
+.nav-item:hover{background:rgba(0,0,0,.04);color:var(--ink)}.nav-item.active{background:var(--ink);color:#fff}
+.nav-item .icon{width:18px;text-align:center;opacity:.85}.nav-item .badge{margin-left:auto;background:var(--primary);color:#fff;font-size:11px;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 5px}.nav-item.active .badge{background:rgba(255,255,255,.25)}
+.sidebar-footer{padding:14px 12px 18px;border-top:1px solid var(--hair)}
+.help-card{background:var(--soft);border-radius:12px;padding:14px;text-align:center}
+.help-card p{font-size:12px;color:var(--ink2);margin-bottom:10px;line-height:1.4}
+.btn-contact{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:8px 12px;background:var(--ink);color:#fff;border-radius:var(--pill);font-size:12.5px;font-weight:500}.btn-contact:hover{background:#000;text-decoration:none}
+.status-pill{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:11px;color:var(--ink3)}.status-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--success)}
+.main{display:flex;flex-direction:column;min-width:0;min-height:100vh}
+.topbar{height:56px;display:flex;align-items:center;gap:16px;padding:0 28px;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:30}
+.search-box{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid transparent;border-radius:var(--pill);padding:8px 14px}.search-box:focus-within{background:var(--canvas);border-color:var(--hair2)}
+.search-box input{flex:1;border:none;background:transparent;outline:none;font-size:13.5px;color:var(--ink);font-family:inherit}.search-box input::placeholder{color:var(--ink3)}.search-box .kbd{font-size:11px;color:var(--ink3);background:rgba(0,0,0,.05);padding:2px 6px;border-radius:4px}
+.topbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.icon-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink2);position:relative}.icon-btn:hover{background:rgba(0,0,0,.05);color:var(--ink)}
+.avatar-btn{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1d1d1f,#4a4a4c);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden}.avatar-btn img{width:100%;height:100%;object-fit:cover}
+.content{flex:1;padding:28px 32px 48px;max-width:1280px;width:100%;margin:0 auto}
+.section{display:none}.section.active{display:block;animation:fadeIn .25s ease}@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.welcome-hero{background:var(--canvas);border-radius:var(--rl);padding:28px 32px;margin-bottom:24px;box-shadow:var(--sh);border:1px solid var(--hair);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.welcome-text h1{font-family:var(--fd);font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-bottom:4px}
+.welcome-text .sub{font-size:14px;color:var(--ink2);margin-bottom:18px}
+.stat-row{display:flex;flex-wrap:wrap;gap:10px}
+.stat-chip{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:10px 14px;min-width:120px}
+.stat-chip .stat-icon{width:28px;height:28px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:var(--sh)}
+.stat-chip .stat-val{font-size:16px;font-weight:600;letter-spacing:-.02em}.stat-chip .stat-label{font-size:11px;color:var(--ink3)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.section-head h2{font-size:17px;font-weight:600;letter-spacing:-.02em}.section-head a{font-size:13px;color:var(--primary);font-weight:500}
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.qa-card{background:var(--canvas);border:1px solid var(--hair);border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;transition:.15s;cursor:pointer;text-align:left}.qa-card:hover{box-shadow:var(--shm);border-color:transparent;text-decoration:none}
+.qa-icon{width:36px;height:36px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.qa-title{font-size:13.5px;font-weight:600;color:var(--ink)}.qa-desc{font-size:12px;color:var(--ink3);margin-top:1px}.qa-card .arrow{margin-left:auto;color:var(--ink3)}
+.grid-2{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin-bottom:24px}
+.panel{background:var(--canvas);border:1px solid var(--hair);border-radius:var(--rl);padding:20px;box-shadow:var(--sh)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.panel-head h3{font-size:15px;font-weight:600}.panel-head a{font-size:12.5px;color:var(--primary);font-weight:500}
+.project-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair);cursor:pointer}.project-item:last-child{border-bottom:none}.project-item:hover{opacity:.85}
+.project-icon{width:36px;height:36px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.project-info{flex:1;min-width:0}.project-info .name{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.project-info .meta{font-size:12px;color:var(--ink3)}
+.status-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}.status-dot.active{background:var(--success)}.status-dot.progress{background:#5e5ce6}.status-dot.pending{background:var(--warn)}
+.project-status{font-size:12px;font-weight:500;color:var(--ink2);white-space:nowrap}.project-chevron{color:var(--ink3)}
+.activity-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--hair)}.activity-item:last-child{border-bottom:none}
+.activity-icon{width:28px;height:28px;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.activity-body{flex:1;min-width:0}.activity-body .title{font-size:13px;font-weight:500}.activity-body .sub{font-size:12px;color:var(--ink3);margin-top:1px}.activity-time{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.support-card{background:linear-gradient(145deg,#1d1d1f,#2c2c2e);color:#fff;border-radius:var(--rl);padding:24px;text-align:center;position:relative;overflow:hidden}
+.support-card .badge-prem{display:inline-block;background:rgba(255,255,255,.12);font-size:11px;font-weight:500;padding:4px 10px;border-radius:var(--pill);margin-bottom:12px}
+.support-card h3{font-size:18px;font-weight:600;margin-bottom:6px}.support-card p{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:16px}
+.btn-white{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);padding:9px 18px;border-radius:var(--pill);font-size:13px;font-weight:500}.btn-white:hover{transform:scale(1.02);text-decoration:none}
+.page-title{font-family:var(--fd);font-size:26px;font-weight:600;letter-spacing:-.03em;margin-bottom:6px}.page-sub{font-size:14px;color:var(--ink2);margin-bottom:24px}
+.empty-state{text-align:center;padding:48px 24px;color:var(--ink3);font-size:14px}.empty-state .empty-icon{font-size:32px;margin-bottom:12px;opacity:.5}
+.loading{text-align:center;padding:32px;color:var(--ink3);font-size:14px}
+.btn-primary{display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:#fff;padding:9px 18px;border-radius:var(--pill);font-size:13.5px;font-weight:500}.btn-primary:hover{background:var(--primary-h);text-decoration:none}
+.btn-secondary{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--ink);padding:9px 16px;border-radius:var(--pill);font-size:13.5px;font-weight:500;border:1px solid var(--hair)}.btn-secondary:hover{background:#ebebed;text-decoration:none}
+.btn-danger{background:rgba(255,59,48,.08);color:var(--error);border:1px solid rgba(255,59,48,.2);padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500}
+.field{margin-bottom:16px}.field label{display:block;font-size:12.5px;font-weight:500;color:var(--ink2);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:10px 14px;border:1px solid var(--hair2);border-radius:10px;font-size:14px;font-family:inherit;background:var(--canvas);color:var(--ink)}.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,102,204,.12)}.field textarea{min-height:100px;resize:vertical}
+.msg{font-size:13px;margin-top:10px;padding:10px 14px;border-radius:10px}.msg.success{background:rgba(52,199,89,.1);color:#1a7f37}.msg.error{background:rgba(255,59,48,.08);color:var(--error)}
+.card-list{display:flex;flex-direction:column;gap:10px}
+.list-card{background:var(--canvas);border:1px solid var(--hair);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;transition:.15s}.list-card:hover{box-shadow:var(--shm)}.list-card .card-body{flex:1;min-width:0}.list-card .card-title{font-size:14px;font-weight:600}.list-card .card-meta{font-size:12.5px;color:var(--ink3);margin-top:2px}
+.action-item{display:flex;align-items:center;gap:14px;background:var(--canvas);border:1px solid var(--hair);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.action-item .action-icon{width:36px;height:36px;border-radius:10px;background:rgba(255,159,10,.12);color:var(--warn);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.action-item .action-body{flex:1;min-width:0}.action-item .action-title{font-size:14px;font-weight:600}.action-item .action-meta{font-size:12.5px;color:var(--ink3);margin-top:2px}
+.app-footer{padding:16px 32px;font-size:11.5px;color:var(--ink3);border-top:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center}
+.sidebar-overlay{display:none}
+@media(max-width:1024px){.quick-actions{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}.welcome-hero{grid-template-columns:1fr}}
+@media(max-width:768px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-100%;width:min(280px,85vw);transition:left .25s;z-index:100;box-shadow:0 12px 40px rgba(0,0,0,.12)}.sidebar.open{left:0}.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:90}.sidebar-overlay.open{display:block}.topbar{padding:0 16px}.content{padding:20px 16px 40px}.search-box .kbd{display:none}.mobile-menu-btn{display:flex!important}}
+.mobile-menu-btn{display:none;width:36px;height:36px;align-items:center;justify-content:center;border-radius:8px;color:var(--ink)}
+@media(max-width:768px){.topbar{height:auto;min-height:56px;flex-wrap:wrap;gap:8px;padding:8px 12px}.topbar .search-box{order:3;flex:1 1 100%;min-width:0;max-width:none}.search-box input{min-width:0;width:100%}.topbar-actions{flex-wrap:wrap;justify-content:flex-end;min-width:0}.content,.content *{min-width:0}.qa-card{overflow-wrap:anywhere}input:not([type="checkbox"]):not([type="radio"]),select,textarea{font-size:16px!important}}
 </style>
-</head>
+<meta content="noindex,nofollow,noarchive" name="robots"/><meta content="noindex,nofollow,noarchive" name="googlebot"/></head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-logo">OVESH MALPURA CYBER LABS</a>
-  <div class="nav-right">
-    <a href="index.html">Site Home</a>
-    <button class="client-avatar" id="navAvatar" type="button" title="Open profile" onclick="switchSection('profile-section')"><span id="navAvatarInitial">?</span></button>
-    <button id="logoutBtn">Log Out</button>
-  </div>
+<div class="app" id="app">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-brand"><div class="logo-mark"><img src="images/logo-header.png" alt="Ovesh Malpura Cyber Labs" style="width:auto;height:28px;max-width:120px;object-fit:contain;"/></div><div class="brand-text">Ovesh Malpura<span>Cyber Labs</span></div></div>
+<nav class="nav-list">
+<button class="nav-item active" data-section="overview-section" onclick="switchSection('overview-section',this)"><span class="icon">⌂</span> Dashboard</button>
+<button class="nav-item" data-section="projects-section" onclick="switchSection('projects-section',this)"><span class="icon">📁</span> My Projects</button>
+<button class="nav-item" data-section="files-section" onclick="switchSection('files-section',this)"><span class="icon">📄</span> Shared Files</button>
+<button class="nav-item" data-section="agreements-section" onclick="switchSection('agreements-section',this)"><span class="icon">✓</span> Approvals<span class="badge" id="navApprovalsBadge" style="display:none">0</span></button>
+<button class="nav-item" data-section="files-section" onclick="switchSection('files-section',this)"><span class="icon">🔒</span> Secure Sharing</button>
+<button class="nav-item" data-section="projects-section" onclick="switchSection('projects-section',this)"><span class="icon">📋</span> Project Updates</button>
+<button class="nav-item" data-section="requests-section" onclick="switchSection('requests-section',this)"><span class="icon">🔗</span> Service Requests</button>
+<button class="nav-item" data-section="messages-section" onclick="switchSection('messages-section',this)"><span class="icon">💬</span> Support Centre</button>
+<button class="nav-item" data-section="invoices-section" onclick="switchSection('invoices-section',this)"><span class="icon">🔔</span> Notifications</button>
+<button class="nav-item" data-section="shop-section" onclick="switchSection('shop-section',this)"><span class="icon">🛍</span> Shop</button>
+<button class="nav-item" data-section="profile-section" onclick="switchSection('profile-section',this)"><span class="icon">👤</span> Profile</button>
+<button class="nav-item" data-section="settings-section" onclick="switchSection('settings-section',this)"><span class="icon">⚙</span> Account Settings</button>
 </nav>
-
-<div class="layout">
-  <div class="sidebar">
-    <button class="side-btn active" data-section="overview-section" onclick="switchSection('overview-section', this)">Overview</button>
-    <button class="side-btn" data-section="projects-section" onclick="switchSection('projects-section', this)">Projects</button>
-    <button class="side-btn" data-section="requests-section" onclick="switchSection('requests-section', this)">Service Requests</button>
-    <button class="side-btn" data-section="agreements-section" onclick="switchSection('agreements-section', this)">Agreements</button>
-    <button class="side-btn" data-section="files-section" onclick="switchSection('files-section', this)">Files</button>
-    <button class="side-btn" data-section="invoices-section" onclick="switchSection('invoices-section', this)">Invoices</button>
-    <button class="side-btn" data-section="messages-section" onclick="switchSection('messages-section', this)">Messages</button>
-    <button class="side-btn" data-section="profile-section" onclick="switchSection('profile-section', this)">Profile</button>
-    <button class="side-btn" data-section="shop-section" onclick="switchSection('shop-section', this)">Shop</button>
-    <button class="side-btn" data-section="settings-section" onclick="switchSection('settings-section', this)">Account Settings</button>
-  </div>
-
-  <div class="content">
-
-    <!-- OVERVIEW -->
-    <div class="section active" id="overview-section">
-      <div class="eyebrow">Client Portal</div>
-      <h1 id="welcomeHeading">Welcome back</h1>
-
-      <div class="stats-grid">
-        <div class="stat-card"><div class="num" id="statTotalRequests">—</div><div class="label">Total Requests</div></div>
-        <div class="stat-card"><div class="num" id="statPending">—</div><div class="label">Pending</div></div>
-        <div class="stat-card"><div class="num" id="statCompleted">—</div><div class="label">Completed</div></div>
-        <div class="stat-card"><div class="num" id="statVerified">—</div><div class="label">Email Status</div></div>
-      </div>
-
-      <div class="panel action-panel">
-        <h2>Next Action</h2>
-        <div id="actionItems"><div class="loading">Checking your requests…</div></div>
-      </div>
-
-      <div class="panel">
-        <h2>Client Workspace</h2>
-        <div class="portal-actions">
-          <a class="portal-card" href="#projects" onclick="goPortal('projects-section')"><div class="icon">◈</div><strong>Projects</strong><span>Track active and completed project work.</span></a>
-          <a class="portal-card" href="shop.html"><div class="icon">⌁</div><strong>Shop</strong><span>Browse services, build a cart and submit a request.</span></a>
-          <a class="portal-card" href="#agreements" onclick="goPortal('agreements-section')"><div class="icon">✓</div><strong>Agreements &amp; Signatures</strong><span>Review, sign and download your agreement records.</span></a>
-          <a class="portal-card" href="#invoices" onclick="goPortal('invoices-section')"><div class="icon">₹</div><strong>Invoices &amp; Payments</strong><span>View payment and quotation information.</span></a>
-          <a class="portal-card" href="#messages" onclick="goPortal('messages-section')"><div class="icon">✉</div><strong>Messages</strong><span>Client communication and project updates.</span></a>
-          <a class="portal-card" href="#files" onclick="goPortal('files-section')"><div class="icon">□</div><strong>Files &amp; Deliverables</strong><span>Access project files when they are available.</span></a>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h2>Services</h2>
-        <div class="services-grid" id="servicesGrid"><div class="loading">Loading services…</div></div>
-      </div>
-    </div>
-
-    <!-- PROJECTS -->
-    <div class="section" id="projects-section">
-      <div class="eyebrow">Client Workspace</div>
-      <h1>Projects</h1>
-
-      <div class="project-hero">
-        <div>
-          <div class="project-hero-badge">● Live Project Command Center</div>
-          <h2>Your work. One workspace.</h2>
-          <p>Track every service request from the first request to final delivery. See progress, agreements, payments, required actions, files and the next milestone without leaving your client portal.</p>
-        </div>
-        <button class="btn-primary" onclick="window.location.href='shop.html'">＋ START NEW PROJECT</button>
-      </div>
-
-      <div class="project-summary" id="projectSummary">
-        <div class="project-summary-card"><b id="projectCountAll">0</b><span>All Projects</span></div>
-        <div class="project-summary-card"><b id="projectCountActive">0</b><span>In Progress</span></div>
-        <div class="project-summary-card"><b id="projectCountAction">0</b><span>Needs Action</span></div>
-        <div class="project-summary-card"><b id="projectCountDone">0</b><span>Completed</span></div>
-      </div>
-
-      <div class="panel">
-        <div class="project-toolbar-v2">
-          <input id="projectSearch" class="project-search" type="search" placeholder="Search projects, services or IDs…">
-          <select id="projectFilter" class="project-filter" aria-label="Filter projects">
-            <option value="all">All Projects</option>
-            <option value="pending">Pending</option>
-            <option value="active">Active</option>
-            <option value="review">Review</option>
-            <option value="completed">Completed</option>
-          </select>
-          <div class="project-view">
-            <button id="projectGridBtn" class="active" type="button" onclick="setProjectView('grid')">▦ Cards</button>
-            <button id="projectListBtn" type="button" onclick="setProjectView('list')">☷ List</button>
-          </div>
-        </div>
-
-        <div class="project-quick-filters">
-          <button class="project-quick-filter active" data-project-quick="all" onclick="setProjectQuickFilter('all',this)">All</button>
-          <button class="project-quick-filter" data-project-quick="active" onclick="setProjectQuickFilter('active',this)">In Progress</button>
-          <button class="project-quick-filter" data-project-quick="action" onclick="setProjectQuickFilter('action',this)">Needs Action</button>
-          <button class="project-quick-filter" data-project-quick="completed" onclick="setProjectQuickFilter('completed',this)">Completed</button>
-        </div>
-
-        <div id="projectList"></div>
-      </div>
-    </div>
-
-    <!-- SHOP -->
-    <div class="section" id="shop-section">
-      <div class="eyebrow">Client Portal · Services</div><h1>Shop</h1>
-      <div class="panel">
-        <h2>Cyber Labs Shop</h2>
-        <p class="empty">Need something new? Browse cybersecurity, web development, AI and automation services, add services to your cart, and submit a project request.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-          <a class="btn-primary" href="shop.html">BROWSE SERVICES →</a>
-          <button class="btn-request" type="button" onclick="switchSection('projects-section')">VIEW MY PROJECTS</button>
-        </div>
-      </div>
-      <div class="panel">
-        <h2>Start Something New</h2>
-        <div class="portal-actions">
-          <a class="portal-card" href="shop.html"><div class="icon">⌁</div><strong>Browse Services</strong><span>Explore available services and pricing.</span></a>
-          <a class="portal-card" href="shop.html"><div class="icon">＋</div><strong>Build a Request</strong><span>Select services, add them to your cart and submit your requirements.</span></a>
-          <a class="portal-card" href="#projects" onclick="goPortal('projects-section')"><div class="icon">◈</div><strong>Existing Projects</strong><span>Return to your current project workspace.</span></a>
-        </div>
-      </div>
-    </div>
-
-    <!-- AGREEMENTS -->
-    <div class="section" id="agreements-section">
-      <div class="eyebrow">Client Portal</div><h1>Agreements &amp; Signatures</h1>
-      <div class="panel">
-        <h2>Your Agreement Records</h2>
-        <p class="empty">Review and sign Shop agreements. Signed agreements remain available as stored PDF records.</p>
-        <div id="clientAgreements"><div class="loading">Loading agreements…</div></div>
-      </div>
-    </div>
-
-    <!-- INVOICES -->
-    <div class="section" id="invoices-section">
-      <div class="eyebrow">Client Portal</div><h1>Invoices &amp; Payments</h1>
-      <div class="panel billing-hero"><div><span class="billing-kicker">SECURE BILLING CENTER</span><h2>Project billing, in one place.</h2><p class="muted">Review payment status and access invoices when they are issued.</p></div><div class="billing-lock">✓<span>SECURE</span></div></div>
-      <div id="clientInvoices" class="billing-list"><div class="loading">Loading billing records…</div></div>
-    </div>
-
-    <!-- MESSAGES -->
-    <div class="section" id="messages-section">
-      <div class="eyebrow">Client Portal</div><h1>Messages</h1>
-      <div class="panel message-compose"><div><span class="billing-kicker">CLIENT COMMUNICATION</span><h2>Talk to Ovesh Malpura Cyber Labs</h2><p class="muted">Send a secure message about a project, request, agreement or payment.</p></div><form id="clientMessageForm"><div class="field"><label for="messageSubject">Subject</label><input id="messageSubject" maxlength="120" required placeholder="What do you need help with?"></div><div class="field"><label for="messageBody">Message</label><textarea id="messageBody" maxlength="3000" required placeholder="Write your message…"></textarea></div><div id="messageSendMsg"></div><button class="btn-primary" type="submit">SEND MESSAGE →</button></form></div>
-      <div class="panel"><div class="panel-head"><div><h2>Conversation History</h2><p class="muted">Your latest client messages and replies.</p></div><button class="btn-request" type="button" onclick="loadClientMessages()">REFRESH</button></div><div id="clientMessages"><div class="loading">Loading messages…</div></div></div>
-    </div>
-
-    <!-- FILES -->
-    <div class="section" id="files-section">
-      <div class="eyebrow">Client Workspace</div><h1>Files &amp; Deliverables</h1>
-      <div class="files-hero"><div><div class="files-count">SECURE CLIENT DOCUMENT CENTER</div><h2>Your project files, agreements &amp; deliverables</h2><p>Access documents that are actually associated with your account. Signed agreements are available immediately; future project deliverables can appear here as they are issued.</p></div><div class="files-shield">PDF</div></div>
-      <div class="panel">
-        <div class="panel-head"><div><h2>Your Files</h2><div class="file-note">Only files linked to your authenticated client account are shown.</div></div><button class="btn-request" type="button" onclick="renderClientFiles()">REFRESH</button></div>
-        <div class="files-toolbar"><select id="fileTypeFilter" class="files-filter" onchange="renderClientFiles()"><option value="all">ALL FILES</option><option value="agreement">AGREEMENTS</option><option value="deliverable">DELIVERABLES</option></select><span id="fileCount" class="files-count"></span></div>
-        <div id="clientFiles"><div class="loading">Loading files…</div></div>
-      </div>
-    </div>
-
-    <!-- PROFILE -->
-    <div class="section" id="profile-section">
-      <div class="eyebrow">Client Portal</div>
-      <h1>Profile</h1>
-      <div class="panel">
-        <div class="profile-hero">
-          <div class="profile-avatar-wrap">
-            <div class="client-avatar large" id="profileAvatar"><span id="profileAvatarInitial">?</span></div>
-            <button class="avatar-edit" type="button" title="Change profile picture" onclick="document.getElementById('avatarFile').click()">✎</button>
-          </div>
-          <div class="profile-hero-copy">
-            <h2 id="profileDisplayName">Your Profile</h2>
-            <p>Personalize your secure client account.</p>
-            <div class="avatar-actions">
-              <button class="btn-primary" type="button" onclick="document.getElementById('avatarFile').click()">Change Photo</button>
-              <button class="btn-cancel" id="removeAvatarBtn" type="button" onclick="removeProfilePhoto()">Remove Photo</button>
-            </div>
-            <input class="avatar-file" id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleProfilePhoto(this)">
-            <div class="avatar-help">JPG, PNG or WebP · up to 20 MB · high-quality optimization keeps your profile picture sharp and fast.</div>
-            <div class="msg" id="avatarMsg"></div>
-          </div>
-        </div>
-        <div class="profile-row"><span>Full Name</span><span id="pName">—</span></div>
-        <div class="profile-row"><span>Email</span><span id="pEmail">—</span></div>
-        <div class="profile-row"><span>Member Since</span><span id="pJoined">—</span></div>
-        <div class="profile-row"><span>Last Login</span><span id="pLastLogin">—</span></div>
-        <div id="verifyBadge" class="verify-badge no" onclick="resendVerification()">⚠ Email not verified — click to resend</div>
-      </div>
-    </div>
-
-    <!-- SERVICE REQUESTS -->
-    <div class="section" id="requests-section">
-      <div class="eyebrow">Client Portal</div>
-      <h1>My Service Requests</h1>
-      <div class="panel">
-        <table class="requests-table" id="requestsTable">
-          <thead><tr><th>Service</th><th>Submitted</th><th>Status</th><th>Agreement</th><th>Details</th></tr></thead>
-          <tbody id="requestsBody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- ACCOUNT SETTINGS -->
-    <div class="section" id="settings-section">
-      <div class="eyebrow">Client Portal</div>
-      <h1>Account Settings</h1>
-
-      <div class="panel" style="max-width:480px;">
-        <h2>Update Name</h2>
-        <div class="msg" id="nameMsg"></div>
-        <form id="nameForm">
-          <div class="field"><label>Full Name</label><input type="text" id="settingsName" required></div>
-          <button class="btn-primary" type="submit">Save Name</button>
-        </form>
-      </div>
-
-      <div class="panel" style="max-width:480px;">
-        <h2>Change Password</h2>
-        <div class="msg" id="pwMsg"></div>
-        <form id="pwForm">
-          <div class="field"><label>Current Password</label><input type="password" id="currentPassword" required autocomplete="current-password"></div>
-          <div class="field"><label>New Password (min 6 characters)</label><input type="password" id="newPassword" required minlength="6" autocomplete="new-password"></div>
-          <button class="btn-primary" type="submit">Update Password</button>
-        </form>
-      </div>
-
-      <div class="panel" style="max-width:480px;">
-        <h2>Session</h2>
-        <button class="btn-danger" onclick="document.getElementById('logoutBtn').click()">Log Out of This Account</button>
-      </div>
-    </div>
-
-  </div>
+<div class="sidebar-footer">
+<div class="help-card"><p>Need help?<br/>Our team is here to assist you.</p><button class="btn-contact" onclick="switchSection('messages-section')">Contact Support →</button></div>
+<div class="status-pill"><span class="dot"></span> All Systems Online · Powered by Cyber Labs</div>
 </div>
-
-<!-- Project Detail Modal -->
-<div class="modal-overlay" id="projectDetailModal">
-  <div class="modal project-modal">
-    <div id="projectDetail"></div>
-    <div class="modal-actions"><button type="button" class="btn-cancel" onclick="closeProjectDetail()">Close</button></div>
-  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+<div class="main">
+<header class="topbar">
+<button aria-label="Menu" class="mobile-menu-btn" onclick="toggleSidebar(true)">☰</button>
+<div class="search-box"><span style="opacity:.5">🔍</span><input autocomplete="off" id="globalSearch" placeholder="Search your projects, files and more…" type="search"/><span class="kbd">⌘K</span></div>
+<div class="topbar-actions">
+<button class="icon-btn" onclick="switchSection('invoices-section')" title="Notifications">🔔</button>
+<button class="avatar-btn" id="navAvatar" onclick="switchSection('profile-section')" title="Profile"><span id="navAvatarInitial">?</span></button>
+<button class="btn-secondary" id="logoutBtn" style="padding:7px 12px;font-size:12.5px">Log Out</button>
 </div>
-
-<!-- Service Request Modal -->
-<div class="modal-overlay" id="requestModal">
-  <div class="modal detail-modal-wide">
-    <h3>Request a Service</h3>
-    <div class="msg" id="requestMsg"></div>
-    <form id="requestForm">
-      <div class="field"><label>Full Name</label><input type="text" id="reqName" required></div>
-      <div class="field"><label>Email</label><input type="email" id="reqEmail" required></div>
-      <div class="field"><label>Service Required</label><input type="text" id="reqService" readonly></div>
-      <div class="field"><label>Project Description</label><textarea id="reqDetails" required placeholder="Tell us about your project, timeline, and scope..."></textarea></div>
-      <div class="modal-actions">
-        <button type="submit" class="btn-primary">Submit Request</button>
-        <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
-      </div>
-    </form>
-  </div>
+</header>
+<div class="content">
+<div id="portalBootStatus" style="padding:12px 16px;margin-bottom:12px;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.08);font-size:13px;color:#6e6e73;">Signing you in and loading your workspace…</div>
+<div class="section active" id="overview-section">
+<div class="welcome-hero">
+<div class="welcome-text">
+<div style="font-size:12px;color:var(--ink3);margin-bottom:4px;font-weight:500">CLIENT PORTAL</div>
+<h1>Welcome back, <span id="welcomeName">Client</span></h1>
+<p class="sub">Your trusted partner for digital solutions.</p>
+<div class="stat-row">
+<div class="stat-chip"><div class="stat-icon">📁</div><div><div class="stat-val" id="statTotalRequests">—</div><div class="stat-label">My Projects</div></div></div>
+<div class="stat-chip"><div class="stat-icon">☁</div><div><div class="stat-val" id="statStorage">—</div><div class="stat-label">Storage Used</div></div></div>
+<div class="stat-chip"><div class="stat-icon">✓</div><div><div class="stat-val" id="statPending">—</div><div class="stat-label">Pending Approvals</div></div></div>
+<div class="stat-chip"><div class="stat-icon">✉</div><div><div class="stat-val" id="statVerified">—</div><div class="stat-label">Email Status</div></div></div>
 </div>
-
+</div>
+</div>
+<div class="section-head"><h2>Quick Actions</h2><a href="#" onclick="switchSection('shop-section');return false">View All →</a></div>
+<div class="quick-actions">
+<button class="qa-card" onclick="switchSection('requests-section')"><div class="qa-icon">⚡</div><div><div class="qa-title">Explore Services</div><div class="qa-desc">Discover our solutions</div></div><span class="arrow">→</span></button>
+<button class="qa-card" onclick="switchSection('shop-section')"><div class="qa-icon">🛍</div><div><div class="qa-title">Visit Shop</div><div class="qa-desc">Get premium products</div></div><span class="arrow">→</span></button>
+<button class="qa-card" onclick="switchSection('files-section')"><div class="qa-icon">☁</div><div><div class="qa-title">Upload Files</div><div class="qa-desc">Share files securely</div></div><span class="arrow">→</span></button>
+<button class="qa-card" onclick="switchSection('messages-section')"><div class="qa-icon">🎧</div><div><div class="qa-title">Open Support</div><div class="qa-desc">Get help instantly</div></div><span class="arrow">→</span></button>
+</div>
+<div class="grid-2">
+<div class="panel"><div class="panel-head"><h3>My Projects</h3><a href="#" onclick="switchSection('projects-section');return false">View All →</a></div><div id="overviewProjects"><div class="loading">Loading projects…</div></div></div>
+<div class="panel"><div class="panel-head"><h3>Recent Activity</h3><a href="#" onclick="switchSection('messages-section');return false">View All →</a></div><div id="overviewActivity"><div class="loading">Loading activity…</div></div></div>
+</div>
+<div class="grid-2" style="grid-template-columns:1.4fr .9fr">
+<div class="panel"><div class="panel-head"><h3>Next Action</h3></div><div id="actionItems"><div class="loading">Checking your requests…</div></div></div>
+<div class="support-card"><div class="badge-prem">✦ Premium Support</div><h3>Need Assistance?</h3><p>Our team is always here to help you succeed.</p><button class="btn-white" onclick="switchSection('messages-section')">Contact Support →</button>
+<a class="btn-white" href="https://wa.me/919769210309?text=Hey%20Cyber%20Labs%20Team%2C%20I%20need%20to%20enquire%20about%20this." rel="noopener noreferrer" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none;background:#25D366;color:#fff;">Chat on WhatsApp</a></div>
+</div>
+</div>
+<div class="section" id="projects-section"><h1 class="page-title">My Projects</h1><p class="page-sub">All projects linked to your client account.</p><div class="card-list" id="projectsList"><div class="loading">Loading projects…</div></div></div>
+<div class="section" id="files-section"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><h1 class="page-title" style="margin:0">Shared Files</h1><button class="btn-secondary" onclick="renderClientFiles()" type="button">Refresh</button></div><p class="page-sub">Only files linked to your authenticated client account are shown.</p><div class="card-list" id="filesList"><div class="loading">Loading files…</div></div></div>
+<div class="section" id="agreements-section"><h1 class="page-title">Approvals &amp; Agreements</h1><p class="page-sub">Review and sign agreements ready for your signature.</p><div class="card-list" id="agreementsList"><div class="loading">Loading agreements…</div></div></div>
+<div class="section" id="requests-section"><h1 class="page-title">Service Requests</h1><p class="page-sub">Submit a new request or track existing ones.</p><div class="panel" style="margin-bottom:24px"><h3 style="font-size:15px;margin-bottom:14px">New Service Request</h3><form id="serviceRequestForm"><div class="field"><label>Service Type</label><select id="reqService" required=""><option value="">Select a service…</option></select></div><div class="field"><label>Project Description</label><textarea id="reqDetails" placeholder="Tell us about your project, timeline, and scope..." required=""></textarea></div><button class="btn-primary" type="submit">Submit Request</button><div class="msg" id="reqMsg" style="display:none"></div></form></div><div class="card-list" id="requestsList"></div></div>
+<div class="section" id="messages-section"><h1 class="page-title">Support Centre</h1><p class="page-sub">Send a message to the Cyber Labs team.</p><div class="panel" style="margin-bottom:24px"><form id="clientMessageForm"><div class="field"><label>Subject</label><input id="messageSubject" placeholder="How can we help?" required="" type="text"/></div><div class="field"><label>Message</label><textarea id="messageBody" placeholder="Describe your question or issue…" required=""></textarea></div><button class="btn-primary" type="submit">Send Message</button><div class="msg" id="messageSendMsg" style="display:none"></div></form></div><div class="card-list" id="messagesList"><div class="loading">Loading messages…</div></div></div>
+<div class="section" id="invoices-section"><h1 class="page-title">Notifications &amp; Invoices</h1><p class="page-sub">Billing documents and account notifications.</p><div class="card-list" id="invoicesList"><div class="loading">Loading…</div></div></div>
+<div class="section" id="shop-section"><h1 class="page-title">Shop</h1><p class="page-sub">Premium products and service packages.</p><div class="panel" style="text-align:center;padding:40px"><p style="color:var(--ink2);margin-bottom:16px">Browse our full catalogue of digital solutions and packages.</p><a class="btn-primary" href="/shop.html" target="_blank">Open Shop →</a><div style="margin-top:20px"><button class="btn-secondary" onclick="switchSection('projects-section')" type="button">View My Projects</button></div></div></div>
+<div class="section" id="profile-section"><h1 class="page-title">Profile</h1><p class="page-sub">Your account information.</p><div class="panel" style="max-width:480px"><div style="display:flex;align-items:center;gap:16px;margin-bottom:24px"><div class="avatar-btn" id="profileAvatar" style="width:64px;height:64px;font-size:22px"><span id="profileAvatarInitial">?</span></div><div><div id="profileName" style="font-size:18px;font-weight:600">—</div><div id="profileEmail" style="font-size:13px;color:var(--ink2)">—</div></div></div><div class="field"><label>Display Name</label><input id="profileNameInput" type="text"/></div><button class="btn-primary" id="saveProfileBtn" type="button">Save Changes</button><div class="msg" id="profileMsg" style="display:none"></div></div></div>
+<div class="section" id="settings-section"><h1 class="page-title">Account Settings</h1><p class="page-sub">Security and preferences.</p><div class="panel" style="max-width:480px;margin-bottom:20px"><h3 style="font-size:15px;margin-bottom:14px">Change Password</h3><form id="changePasswordForm"><div class="field"><label>Current Password</label><input autocomplete="current-password" id="currentPassword" required="" type="password"/></div><div class="field"><label>New Password</label><input autocomplete="new-password" id="newPassword" minlength="8" required="" type="password"/></div><div class="field"><label>Confirm New Password</label><input autocomplete="new-password" id="confirmPassword" minlength="8" required="" type="password"/></div><button class="btn-primary" type="submit">Update Password</button><div class="msg" id="passwordMsg" style="display:none"></div></form></div><div class="panel" style="max-width:480px"><h3 style="font-size:15px;margin-bottom:10px">Session</h3><p id="lastLoginInfo" style="font-size:13px;color:var(--ink2);margin-bottom:14px">Last login: —</p><button class="btn-danger" id="logoutBtn2" type="button">Sign Out</button></div></div>
+</div>
+<footer class="app-footer"><span id="lastLoginFooter">Last login: —</span><span>Ovesh Malpura Cyber Labs · Client Portal v2.0</span></footer>
+</div>
+</div>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script>
+<script src="/firebase-config.js"></script>
 <script>
-let currentUser = null;
-let myRequests = [];
-let projectQuery='';
-let projectFilter='all';
-let projectQuickFilter='all';
-let projectView='grid';
-let selectedProject=null;
+let currentUser=null,myRequests=[],projectQuery='',projectFilter='all',projectQuickFilter='all',projectView='grid',selectedProject=null;
+const DEFAULT_SERVICES=[{title:'Cybersecurity Consulting',description:'Strategic guidance to strengthen your organization\'s overall security posture.',features:['Risk assessment','Security roadmap','Policy review']},{title:'Security Auditing',description:'In-depth audits of your systems, infrastructure, and processes.',features:['Infrastructure review','Compliance checks','Detailed report']},{title:'Vulnerability Assessment',description:'Identify and prioritize weaknesses before attackers find them.',features:['Automated scanning','Manual verification','Remediation plan']},{title:'Ethical Hacking',description:'Authorized penetration testing to expose real-world attack paths.',features:['Web & network testing','OWASP Top 10 coverage','Proof-of-concept exploits']},{title:'Website Development',description:'Secure, modern websites built with performance and safety in mind.',features:['Custom design','Secure architecture','Ongoing support']},{title:'AI Solutions',description:'Practical AI integrations tailored to your business workflows.',features:['Automation tools','Custom AI features','Integration support']}];
+function switchSection(sectionId,btn){document.querySelectorAll('.section').forEach(s=>{s.classList.remove('active');s.style.display='';});const target=document.getElementById(sectionId);if(target)target.classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));const activeBtn=btn||document.querySelector('.nav-item[data-section="'+sectionId+'"]');if(activeBtn)activeBtn.classList.add('active');if(sectionId==='agreements-section')renderClientAgreements();if(sectionId==='files-section')renderClientFiles();if(sectionId==='projects-section')renderProjects();if(sectionId==='invoices-section')renderClientInvoices();if(sectionId==='messages-section')loadClientMessages();if(sectionId==='requests-section')renderRequests();if(sectionId==='profile-section')loadProfile();toggleSidebar(false);window.scrollTo(0,0)}
 
-const DEFAULT_SERVICES = [
-  { title: 'Cybersecurity Consulting', description: 'Strategic guidance to strengthen your organization\'s overall security posture.', features: ['Risk assessment', 'Security roadmap', 'Policy review'] },
-  { title: 'Security Auditing', description: 'In-depth audits of your systems, infrastructure, and processes.', features: ['Infrastructure review', 'Compliance checks', 'Detailed report'] },
-  { title: 'Vulnerability Assessment', description: 'Identify and prioritize weaknesses before attackers find them.', features: ['Automated scanning', 'Manual verification', 'Remediation plan'] },
-  { title: 'Ethical Hacking', description: 'Authorized penetration testing to expose real-world attack paths.', features: ['Web & network testing', 'OWASP Top 10 coverage', 'Proof-of-concept exploits'] },
-  { title: 'Website Development', description: 'Secure, modern websites built with performance and safety in mind.', features: ['Custom design', 'Secure architecture', 'Ongoing support'] },
-  { title: 'AI Solutions', description: 'Practical AI integrations tailored to your business workflows.', features: ['Automation tools', 'Custom AI features', 'Integration support'] }
-];
-
-function switchSection(sectionId, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  const target=document.getElementById(sectionId);
-  if(target) target.classList.add('active');
-  document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
-  const activeBtn=btn || document.querySelector('.side-btn[data-section="'+sectionId+'"]');
-  if(activeBtn) activeBtn.classList.add('active');
-  if(sectionId==='agreements-section') renderClientAgreements();
-  if(sectionId==='files-section') renderClientFiles();
-  if(sectionId==='projects-section') renderProjects();
-  if(sectionId==='invoices-section') renderClientInvoices();
-  if(sectionId==='messages-section') loadClientMessages();
-}
-function goPortal(sectionId){
-  switchSection(sectionId);
-  if(sectionId==='projects-section') renderProjects();
-  return false;
-}
-
-function initialsFor(name,email){
-  const source=(name||email||'U').trim();
-  const parts=source.split(/\s+/).filter(Boolean);
-  return ((parts[0]?.[0]||'U')+(parts.length>1?parts[parts.length-1][0]:'')).toUpperCase().slice(0,2);
-}
-function setAvatarElement(el, photo, name, email){
-  if(!el) return;
-  if(photo){
-    el.innerHTML='<img alt="Profile picture" src="'+photo.replace(/"/g,'&quot;')+'">';
-  }else{
-    el.innerHTML='<span>'+escapeHtml(initialsFor(name,email))+'</span>';
-  }
-}
-function syncAvatarUI(photo){
-  const name=currentUser?.displayName||'';
-  const email=currentUser?.email||'';
-  setAvatarElement(document.getElementById('navAvatar'),photo,name,email);
-  setAvatarElement(document.getElementById('profileAvatar'),photo,name,email);
-  const pd=document.getElementById('profileDisplayName'); if(pd) pd.textContent=name||email||'Your Profile';
-  const rm=document.getElementById('removeAvatarBtn'); if(rm) rm.style.display=photo?'inline-flex':'none';
-}
-async function loadProfilePhoto(user){
-  let photo=user.photoURL||'';
+function goPortal(sectionId){switchSection(sectionId)}
+async function downloadClientFile(btn){
+  const url=btn.getAttribute('data-url');
+  const name=btn.getAttribute('data-name')||'document.pdf';
+  if(!url){alert('Download link is not available.');return;}
+  const original=btn.textContent;
+  btn.disabled=true;btn.textContent='Preparing…';
   try{
-    const snap=await db.collection('users').doc(user.uid).get();
-    if(snap.exists && snap.data().photoDataUrl) photo=snap.data().photoDataUrl;
-  }catch(e){console.warn('Could not load profile picture:',e.message);}
-  syncAvatarUI(photo);
-  return photo;
-}
-function resizeProfileImage(file){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onerror=()=>reject(new Error('Could not read the image.'));
-    reader.onload=()=>{
-      const img=new Image();
-      img.onerror=()=>reject(new Error('Invalid image file.'));
-      img.onload=()=>{
-        // Keep the source upload generous (20 MB), but store a sharp, web-ready avatar
-        // that remains safely below Firestore's document-size limit.
-        const size=512, scale=Math.min(size/img.width,size/img.height,1);
-        const w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale));
-        const canvas=document.createElement('canvas'); canvas.width=w; canvas.height=h;
-        const ctx=canvas.getContext('2d',{alpha:false});
-        ctx.imageSmoothingEnabled=true;
-        ctx.imageSmoothingQuality='high';
-        ctx.drawImage(img,0,0,w,h);
-
-        // Prefer high quality; only reduce it if the encoded avatar gets too large.
-        let quality=0.92;
-        let dataUrl=canvas.toDataURL('image/jpeg',quality);
-        while(dataUrl.length>900000 && quality>0.62){
-          quality-=0.05;
-          dataUrl=canvas.toDataURL('image/jpeg',quality);
-        }
-        if(dataUrl.length>950000) throw new Error('The image could not be optimized to a safe profile-picture size.');
-        resolve(dataUrl);
-      };
-      img.src=reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-async function handleProfilePhoto(input){
-  const file=input.files&&input.files[0];
-  input.value='';
-  const msg=document.getElementById('avatarMsg');
-  if(!file)return;
-  if(file.size>20*1024*1024){msg.className='msg error';msg.textContent='Image is too large. Please choose a file under 20 MB.';return;}
-  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){msg.className='msg error';msg.textContent='Please choose a JPG, PNG or WebP image.';return;}
-  msg.className='msg';msg.textContent='Processing high-quality profile picture…';
-  try{
-    const dataUrl=await resizeProfileImage(file);
-    await db.collection('users').doc(currentUser.uid).set({
-      uid:currentUser.uid, fullName:currentUser.displayName||'', email:currentUser.email||'', photoDataUrl:dataUrl, updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-    },{merge:true});
-    syncAvatarUI(dataUrl);
-    msg.className='msg success';msg.textContent='Profile picture updated successfully.';
-    setTimeout(()=>{msg.className='msg';msg.textContent='';},2200);
+    const res=await fetch(url,{mode:'cors',credentials:'omit'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const blob=await res.blob();
+    if(!blob||!blob.size)throw new Error('Empty file');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=name;
+    a.rel='noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
   }catch(err){
-    console.error('Profile picture update failed:',err);
-    msg.className='msg error';msg.textContent='Could not update profile picture. '+(err.message||'Please try again.');
+    try{window.open(url,'_blank','noopener');}catch(e2){alert('Could not download the file. The link may have expired. Please contact support.');}
+  }finally{
+    btn.disabled=false;btn.textContent=original;
   }
 }
-async function removeProfilePhoto(){
-  if(!currentUser)return;
-  const msg=document.getElementById('avatarMsg');
-  msg.className='msg';msg.textContent='Removing profile picture…';
+
+async function downloadAgreementPdf(orderId,btn){
+  if(!currentUser){alert('Please sign in again to download the agreement PDF.');return;}
+  if(!orderId){alert('Missing service request reference.');return;}
+  const original=btn?btn.textContent:'Download PDF';
+  if(btn){btn.disabled=true;btn.textContent='Preparing PDF…';}
   try{
-    await db.collection('users').doc(currentUser.uid).set({photoDataUrl:firebase.firestore.FieldValue.delete(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-    if(currentUser.photoURL){try{await currentUser.updateProfile({photoURL:null});}catch(e){console.warn('Auth photoURL cleanup skipped:',e.message);}}
-    syncAvatarUI('');
-    msg.className='msg success';msg.textContent='Profile picture removed.';
-    setTimeout(()=>{msg.className='msg';msg.textContent='';},1800);
+    const token=await currentUser.getIdToken(true);
+    const headers={Authorization:'Bearer '+token,Accept:'application/pdf'};
+    let r=await fetch('/api/shop-agreement-pdf?orderId='+encodeURIComponent(orderId),{method:'GET',headers,cache:'no-store'});
+    if(!r.ok){
+      r=await fetch('/api/shop-agreement?orderId='+encodeURIComponent(orderId),{method:'GET',headers,cache:'no-store'});
+    }
+    const ct=String(r.headers.get('content-type')||'').toLowerCase();
+    if(!r.ok||!ct.includes('application/pdf')){
+      const errData=await r.json().catch(()=>({}));
+      throw new Error(errData.error||('Could not generate agreement PDF ('+r.status+')'));
+    }
+    const blob=await r.blob();
+    if(!blob||blob.size<100)throw new Error('Generated PDF was empty or incomplete.');
+    const url=URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='Ovesh-Client-Agreement-'+orderId+'.pdf';
+    a.rel='noopener';
+    a.style.display='none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},60000);
   }catch(err){
-    msg.className='msg error';msg.textContent=friendlyError(err);
+    console.error('Agreement PDF download failed:',err);
+    alert(err.message||'Could not download the agreement PDF. Please try again.');
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent=original;}
   }
 }
 
-requireAuth(async (user) => {
-  currentUser = user;
-  document.getElementById('welcomeHeading').textContent = 'Welcome back, ' + (user.displayName || user.email.split('@')[0]);
-  document.getElementById('pName').textContent = user.displayName || '—';
-  document.getElementById('pEmail').textContent = user.email;
-  document.getElementById('reqName').value = user.displayName || '';
-  document.getElementById('reqEmail').value = user.email;
-  document.getElementById('settingsName').value = user.displayName || '';
-  document.getElementById('profileDisplayName').textContent = user.displayName || user.email || 'Your Profile';
-  syncAvatarUI('');
-  await loadProfilePhoto(user);
-
-  const badge = document.getElementById('verifyBadge');
-  if (user.emailVerified) {
-    badge.className = 'verify-badge yes';
-    badge.textContent = '✓ Email verified';
-    badge.onclick = null;
-    document.getElementById('statVerified').textContent = 'Verified';
-  } else {
-    document.getElementById('statVerified').textContent = 'Unverified';
-  }
-
-  try {
-    const userDoc = await db.collection('users').doc(user.uid).get();
-    const data = userDoc.exists ? userDoc.data() : {};
-    document.getElementById('pJoined').textContent = data.createdAt ? fmtDate(data.createdAt) : fmtDate(user.metadata.creationTime);
-    document.getElementById('pLastLogin').textContent = data.lastLogin ? fmtDate(data.lastLogin) : '—';
-  } catch (e) { console.error('Could not load user profile:', e); }
-
-  loadServices();
-  loadMyRequests(user.uid);
-});
-
-document.getElementById('logoutBtn').addEventListener('click', () => {
-  auth.signOut().then(() => window.location.href = 'index.html');
-});
-
-function resendVerification() {
-  if (!currentUser) return;
-  currentUser.sendEmailVerification()
-    .then(() => alert('Verification email sent to ' + currentUser.email))
-    .catch(err => alert(friendlyError(err)));
-}
-
-async function loadServices() {
-  const grid = document.getElementById('servicesGrid');
-  let services = [];
-  try {
-    const snap = await db.collection('services').orderBy('order', 'asc').get();
-    services = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  } catch (e) { console.warn('Falling back to default services list:', e.message); }
-
-  if (services.length === 0) services = DEFAULT_SERVICES;
-
-  grid.innerHTML = services.map(s => `
-    <div class="service-card">
-      <h3>${escapeHtml(s.title)}</h3>
-      <p>${escapeHtml(s.description || '')}</p>
-      ${Array.isArray(s.features) && s.features.length ? `<ul>${s.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>` : ''}
-      <button class="btn-request" onclick="openModal('${escapeAttr(s.title)}')">Request Service</button>
-    </div>
-  `).join('');
-}
-
-function openModal(serviceTitle) {
-  document.getElementById('reqService').value = serviceTitle;
-  document.getElementById('requestMsg').className = 'msg';
-  document.getElementById('reqDetails').value = '';
-  document.getElementById('requestModal').classList.add('open');
-}
-function closeModal() { document.getElementById('requestModal').classList.remove('open'); }
-
-document.getElementById('requestForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const msgEl = document.getElementById('requestMsg');
-  const submitBtn = e.target.querySelector('button[type=submit]');
-  submitBtn.disabled = true;
-  try {
-    await db.collection('service_requests').add({
-      uid: currentUser.uid,
-      fullName: document.getElementById('reqName').value.trim(),
-      email: document.getElementById('reqEmail').value.trim(),
-      selectedService: document.getElementById('reqService').value,
-      projectDescription: document.getElementById('reqDetails').value.trim(),
-      status: 'Pending',
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-    msgEl.className = 'msg success';
-    msgEl.textContent = 'Request submitted! We\'ll be in touch soon.';
-    loadMyRequests(currentUser.uid);
-    setTimeout(closeModal, 1400);
-  } catch (err) {
-    msgEl.className = 'msg error';
-    msgEl.textContent = friendlyError(err);
-  } finally {
-    submitBtn.disabled = false;
-  }
-});
-
-async function loadMyRequests(uid) {
-  const body = document.getElementById('requestsBody');
-  try {
-    const snap = await db.collection('service_requests').where('uid', '==', uid).get();
-    myRequests = snap.docs.map(d => ({id:d.id,...d.data()})).sort((a, b) => {
-      const at = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
-      const bt = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
-      return bt - at;
-    });
-
-    document.getElementById('statTotalRequests').textContent = myRequests.length;
-    document.getElementById('statPending').textContent = myRequests.filter(r => (r.status || 'Pending') === 'Pending').length;
-    document.getElementById('statCompleted').textContent = myRequests.filter(r => r.status === 'Completed').length;
-    renderClientAgreements();
-    renderClientFiles();
-    renderActionItems();
-    renderProjects();
-    renderClientInvoices();
-
-    if (myRequests.length === 0) {
-      body.innerHTML = '<tr><td colspan="5" class="empty">No service requests yet. Browse services on the Overview tab to get started.</td></tr>';
-      return;
+function toggleSidebar(open){const sb=document.getElementById('sidebar'),ov=document.getElementById('sidebarOverlay');if(open){sb.classList.add('open');ov.classList.add('open')}else{sb.classList.remove('open');ov.classList.remove('open')}}
+function initialsFor(name,email){if(name&&name.trim()){const p=name.trim().split(/\s+/);return((p[0][0]||'')+(p[1]?p[1][0]:'')).toUpperCase()||'?'}if(email)return email[0].toUpperCase();return'?'}
+function setAvatarElement(el,photo,name,email){if(!el)return;if(photo){el.innerHTML='<img src="'+escapeAttr(photo)+'" alt="">'}else{el.innerHTML='<span>'+escapeHtml(initialsFor(name,email))+'</span>'}}
+function syncAvatarUI(photo){const name=currentUser&&(currentUser.displayName||''),email=currentUser&&(currentUser.email||'');setAvatarElement(document.getElementById('navAvatar'),photo,name,email);setAvatarElement(document.getElementById('profileAvatar'),photo,name,email)}
+async function loadProfilePhoto(user){try{const snap=await db.collection('users').doc(user.uid).get();const data=snap.exists?snap.data():{};syncAvatarUI(data.photoURL||user.photoURL||null)}catch(e){syncAvatarUI(user.photoURL||null)}}
+function populateServiceSelect(){const sel=document.getElementById('reqService');if(!sel)return;sel.innerHTML='<option value="">Select a service…</option>'+DEFAULT_SERVICES.map(s=>'<option value="'+escapeAttr(s.title)+'">'+escapeHtml(s.title)+'</option>').join('')}
+function friendlyError(err){if(!err)return'Something went wrong.';const m=(err.message||err.code||'').toLowerCase();if(m.includes('wrong-password')||m.includes('invalid-credential'))return'Current password is incorrect.';if(m.includes('weak-password'))return'Password should be at least 8 characters.';if(m.includes('requires-recent-login'))return'Please sign out and sign in again before changing your password.';if(m.includes('network'))return'Network error. Please check your connection.';return err.message||'Something went wrong. Please try again.'}
+function formatMessageDate(ts){try{const d=ts&&ts.toDate?ts.toDate():new Date(ts||0);if(isNaN(d.getTime()))return'Just now';return d.toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return'Just now'}}
+async function loadClientMessages(){const el=document.getElementById('messagesList');if(!el||!currentUser)return;el.innerHTML='<div class="loading">Loading messages…</div>';try{const snap=await db.collection('clientMessages').where('clientUid','==',currentUser.uid).get();const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const ad=a.createdAt&&a.createdAt.toDate?a.createdAt.toDate():new Date(a.createdAt||0),bd=b.createdAt&&b.createdAt.toDate?b.createdAt.toDate():new Date(b.createdAt||0);return bd-ad});if(!rows.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">💬</div>No messages yet. Send your first message above.</div>';return}el.innerHTML=rows.map(m=>`<div class="list-card"><div class="card-body"><div class="card-title">${escapeHtml(m.subject||'Client message')}</div><div class="card-meta">${escapeHtml(formatMessageDate(m.createdAt))} · ${escapeHtml(m.sender==='client'?'Sent to Cyber Labs':'Reply from Cyber Labs')}</div><p style="font-size:13px;margin-top:8px;color:var(--ink2)">${escapeHtml(m.message||m.body||'')}</p></div></div>`).join('')}catch(e){el.innerHTML='<div class="empty-state">Messages could not be loaded right now.</div>'}}
+document.getElementById('clientMessageForm')?.addEventListener('submit',async e=>{e.preventDefault();const form=e.target,btn=form.querySelector('button[type=submit]'),msg=document.getElementById('messageSendMsg');btn.disabled=true;btn.textContent='Sending…';msg.style.display='none';try{await db.collection('clientMessages').add({clientUid:currentUser.uid,clientEmail:currentUser.email||'',clientName:currentUser.displayName||'',subject:document.getElementById('messageSubject').value.trim(),message:document.getElementById('messageBody').value.trim(),sender:'client',createdAt:firebase.firestore.FieldValue.serverTimestamp(),readByAdmin:false});msg.className='msg success';msg.style.display='block';msg.textContent='Message sent to Ovesh Malpura Cyber Labs.';form.reset();loadClientMessages()}catch(err){msg.className='msg error';msg.style.display='block';msg.textContent='Message could not be sent. Please try again.'}finally{btn.disabled=false;btn.textContent='Send Message'}});
+async function loadProfile(){if(!currentUser)return;document.getElementById('profileName').textContent=currentUser.displayName||'Client';document.getElementById('profileEmail').textContent=currentUser.email||'';document.getElementById('profileNameInput').value=currentUser.displayName||'';loadProfilePhoto(currentUser)}
+document.getElementById('saveProfileBtn')?.addEventListener('click',async()=>{const newName=document.getElementById('profileNameInput').value.trim();const msgEl=document.getElementById('profileMsg');if(!newName){msgEl.className='msg error';msgEl.style.display='block';msgEl.textContent='Name cannot be empty.';return}try{await currentUser.updateProfile({displayName:newName});await db.collection('users').doc(currentUser.uid).set({fullName:newName},{merge:true});document.getElementById('profileName').textContent=newName;document.getElementById('welcomeName').textContent=newName.split(' ')[0]||newName;syncAvatarUI(currentUser.photoURL);msgEl.className='msg success';msgEl.style.display='block';msgEl.textContent='Profile updated.'}catch(err){msgEl.className='msg error';msgEl.style.display='block';msgEl.textContent=friendlyError(err)}});
+document.getElementById('changePasswordForm')?.addEventListener('submit',async e=>{e.preventDefault();const currentPassword=document.getElementById('currentPassword').value,newPassword=document.getElementById('newPassword').value,confirmPassword=document.getElementById('confirmPassword').value,msgEl=document.getElementById('passwordMsg'),submitBtn=e.target.querySelector('button[type=submit]');msgEl.style.display='none';if(newPassword!==confirmPassword){msgEl.className='msg error';msgEl.style.display='block';msgEl.textContent='New passwords do not match.';return}submitBtn.disabled=true;try{const credential=firebase.auth.EmailAuthProvider.credential(currentUser.email,currentPassword);await currentUser.reauthenticateWithCredential(credential);await currentUser.updatePassword(newPassword);msgEl.className='msg success';msgEl.style.display='block';msgEl.textContent='Password updated successfully.';e.target.reset()}catch(err){msgEl.className='msg error';msgEl.style.display='block';msgEl.textContent=friendlyError(err)}finally{submitBtn.disabled=false}});
+function escapeHtml(str){const div=document.createElement('div');div.textContent=str||'';return div.innerHTML}function escapeAttr(str){return String(str||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;')}
+async function fetchShopRequestsForUser(uid){
+  const seen=new Map();
+  const queries=[
+    db.collection('service_requests').where('uid','==',uid).get().catch(()=>null),
+    db.collection('service_requests').where('userId','==',uid).get().catch(()=>null)
+  ];
+  const snaps=await Promise.all(queries);
+  for(const snap of snaps){
+    if(!snap||!snap.docs)continue;
+    for(const d of snap.docs){
+      if(!seen.has(d.id))seen.set(d.id,{id:d.id,_collection:'service_requests',...d.data()});
     }
-    body.innerHTML = snap.docs.map(d => {
-      const r = d.data();
-      const status = r.status || 'Pending';
-      return `<tr>
-        <td>${escapeHtml(r.selectedService)}</td>
-        <td>${fmtDate(r.createdAt)}</td>
-        <td><span class="status-pill status-${status}">${escapeHtml(status)}</span></td>
-        <td>${r.agreementStorageKey ? '<button class="btn-request" style="padding:7px 10px" data-agreement-id="'+escapeAttr(r.orderId||'')+'">View PDF</button>' : '<span class="muted">Processing</span>'}</td>
-        <td><button class="btn-request" style="padding:7px 10px" onclick='openRequestDetail(${JSON.stringify(d.id)})'>VIEW →</button></td>
-      </tr>`;
-    }).join('');
-    document.querySelectorAll('[data-agreement-id]').forEach(btn=>btn.addEventListener('click',async()=>{const id=btn.getAttribute('data-agreement-id');if(!id)return;btn.disabled=true;btn.textContent='Preparing…';try{const token=await currentUser.getIdToken();const r=await fetch('/api/shop-agreement?orderId='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok)throw Error('Agreement PDF unavailable');const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Ovesh-Client-Agreement-'+id+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);btn.textContent='Downloaded';}catch(err){btn.textContent='Unavailable';setTimeout(()=>btn.textContent='View PDF',1600)}finally{btn.disabled=false}}));
-  } catch (e) {
-    body.innerHTML = '<tr><td colspan="4" class="empty">Could not load requests: ' + escapeHtml(friendlyError(e)) + '</td></tr>';
   }
+  return Array.from(seen.values());
 }
-
-// ---- Project Command Center ----
-function projectStage(r){
-  const raw=String(r.status||'Pending').toLowerCase();
-  if(raw.includes('complete')||raw.includes('delivered')) return {key:'completed',label:'Completed',progress:100,next:'Project completed. Review your final deliverables.'};
-  if(raw.includes('review')||raw.includes('approval')) return {key:'review',label:'Client Review',progress:75,next:'Your review or approval may be required.'};
-  if(raw.includes('active')||raw.includes('progress')||raw.includes('working')) return {key:'active',label:'Active',progress:50,next:'Work is in progress. Keep an eye on updates and requests.'};
-  return {key:'pending',label:'Pending',progress:20,next:r.agreementAccepted?'Request received. Project setup is pending.':'Complete the agreement step when requested.'};
-}
-function projectProgress(r){
-  const s=projectStage(r);
-  let p=s.progress;
-  if(s.key==='pending' && r.agreementAccepted) p=30;
-  if((s.key==='active'||s.key==='review') && r.agreementAccepted) p=Math.min(90,p+10);
-  if(r.signature) p=Math.min(100,p+5);
-  return Math.min(100,p);
-}
-function requestTimestamp(r){return r.createdAt&&r.createdAt.toDate?r.createdAt.toDate():r.createdAt?new Date(r.createdAt):null}
-function projectEvents(r){
-  const d=requestTimestamp(r), events=[{title:'Service request submitted',detail:d?'Request created on '+d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Request received'}];
-  if(r.confirmationEmailStatus==='SENT') events.push({title:'Confirmation email sent',detail:'Request confirmation was sent to your account email.'});
-  if(r.agreementAccepted) events.push({title:'Agreement acknowledged',detail:r.agreementAcceptedAt?'Accepted on '+new Date(r.agreementAcceptedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Agreement accepted'});
-  if(r.signature) events.push({title:'Agreement signed',detail:r.signedAt?'Signed on '+new Date(r.signedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Signature recorded'});
-  const s=projectStage(r);
-  if(s.key==='active') events.push({title:'Project work active',detail:'Your request is currently being worked on.'});
-  if(s.key==='review') events.push({title:'Client review stage',detail:'Review or approval is the current milestone.'});
-  if(s.key==='completed') events.push({title:'Project completed',detail:'The service request is marked completed.'});
-  return events;
-}
-function renderProjects(){
-  const el=document.getElementById('projectList');if(!el)return;
-  const q=projectQuery.trim().toLowerCase();
-  const source=myRequests||[];
-
-  const allCount=source.length;
-  const activeCount=source.filter(r=>projectStage(r).key==='active'||projectStage(r).key==='review').length;
-  const actionCount=source.filter(r=>r.agreementAccepted&&!r.signature&&r.orderId).length;
-  const doneCount=source.filter(r=>projectStage(r).key==='completed').length;
-  const setText=(id,v)=>{const x=document.getElementById(id);if(x)x.textContent=v;};
-  setText('projectCountAll',allCount);setText('projectCountActive',activeCount);setText('projectCountAction',actionCount);setText('projectCountDone',doneCount);
-
-  const list=source.filter(r=>{
-    const hay=(String(r.selectedService||'')+' '+String(r.orderId||'')+' '+String(r.projectDescription||'')).toLowerCase();
-    if(q&&!hay.includes(q))return false;
-    const s=projectStage(r).key;
-    if(projectQuickFilter==='action') return r.agreementAccepted&&!r.signature&&r.orderId;
-    return projectQuickFilter==='all' ? (projectFilter==='all'||s===projectFilter) : s===projectQuickFilter;
-  });
-
-  if(!source.length){el.innerHTML='<div class="empty">No projects yet. Submit a service request or use the Shop to start one.</div>';return;}
-  if(!list.length){el.innerHTML='<div class="empty">No projects match this view. Try another filter or search.</div>';return;}
-
-  el.className=projectView==='list'?'project-list-view':'';
-  el.innerHTML='<div class="project-grid">'+list.map((r,i)=>{
-    const s=projectStage(r),p=projectProgress(r),id=r.orderId||('REQUEST-'+(i+1));
-    const agreement=r.signature?'Signed':r.agreementAccepted?'Accepted':'Pending';
-    const action=r.agreementAccepted&&!r.signature&&r.orderId;
-    return '<article class="project-card">'+
-      '<div><div class="project-top"><div><div class="project-title">'+escapeHtml(r.selectedService||'Client Project')+'</div><div class="project-id">'+escapeHtml(id)+'</div><div class="project-stage-line"><span class="project-stage-dot"></span>'+escapeHtml(s.next)+'</div></div><span class="project-status '+s.key+'">'+s.label+'</span></div></div>'+
-      '<div class="progress-wrap"><div class="progress-meta"><span>PROJECT PROGRESS</span><strong>'+p+'%</strong></div><div class="progress-track"><div class="progress-bar" style="width:'+p+'%"></div></div></div>'+
-      '<div class="project-meta"><div><span>Agreement</span><strong>'+escapeHtml(agreement)+'</strong></div><div><span>Payment</span><strong>'+escapeHtml(r.paymentStatus||'Quote pending')+'</strong></div></div>'+
-      '<div class="project-next"><strong>Next milestone:</strong> '+escapeHtml(s.next)+'</div>'+
-      '<div class="project-actions"><button class="btn-request" onclick="openProjectDetailById('+JSON.stringify(id)+')">OPEN WORKSPACE →</button>'+(action?'<button class="btn-primary" onclick="window.location.href=\'sign-agreement.html?orderId='+encodeURIComponent(r.orderId)+'\'">SIGN →</button>':'')+'</div>'+
-      '</article>';
-  }).join('')+'</div>';
-}
-function setProjectView(view){
-  projectView=view;
-  const gb=document.getElementById('projectGridBtn'),lb=document.getElementById('projectListBtn');
-  if(gb)gb.classList.toggle('active',view==='grid');if(lb)lb.classList.toggle('active',view==='list');
-  renderProjects();
-}
-function setProjectQuickFilter(filter,btn){
-  projectQuickFilter=filter;
-  document.querySelectorAll('[data-project-quick]').forEach(x=>x.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  const select=document.getElementById('projectFilter');
-  if(select)select.value=filter==='action'?'all':filter;
-  renderProjects();
-}
-function openRequestDetail(id){
-  const r=(myRequests||[]).find(x=>x.id===id); if(!r)return;
-  const s=projectStage(r),events=projectEvents(r),created=r.createdAt&&r.createdAt.toDate?r.createdAt.toDate():null;
-  const safeDate=created?created.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'Not available';
-  const agreement=r.signature?'Signed':r.agreementAccepted?'Accepted':'Pending';
-  document.getElementById('projectDetail').innerHTML='<div class="detail-header"><div><div class="eyebrow">REQUEST DETAILS</div><h3>'+escapeHtml(r.selectedService||'Service Request')+'</h3><div class="project-id">'+escapeHtml(r.orderId||r.id||'Request')+'</div></div><span class="project-status '+s.key+'">'+escapeHtml(s.label)+'</span></div><div class="detail-actions"><button class="btn-request" onclick="closeProjectDetail()">CLOSE</button></div><div class="detail-section"><h2>Request Summary</h2><div class="workspace-grid"><div class="workspace-tile"><strong>Submitted</strong><span>'+escapeHtml(safeDate)+'</span></div><div class="workspace-tile"><strong>Status</strong><span>'+escapeHtml(r.status||'Pending')+'</span></div><div class="workspace-tile"><strong>Service</strong><span>'+escapeHtml(r.selectedService||'Service request')+'</span></div><div class="workspace-tile"><strong>Project stage</strong><span>'+escapeHtml(s.next)+'</span></div><div class="workspace-tile"><strong>Agreement</strong><span>'+escapeHtml(agreement)+'</span></div><div class="workspace-tile"><strong>Payment</strong><span>'+escapeHtml(r.paymentStatus||'Quote / payment pending')+'</span></div></div></div><div class="detail-section"><h2>Project Brief</h2><p class="muted">'+escapeHtml(r.projectDescription||'No project description was provided with this request.')+'</p></div><div class="detail-section"><h2>Activity Timeline</h2><div class="timeline">'+events.map(e=>'<div class="timeline-item"><span class="timeline-dot"></span><strong>'+escapeHtml(e.title)+'</strong><span>'+escapeHtml(e.detail)+'</span></div>').join('')+'</div></div><div class="detail-section"><h2>What Happens Next</h2><p class="muted">'+escapeHtml(s.next)+'. You can return here anytime to follow the request progress.</p></div>';
-  document.getElementById('projectDetailModal').classList.add('open');
-}
-function openProjectDetailById(id){
-  const r=myRequests.find(x=>(x.orderId||'')===id);if(!r)return;
-  selectedProject=r;
-  const s=projectStage(r),p=projectProgress(r),events=projectEvents(r);
-  const signed=!!r.signature,accepted=!!r.agreementAccepted;
-  const signAction=accepted&&!signed&&r.orderId?"<button class=\"btn-primary\" onclick=\"window.location.href='sign-agreement.html?orderId="+encodeURIComponent(r.orderId)+"'\">REVIEW &amp; SIGN →</button>":"";
-  const agreementAction=r.agreementStorageKey?'<button class="btn-request" onclick="downloadClientAgreementById('+JSON.stringify(r.orderId)+')">DOWNLOAD AGREEMENT</button>':'';
-  document.getElementById('projectDetail').innerHTML=
-    '<div class="detail-header"><div><div class="eyebrow">PROJECT COMMAND CENTER</div><h3>'+escapeHtml(r.selectedService||'Client Project')+'</h3><div class="project-id">'+escapeHtml(r.orderId||'Service request')+'</div></div><span class="project-status '+s.key+'">'+s.label+'</span></div>'+
-    '<div class="progress-wrap"><div class="progress-meta"><span>PROJECT PROGRESS</span><strong>'+p+'%</strong></div><div class="progress-track"><div class="progress-bar" style="width:'+p+'%"></div></div></div>'+
-    '<div class="detail-actions">'+signAction+agreementAction+'<button class="btn-request" onclick="closeProjectDetail()">CLOSE</button></div>'+
-    '<div class="detail-section"><h2>Project Overview</h2><p class="muted">'+escapeHtml(r.projectDescription||'No project description was provided.')+'</p><div class="workspace-grid" style="margin-top:12px">'+
-      '<div class="workspace-tile"><strong>Current stage</strong><span>'+escapeHtml(s.label)+'</span></div>'+
-      '<div class="workspace-tile"><strong>Next milestone</strong><span>'+escapeHtml(s.next)+'</span></div>'+
-      '<div class="workspace-tile"><strong>Agreement</strong><span>'+escapeHtml(signed?'Signed':accepted?'Accepted':'Pending')+'</span></div>'+
-      '<div class="workspace-tile"><strong>Payment</strong><span>'+escapeHtml(r.paymentStatus||'Quote / payment pending')+'</span></div>'+
-    '</div></div>'+
-    '<div class="detail-section"><h2>Project Timeline</h2><div class="timeline">'+events.map(e=>'<div class="timeline-item"><span class="timeline-dot"></span><strong>'+escapeHtml(e.title)+'</strong><span>'+escapeHtml(e.detail)+'</span></div>').join('')+'</div></div>'+
-    '<div class="detail-section"><h2>Client Workspace</h2><div class="workspace-grid">'+
-      '<div class="workspace-tile"><strong>Requirements</strong><span>'+escapeHtml(r.projectDescription?'Project brief received':'No additional requirements recorded yet.')+'</span></div>'+
-      '<div class="workspace-tile"><strong>Files &amp; Deliverables</strong><span>Project files will appear here as they are delivered.</span></div>'+
-      '<div class="workspace-tile"><strong>Messages</strong><span>Project communication can be connected to this workspace.</span></div>'+
-      '<div class="workspace-tile"><strong>Billing</strong><span>'+escapeHtml(r.paymentStatus||'Payment status pending')+'</span></div>'+
-    '</div></div>'+
-    '<div class="detail-section"><h2>Next Client Action</h2><p class="muted">'+escapeHtml(s.next)+'</p></div>';
-  document.getElementById('projectDetailModal').classList.add('open');
-}
-async function downloadClientAgreementById(id){
-  if(!id||!currentUser)return;
+async function renderClientAgreements(){const el=document.getElementById('agreementsList')||document.getElementById('actionItems');const actEl=document.getElementById('actionItems');if(!currentUser)return;if(el)el.innerHTML='<div class="loading">Loading agreements…</div>';try{let rows=[];try{const snap=await db.collection('shopAgreements').where('clientUid','==',currentUser.uid).get();rows=rows.concat(snap.docs.map(d=>({id:d.id,_source:'shopAgreements',...d.data()})))}catch(e1){}try{const snap=await db.collection('agreements').where('clientUid','==',currentUser.uid).get();rows=rows.concat(snap.docs.map(d=>({id:d.id,_source:'agreements',...d.data()})))}catch(e2){}try{const shopRows=await fetchShopRequestsForUser(currentUser.uid);for(const sr of shopRows){if(sr.orderId){const itemNames=Array.isArray(sr.items)&&sr.items.length?sr.items.map(x=>x.name+(x.qty>1?' × '+x.qty:'')).join(', '):'Client Service Agreement';rows.push({id:sr.id,orderId:sr.orderId,productName:itemNames,version:sr.agreementVersion||'1.0',signed:sr.agreementStatus==='SIGNED'||!!(sr.signature&&sr.signature.signedAt),_source:'service_requests'});}}}catch(e3){}const pending=rows.filter(r=>!r.signed&&!r.completed);if(document.getElementById('navApprovalsBadge')){const b=document.getElementById('navApprovalsBadge');if(pending.length){b.style.display='flex';b.textContent=pending.length}else b.style.display='none'}const renderRows=(target,emptyMsg)=>{if(!target)return;if(!rows.length){target.innerHTML='<div class="empty-state"><div class="empty-icon">✓</div>'+emptyMsg+'</div>';return}target.innerHTML=rows.map(r=>{const title=r.productName||r.title||r.service||'Agreement';const ref=r.orderId||r.ref||'';const meta=(ref?ref:'')+(r.version?' · Version '+r.version:'');const signed=r.signed||r.completed;const signHref=r.orderId?'/sign-agreement.html?orderId='+encodeURIComponent(r.orderId):'/sign-agreement.html?id='+encodeURIComponent(r.id);const pdfBtn=r.orderId?`<button class="btn-secondary" type="button" onclick="downloadAgreementPdf('${escapeAttr(r.orderId)}',this)">Download PDF</button>`:'';return`<div class="action-item"><div class="action-icon">${signed?'✓':'!'}</div><div class="action-body"><div class="action-title">${escapeHtml(title)}</div><div class="action-meta">${escapeHtml(meta||'Ready for review')}</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${pdfBtn}${!signed?`<a class="btn-primary" href="${signHref}" target="_blank">Review &amp; Sign</a>`:'<span style="font-size:12px;color:var(--success);font-weight:600;padding:0 6px">Signed</span>'}</div></div>`}).join('')};renderRows(el,'No agreements at the moment.');if(actEl&&actEl!==el)renderRows(actEl,'No pending actions right now.');}catch(e){if(el)el.innerHTML='<div class="empty-state">Agreements could not be loaded.</div>'}}
+async function renderClientFiles(){const el=document.getElementById('filesList');if(!el||!currentUser)return;el.innerHTML='<div class="loading">Loading files…</div>';try{let files=[];try{const snap=await db.collection('clientFiles').where('clientUid','==',currentUser.uid).get();files=snap.docs.map(d=>({id:d.id,...d.data()}))}catch(e){}if(!files.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">📄</div>No shared files yet.</div>';return}el.innerHTML=files.map(f=>`<div class="list-card"><div class="card-body"><div class="card-title">${escapeHtml(f.name||f.fileName||'File')}</div><div class="card-meta">${escapeHtml(f.size||'')} · ${escapeHtml(formatMessageDate(f.createdAt||f.uploadedAt))}</div></div>${f.url||f.downloadUrl?`<button class="btn-secondary" type="button" onclick="downloadClientFile(this)" data-url="${escapeAttr(f.url||f.downloadUrl)}" data-name="${escapeAttr(f.name||f.fileName||'document.pdf')}">Download</button>`:''}</div>`).join('')}catch(e){el.innerHTML='<div class="empty-state">Files could not be loaded.</div>'}}
+async function renderProjects(){const el=document.getElementById('projectsList');if(!el||!currentUser)return;el.innerHTML='<div class="loading">Loading projects…</div>';try{let projects=[];try{const snap=await db.collection('projects').where('clientUid','==',currentUser.uid).get();projects=snap.docs.map(d=>({id:d.id,...d.data()}))}catch(e){try{const snap=await db.collection('clientProjects').where('clientUid','==',currentUser.uid).get();projects=snap.docs.map(d=>({id:d.id,...d.data()}))}catch(e2){}}if(!projects.length&&myRequests.length){projects=myRequests.map(r=>({id:r.id,name:r.service||r.title||'Service Request',status:r.status||'pending',description:r.details||''}))}const q=(projectQuery||'').trim().toLowerCase();const filtered=q?projects.filter(p=>((p.name||p.title||'')+' '+(p.description||p.service||'')+' '+(p.status||'')).toLowerCase().includes(q)):projects;if(!filtered.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">📁</div>'+(q?'No matching projects found.':'No projects yet. Submit a service request to get started.')+'</div>';updateOverviewProjects(projects.slice(0,4));return}el.innerHTML=filtered.map(p=>{const st=(p.status||'active').toLowerCase();const dotClass=st.includes('progress')||st==='in progress'?'progress':st.includes('pending')?'pending':'active';return`<div class="list-card"><div class="project-icon">📁</div><div class="card-body"><div class="card-title">${escapeHtml(p.name||p.title||'Project')}</div><div class="card-meta">${escapeHtml(p.description||p.service||'')}</div></div><span class="project-status"><span class="status-dot ${dotClass}"></span>${escapeHtml(p.status||'Active')}</span></div>`}).join('');updateOverviewProjects(projects.slice(0,4))}catch(e){el.innerHTML='<div class="empty-state">Projects could not be loaded.</div>'}}
+function updateOverviewProjects(projects){const el=document.getElementById('overviewProjects');if(!el)return;if(!projects||!projects.length){el.innerHTML='<div class="empty-state" style="padding:24px">No projects yet.</div>';return}el.innerHTML=projects.map(p=>{const st=(p.status||'active').toLowerCase();const dotClass=st.includes('progress')?'progress':st.includes('pending')?'pending':'active';return`<div class="project-item" onclick="switchSection('projects-section')"><div class="project-icon">📁</div><div class="project-info"><div class="name">${escapeHtml(p.name||p.title||'Project')}</div><div class="meta">${escapeHtml(p.description||p.service||'Project')}</div></div><span class="project-status"><span class="status-dot ${dotClass}"></span>${escapeHtml(p.status||'Active')}</span><span class="project-chevron">›</span></div>`}).join('')}
+function updateOverviewActivity(){const el=document.getElementById('overviewActivity');if(!el)return;const items=[];if(myRequests.length)items.push({icon:'☁',title:'Service request activity',sub:myRequests.length+' active request'+(myRequests.length===1?'':'s')+' on your account',time:'Recently'});items.push({icon:'✓',title:'Portal ready',sub:'Your client workspace is active',time:'Today'});el.innerHTML=items.map(a=>`<div class="activity-item"><div class="activity-icon">${a.icon}</div><div class="activity-body"><div class="title">${escapeHtml(a.title)}</div><div class="sub">${escapeHtml(a.sub)}</div></div><div class="activity-time">${escapeHtml(a.time)}</div></div>`).join('')}
+async function renderClientInvoices(){const el=document.getElementById('invoicesList');if(!el||!currentUser)return;el.innerHTML='<div class="loading">Loading…</div>';try{let rows=[];try{const snap=await db.collection('invoices').where('clientUid','==',currentUser.uid).get();rows=snap.docs.map(d=>({id:d.id,...d.data()}))}catch(e){}if(!rows.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">🔔</div>No invoices or notifications right now.</div>';return}el.innerHTML=rows.map(r=>{const url=r.pdfUrl||r.downloadUrl||r.url||'';const fileName=(r.number||r.title||'invoice').replace(/[^a-zA-Z0-9._-]/g,'_')+'.pdf';return`<div class="list-card"><div class="card-body"><div class="card-title">${escapeHtml(r.title||r.number||'Invoice')}</div><div class="card-meta">${escapeHtml(formatMessageDate(r.createdAt||r.date))} · ${escapeHtml(r.status||'')}</div></div>${url?`<button class="btn-secondary" type="button" onclick="downloadClientFile(this)" data-url="${escapeAttr(url)}" data-name="${escapeAttr(fileName)}">Download PDF</button>`:''}</div>`}).join('')}catch(e){el.innerHTML='<div class="empty-state">Could not load invoices.</div>'}}
+async function renderRequests(){const el=document.getElementById('requestsList');if(!el)return;const q=(projectQuery||'').trim().toLowerCase();const list=q?myRequests.filter(r=>((r.service||r.title||'')+' '+(r.details||'')+' '+(r.orderId||'')).toLowerCase().includes(q)):myRequests;if(!list.length){el.innerHTML='<div class="empty-state">'+(q?'No matching service requests.':'No service requests yet.')+'</div>';return}el.innerHTML=list.map(r=>`<div class="list-card"><div class="card-body"><div class="card-title">${escapeHtml(r.service||r.title||'Request')}${r.orderId?' · '+escapeHtml(r.orderId):''}</div><div class="card-meta">${escapeHtml(r.status||'pending')} · ${escapeHtml(formatMessageDate(r.createdAt))}</div><p style="font-size:13px;margin-top:6px;color:var(--ink2)">${escapeHtml(r.details||'')}</p></div>${r.orderId?`<button class="btn-secondary" type="button" onclick="downloadAgreementPdf('${escapeAttr(r.orderId)}',this)">Agreement PDF</button>`:''}</div>`).join('')}
+document.getElementById('serviceRequestForm')?.addEventListener('submit',async e=>{e.preventDefault();const btn=e.target.querySelector('button[type=submit]'),msg=document.getElementById('reqMsg');btn.disabled=true;btn.textContent='Submitting…';msg.style.display='none';try{const service=document.getElementById('reqService').value,details=document.getElementById('reqDetails').value.trim();await db.collection('serviceRequests').add({clientUid:currentUser.uid,clientEmail:currentUser.email||'',clientName:currentUser.displayName||'',service,details,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});msg.className='msg success';msg.style.display='block';msg.textContent='Request submitted successfully.';e.target.reset();await loadMyRequests();renderRequests()}catch(err){msg.className='msg error';msg.style.display='block';msg.textContent='Could not submit request. Please try again.'}finally{btn.disabled=false;btn.textContent='Submit Request'}});
+async function loadMyRequests(){if(!currentUser)return;const merged=[];try{const snap=await db.collection('serviceRequests').where('clientUid','==',currentUser.uid).get();snap.docs.forEach(d=>merged.push({id:d.id,...d.data()}))}catch(e){}try{const shopRows=await fetchShopRequestsForUser(currentUser.uid);for(const sr of shopRows){const itemNames=Array.isArray(sr.items)&&sr.items.length?sr.items.map(x=>x.name+(x.qty>1?' × '+x.qty:'')).join(', '):'Shop Service Request';merged.push({id:sr.id,orderId:sr.orderId||'',service:itemNames,details:sr.projectDescription||'',status:sr.status||'Pending',createdAt:sr.createdAt||sr.agreementAcceptedAt||null});}}catch(e2){}merged.sort((a,b)=>{const ad=a.createdAt&&a.createdAt.toDate?a.createdAt.toDate():new Date(a.createdAt||0),bd=b.createdAt&&b.createdAt.toDate?b.createdAt.toDate():new Date(b.createdAt||0);return bd-ad});myRequests=merged;const total=myRequests.length,pending=myRequests.filter(r=>(r.status||'').toLowerCase()==='pending').length;const elT=document.getElementById('statTotalRequests'),elP=document.getElementById('statPending'),elC=document.getElementById('statVerified');if(elT)elT.textContent=String(total);if(elP)elP.textContent=String(pending);if(elC)elC.textContent=currentUser.emailVerified?'Verified':'Unverified';const st=document.getElementById('statStorage');if(st)st.textContent='— / 10 GB';updateOverviewActivity();renderClientAgreements()}
+function doLogout(){auth.signOut().then(()=>{window.location.replace('/client-access.html')}).catch(err=>{console.error('Client Portal sign-out failed:',err);alert('Unable to sign out right now. Please try again.')})}
+document.getElementById('logoutBtn')?.addEventListener('click',doLogout);document.getElementById('logoutBtn2')?.addEventListener('click',doLogout);
+document.getElementById('globalSearch')?.addEventListener('input',function(){projectQuery=this.value;renderProjects();renderRequests();});
+document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){const gs=document.getElementById('globalSearch');if(gs){e.preventDefault();gs.focus();}}});
+auth.onAuthStateChanged(async user=>{
+  const boot=document.getElementById('portalBootStatus');
   try{
-    const token=await currentUser.getIdToken();
-    const r=await fetch('/api/shop-agreement?orderId='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+token},cache:'no-store'});
-    if(!r.ok)throw Error('Agreement PDF unavailable');
-    const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='Ovesh-Client-Agreement-'+id+'.pdf';document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-  }catch(e){alert('Agreement PDF is currently unavailable.');}
-}
-function closeProjectDetail(){document.getElementById('projectDetailModal').classList.remove('open');selectedProject=null}
-document.getElementById('projectSearch')?.addEventListener('input',e=>{projectQuery=e.target.value;renderProjects()});
-document.getElementById('projectFilter')?.addEventListener('change',e=>{projectFilter=e.target.value;renderProjects()});
-
-// ---- Client Portal: actions, projects and agreements ----
-function renderActionItems(){
-  const el=document.getElementById('actionItems'); if(!el)return;
-  const pending=myRequests.filter(r=>r.agreementAccepted && !r.signature && r.orderId);
-  if(!pending.length){
-    const latest=myRequests[0];
-    if(latest){
-      const s=projectStage(latest);
-      el.innerHTML='<div class="next-action"><div class="next-action-icon">✓</div><div class="next-action-copy"><strong>'+escapeHtml(s.next)+'</strong><span>'+escapeHtml(latest.selectedService||'Your latest request')+' · '+escapeHtml(latest.orderId||'Request')+'</span></div><div class="next-action-meta">'+escapeHtml(s.label)+'</div></div>';
-    }else{
-      el.innerHTML='<div class="next-action"><div class="next-action-icon">＋</div><div class="next-action-copy"><strong>Start your first project</strong><span>Browse services and submit a request to create your client workspace.</span></div><a class="btn-primary" href="shop.html">BROWSE SERVICES</a></div>';
-    }
-    return;
-  }
-  el.innerHTML=pending.map(r=>`<div class="next-action"><div class="next-action-icon">!</div><div class="next-action-copy"><strong>Agreement ready for your signature</strong><span>${escapeHtml(r.selectedService||'Shop service')} · ${escapeHtml(r.orderId)} · Version ${escapeHtml(r.agreementVersion||'1.0')}</span></div><button class="btn-primary" onclick="window.location.href='sign-agreement.html?orderId=${encodeURIComponent(r.orderId)}'">REVIEW &amp; SIGN</button></div>`).join('');
-}
-function renderClientAgreements(){
-  const el=document.getElementById('clientAgreements'); if(!el)return;
-  if(!myRequests.length){el.innerHTML='<div class="empty">No agreements yet.</div>';return;}
-  const list=myRequests.filter(r=>r.orderId || r.agreementAccepted);
-  el.innerHTML=list.length?list.map(r=>{
-    const signed=!!r.signature, accepted=!!r.agreementAccepted, stored=!!r.agreementStorageKey;
-    const action=signed
-      ? `<button class="btn-request" data-client-agreement="${escapeAttr(r.orderId||'')}">DOWNLOAD ${stored?'SIGNED ':''}PDF</button>`
-      : accepted && r.orderId
-        ? `<button class="btn-primary" onclick="window.location.href='sign-agreement.html?orderId=${encodeURIComponent(r.orderId)}'">REVIEW &amp; SIGN →</button>`
-        : '<span class="agreement-status">Agreement acknowledged at checkout</span>';
-    return `<div class="action-row"><div><strong>${escapeHtml(r.selectedService||'Shop service')}</strong><small>${escapeHtml(r.orderId||'Service request')} · Version ${escapeHtml(r.agreementVersion||'1.0')} · ${signed?'Signed':accepted?'Accepted':'Pending'}</small></div><div>${action}</div></div>`;
-  }).join(''):'<div class="empty">No agreements yet.</div>';
-  document.querySelectorAll('[data-client-agreement]').forEach(btn=>btn.onclick=()=>downloadClientAgreement(btn));
-}
-async function downloadClientAgreement(btn){
-  const id=btn.getAttribute('data-client-agreement'); if(!id)return;
-  btn.disabled=true; btn.textContent='PREPARING…';
-  try{
-    const token=await currentUser.getIdToken();
-    const r=await fetch('/api/shop-agreement?orderId='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+token},cache:'no-store'});
-    if(!r.ok)throw Error('Agreement PDF unavailable');
-    const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='Ovesh-Client-Agreement-'+id+'.pdf';document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);btn.textContent='DOWNLOADED ✓';
-  }catch(e){btn.textContent='UNAVAILABLE';setTimeout(()=>btn.textContent='DOWNLOAD SIGNED PDF',1800)}
-  finally{btn.disabled=false}
-}
-
-// ---- Phase 5: Files & Deliverables Center ----
-function renderClientFiles(){
-  const el=document.getElementById('clientFiles'); if(!el)return;
-  const filter=(document.getElementById('fileTypeFilter')||{}).value||'all';
-  const files=[];
-  (myRequests||[]).forEach(r=>{
-    if(r.orderId && (r.agreementStorageKey || r.agreementAccepted || r.signature)){
-      files.push({type:'agreement',ext:'PDF',name:r.signature?'Signed Client Agreement':'Client Service Agreement',meta:(r.orderId||'Request')+' · Version '+(r.agreementVersion||'1.0'),status:r.signature?'SIGNED':r.agreementAccepted?'ACCEPTED':'PENDING',id:r.orderId});
-    }
-    const deliverables=Array.isArray(r.deliverables)?r.deliverables:(Array.isArray(r.files)?r.files:[]);
-    deliverables.forEach((f,i)=>{
-      if(!f)return;
-      const id=f.id||f.key||f.path||f.url||('deliverable-'+i);
-      files.push({type:'deliverable',ext:String(f.type||f.extension||'FILE').replace('.','').slice(0,6).toUpperCase(),name:f.name||f.fileName||'Project Deliverable',meta:(r.orderId||'Project')+(f.version?' · Version '+f.version:''),status:f.status||'AVAILABLE',url:f.url||f.downloadUrl||'',id});
-    });
-  });
-  const shown=files.filter(f=>filter==='all'||f.type===filter);
-  const count=document.getElementById('fileCount'); if(count)count.textContent=shown.length+' FILE'+(shown.length===1?'':'S')+' AVAILABLE';
-  if(!shown.length){el.innerHTML='<div class="empty">'+(filter==='deliverable'?'No project deliverables have been issued yet.':'No files are available for this view yet.')+'</div>';return;}
-  el.innerHTML='<div class="file-grid">'+shown.map(f=>{
-    const action=f.type==='agreement'?'<button class="btn-request" data-file-agreement="'+escapeAttr(f.id)+'">OPEN</button>':(f.url?'<a class="btn-request" href="'+escapeAttr(f.url)+'" target="_blank" rel="noopener">OPEN</a>':'<span class="muted">LINK PENDING</span>');
-    return '<div class="deliverable-card"><div class="deliverable-icon">'+escapeHtml(f.ext)+'</div><div class="deliverable-info"><strong>'+escapeHtml(f.name)+'</strong><span>'+escapeHtml(f.meta)+'</span><span class="deliverable-badge">'+escapeHtml(f.status)+'</span></div><div class="deliverable-actions">'+action+'</div></div>';
-  }).join('')+'</div>';
-  el.querySelectorAll('[data-file-agreement]').forEach(btn=>btn.addEventListener('click',()=>downloadClientAgreementById(btn.getAttribute('data-file-agreement'))));
-}
-
-// ---- Phase 2: Billing + Client Messages ----
-function renderClientInvoices(){
- const el=document.getElementById('clientInvoices');if(!el)return;
- const rows=(myRequests||[]).filter(r=>r.orderId||r.selectedService);
- if(!rows.length){el.innerHTML='<div class="panel"><div class="empty">No billing records yet. Your first invoice will appear here when a project is billed.</div></div>';return;}
- el.innerHTML=rows.map(r=>{const s=String(r.paymentStatus||'Quote pending'),paid=/paid|complete/i.test(s),u=r.invoiceUrl||r.invoiceDownloadUrl||'',n=r.invoiceNumber||r.invoiceId||'Invoice pending',a=r.invoiceAmount!=null?'₹'+Number(r.invoiceAmount).toLocaleString('en-IN'):'Amount pending';return '<article class="billing-card"><div><h3>'+escapeHtml(r.selectedService||'Client Project')+'</h3><div class="billing-meta"><span>'+escapeHtml(r.orderId||'Project')+'</span><span>'+escapeHtml(n)+'</span><span>'+escapeHtml(a)+'</span><span class="billing-status '+(paid?'paid':'pending')+'">'+escapeHtml(s)+'</span></div></div><div class="billing-actions">'+(u?'<a class="btn-request" href="'+escapeAttr(u)+'" target="_blank" rel="noopener">VIEW INVOICE</a>':'<span class="muted">Invoice not issued</span>')+'</div></article>';}).join('');
-}
-function formatMessageDate(v){try{const d=v&&v.toDate?v.toDate():v?new Date(v):null;return d&&!isNaN(d)?d.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'Just now'}catch(e){return 'Just now'}}
-async function loadClientMessages(){
- const el=document.getElementById('clientMessages');if(!el||!currentUser)return;el.innerHTML='<div class="loading">Loading messages…</div>';
- try{const snap=await db.collection('clientMessages').where('clientUid','==',currentUser.uid).get();const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const ad=a.createdAt&&a.createdAt.toDate?a.createdAt.toDate():new Date(a.createdAt||0),bd=b.createdAt&&b.createdAt.toDate?b.createdAt.toDate():new Date(b.createdAt||0);return bd-ad});if(!rows.length){el.innerHTML='<div class="empty">No messages yet. Send your first message above and it will appear here.</div>';return}el.innerHTML=rows.map(m=>'<div class="message-row"><div class="message-row-head"><strong>'+escapeHtml(m.subject||'Client message')+'</strong><small>'+escapeHtml(formatMessageDate(m.createdAt))+'</small></div><p>'+escapeHtml(m.message||m.body||'')+'</p><span class="message-tag">'+escapeHtml(m.sender==='client'?'SENT TO CYBER LABS':'REPLY FROM CYBER LABS')+'</span></div>').join('')}catch(e){el.innerHTML='<div class="empty">Messages could not be loaded right now. Please try again shortly.</div>'}
-}
-document.getElementById('clientMessageForm')?.addEventListener('submit',async e=>{e.preventDefault();const form=e.target,btn=form.querySelector('button[type=submit]'),msg=document.getElementById('messageSendMsg');btn.disabled=true;btn.textContent='SENDING…';try{await db.collection('clientMessages').add({clientUid:currentUser.uid,clientEmail:currentUser.email||'',clientName:currentUser.displayName||'',subject:document.getElementById('messageSubject').value.trim(),message:document.getElementById('messageBody').value.trim(),sender:'client',createdAt:firebase.firestore.FieldValue.serverTimestamp(),readByAdmin:false});msg.className='msg success';msg.textContent='Message sent to Ovesh Malpura Cyber Labs.';form.reset();loadClientMessages()}catch(err){msg.className='msg error';msg.textContent='Message could not be sent. Please try again.'}finally{btn.disabled=false;btn.textContent='SEND MESSAGE →'}});
-
-// ---- Account Settings: update display name ----
-document.getElementById('nameForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const msgEl = document.getElementById('nameMsg');
-  const newName = document.getElementById('settingsName').value.trim();
-  try {
-    await currentUser.updateProfile({ displayName: newName });
-    document.getElementById('profileDisplayName').textContent = newName;
-    await loadProfilePhoto(currentUser);
-    await db.collection('users').doc(currentUser.uid).set({ fullName: newName }, { merge: true });
-    msgEl.className = 'msg success';
-    msgEl.textContent = 'Name updated.';
-    document.getElementById('pName').textContent = newName;
-    document.getElementById('welcomeHeading').textContent = 'Welcome back, ' + newName;
-  } catch (err) {
-    msgEl.className = 'msg error';
-    msgEl.textContent = friendlyError(err);
+    if(!user){window.location.replace('/client-access.html');return}
+    currentUser=user;
+    const firstName=(user.displayName||'Client').split(' ')[0];
+    const wn=document.getElementById('welcomeName');if(wn)wn.textContent=firstName;
+    document.getElementById('profileName')&&(document.getElementById('profileName').textContent=user.displayName||'Client');
+    document.getElementById('profileEmail')&&(document.getElementById('profileEmail').textContent=user.email||'');
+    const loginInfo=`Last login: ${new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})} (IST)`;
+    const lf=document.getElementById('lastLoginFooter');if(lf)lf.textContent=loginInfo;
+    const li=document.getElementById('lastLoginInfo');if(li)li.textContent=loginInfo;
+    syncAvatarUI(user.photoURL);
+    try{loadProfilePhoto(user)}catch(e){}
+    try{populateServiceSelect()}catch(e){}
+    await Promise.allSettled([
+      (async()=>{try{await loadMyRequests()}catch(e){console.warn('loadMyRequests',e)}})(),
+      (async()=>{try{await renderProjects()}catch(e){console.warn('renderProjects',e)}})(),
+      (async()=>{try{updateOverviewActivity()}catch(e){console.warn('updateOverviewActivity',e)}})()
+    ]);
+    const ov=document.getElementById('overview-section');
+    if(ov){ov.classList.add('active');ov.style.display='';}
+    document.querySelectorAll('.section').forEach(s=>{s.style.display='';if(s.id!=='overview-section')s.classList.remove('active');});
+    const navBtn=document.querySelector('.nav-item[data-section="overview-section"]');
+    if(navBtn){document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));navBtn.classList.add('active')}
+  }catch(err){
+    console.error('Dashboard boot error',err);
+    if(boot){boot.style.background='#fff5f5';boot.style.color='#c00';boot.textContent='Workspace loaded with limited data. Some sections may be unavailable. You can still use navigation and Support.'}
+  }finally{
+    if(boot){setTimeout(()=>{boot.style.display='none'},800)}
   }
 });
-
-// ---- Account Settings: change password (re-authenticates first) ----
-document.getElementById('pwForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const msgEl = document.getElementById('pwMsg');
-  const currentPassword = document.getElementById('currentPassword').value;
-  const newPassword = document.getElementById('newPassword').value;
-  const submitBtn = e.target.querySelector('button[type=submit]');
-  submitBtn.disabled = true;
-  try {
-    const credential = firebase.auth.EmailAuthProvider.credential(currentUser.email, currentPassword);
-    await currentUser.reauthenticateWithCredential(credential);
-    await currentUser.updatePassword(newPassword);
-    msgEl.className = 'msg success';
-    msgEl.textContent = 'Password updated successfully.';
-    e.target.reset();
-  } catch (err) {
-    msgEl.className = 'msg error';
-    msgEl.textContent = friendlyError(err);
-  } finally {
-    submitBtn.disabled = false;
-  }
-});
-
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str || '';
-  return div.innerHTML;
-}
-function escapeAttr(str) { return (str || '').replace(/'/g, "\\'"); }
 </script>
 </body>
 </html>

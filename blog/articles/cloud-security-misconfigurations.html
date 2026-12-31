@@ -1,6 +1,133 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Common Cloud Misconfigurations That Lead to Breaches | Ovesh Malpura</title><meta name="description" content="Understand common cloud security configuration mistakes and practical defensive checks."><meta name="author" content="Ovesh Malpura"><meta name="robots" content="index,follow"><link rel="canonical" href="https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html">
-<meta property="og:type" content="article"><meta property="og:title" content="Common Cloud Misconfigurations That Lead to Breaches | Ovesh Malpura"><meta property="og:description" content="Understand common cloud security configuration mistakes and practical defensive checks."><meta property="og:url" content="https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html"><meta property="og:image" content="https://oveshmalpura.tech/ovesh-malpura-founder.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Common Cloud Misconfigurations That Lead to Breaches | Ovesh Malpura"><meta name="twitter:description" content="Understand common cloud security configuration mistakes and practical defensive checks."><meta name="twitter:image" content="https://oveshmalpura.tech/ovesh-malpura-founder.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Common Cloud Misconfigurations That Lead to Breaches","description":"Understand common cloud security configuration mistakes and practical defensive checks.","url":"https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html"},"author":{"@type":"Person","@id":"https://oveshmalpura.tech/#person","name":"Ovesh Malpura","url":"https://oveshmalpura.tech/about-ovesh-malpura.html"},"publisher":{"@type":"Organization","@id":"https://oveshmalpura.tech/#organization","name":"Ovesh Malpura Cyber Labs","url":"https://oveshmalpura.tech/"}}</script>
-<style>:root{color-scheme:dark;--bg:#050b07;--panel:#0b140e;--line:#203b28;--green:#39e66b;--text:#e8f4eb;--muted:#a5b7a9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 Inter,system-ui,sans-serif}.wrap{width:min(820px,calc(100% - 36px));margin:auto}a{color:var(--green)}.top{padding:22px 0;border-bottom:1px solid var(--line)}nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px}nav a{text-decoration:none}.crumb,.meta{color:var(--muted);font-size:13px;margin:30px 0 14px}.tag{color:var(--green);font:12px monospace;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:12px 0}h2{font-size:1.35rem;margin:28px 0 8px}p{color:#c9d8cc;margin:0 0 14px}.intro{font-size:1.12rem;margin:26px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:28px 0}.author{display:flex;gap:14px;align-items:center;margin:30px 0}.author img{width:66px;height:66px;object-fit:cover;border-radius:50%}.author p{font-size:13px;color:var(--muted);margin:0}footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:13px}</style></head><body><div class="wrap"><div class="top"><strong>OVESH MALPURA <span style="color:var(--green)">CYBER LABS</span></strong><nav><a href="/">Home</a><a href="/about-ovesh-malpura.html">Founder Profile</a><a href="/blog/">Blog</a><a href="/services/">Services</a></nav></div><div class="crumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Common Cloud Misconfigurations That Lead to Breaches</div><header><div class="tag">Cloud Security</div><h1>Common Cloud Misconfigurations That Lead to Breaches</h1><div class="meta">By <a href="/about-ovesh-malpura.html">Ovesh Malpura</a> · Educational article</div></header><main><p class="intro">Cloud incidents often involve preventable configuration or identity problems. A secure environment requires clear ownership, least privilege, exposure controls and ongoing monitoring.</p><section><h2>Cloud Security fundamentals</h2><p>Storage containers or buckets should not be public unless there is a deliberate, reviewed business requirement. Check access policies, public-access settings and object permissions.</p></section><section><h2>Practical steps</h2><p>Avoid broad administrator permissions for routine workloads. Use role-based access, short-lived credentials, separate identities and regular access reviews.</p><p>Do not commit API keys or private keys to repositories. Use a managed secret store, rotate exposed credentials and scan repositories for accidental leaks.</p></section><section class="panel"><h2>Key takeaways</h2><p>Restrict management endpoints, enable audit logs and alerts, maintain tested backups, inventory assets and review access after major changes.</p></section><div class="author"><img src="https://oveshmalpura.tech/ovesh-malpura-founder.jpg" alt="Ovesh Malpura, founder of Ovesh Malpura Cyber Labs"><div><strong>Ovesh Malpura</strong><p>Cybersecurity enthusiast, ethical hacker and web developer · Founder of Ovesh Malpura Cyber Labs</p><a href="/about-ovesh-malpura.html">Read the founder profile</a></div></div><p><a href="/blog/">← Back to all articles</a></p></main><footer>© 2026 Ovesh Malpura Cyber Labs · Educational information. Test security controls only on systems you own or are authorised to assess.</footer></div></body></html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-538D3X7N');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="Ovesh Malpura" name="author"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;560;600&amp;display=swap" rel="stylesheet"/>
+<link href="../../favicon.png" rel="icon" type="image/png"/>
+<link href="../../css/main.css" rel="stylesheet"/>
+<title>Cloud Security Misconfigurations: A Checklist | Ovesh Malpura</title>
+<meta content="Learn how to review cloud storage exposure, identity permissions, secrets, logging and configuration drift with a practical security checklist." name="description"/>
+<meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
+<meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="googlebot"/>
+<link href="https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Ovesh Malpura Cyber Labs" property="og:site_name"/>
+<meta content="Cloud Security Misconfigurations: A Practical Review Checklist | Ovesh Malpura Cyber Labs" property="og:title"/>
+<meta content="Learn how to review cloud storage exposure, identity permissions, secrets, logging and configuration drift with a practical security checklist." property="og:description"/>
+<meta content="https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html" property="og:url"/>
+<meta content="https://oveshmalpura.tech/ovesh-malpura-founder.jpg" property="og:image"/>
+<meta content="Official imagery of Ovesh Malpura Cyber Labs" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Cloud Security Misconfigurations: A Practical Review Checklist | Ovesh Malpura Cyber Labs" name="twitter:title"/>
+<meta content="Learn how to review cloud storage exposure, identity permissions, secrets, logging and configuration drift with a practical security checklist." name="twitter:description"/>
+<meta content="https://oveshmalpura.tech/ovesh-malpura-founder.jpg" name="twitter:image"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html#article",
+      "mainEntityOfPage": {
+        "@id": "https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html#webpage"
+      },
+      "url": "https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html",
+      "headline": "Cloud Security Misconfigurations: A Practical Review Checklist",
+      "description": "Learn how to review cloud storage exposure, identity permissions, secrets, logging and configuration drift with a practical security checklist.",
+      "image": [
+        "https://oveshmalpura.tech/ovesh-malpura-founder.jpg"
+      ],
+      "author": {
+        "@id": "https://oveshmalpura.tech/#person"
+      },
+      "publisher": {
+        "@id": "https://oveshmalpura.tech/#organization"
+      },
+      "inLanguage": "en-IN",
+      "datePublished": "2026-11-15",
+      "dateModified": "2026-12-30"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html#webpage",
+      "url": "https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html",
+      "name": "Cloud Security Misconfigurations: A Practical Review Checklist | Ovesh Malpura Cyber Labs",
+      "description": "Learn how to review cloud storage exposure, identity permissions, secrets, logging and configuration drift with a practical security checklist.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://oveshmalpura.tech/#website"
+      },
+      "about": {
+        "@id": "https://oveshmalpura.tech/#person"
+      },
+      "publisher": {
+        "@id": "https://oveshmalpura.tech/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://oveshmalpura.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://oveshmalpura.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cloud Security Misconfigurations",
+          "item": "https://oveshmalpura.tech/blog/articles/cloud-security-misconfigurations.html"
+        }
+      ]
+    }
+  ]
+}
+</script><link href="/css/seo-content.css" rel="stylesheet"/><meta property="article:published_time" content="2026-11-15"/>
+<meta property="article:modified_time" content="2026-12-30"/>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-538D3X7N" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site-header">
+<nav class="nav">
+<a class="nav-logo" href="../../index.html"><span>Ovesh Malpura</span> <span class="nav-logo-muted">Cyber Labs</span></a>
+<ul class="nav-links">
+<li><a href="../../about-ovesh-malpura.html">About</a></li>
+
+<li><a href="../index.html">Blog</a></li>
+<li><a href="../../contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<header class="article-header">
+<div class="container-narrow">
+<p class="eyebrow">Cloud</p>
+<h1>Cloud Security Misconfigurations: A Practical Review Checklist</h1>
+<p class="article-meta">By <a href="../../about-ovesh-malpura.html" style="color:var(--link)">Ovesh Malpura</a> · Educational</p>
+</div>
+</header>
+<article class="article-body"><div class="container-narrow"><p class="lead">Cloud incidents do not always begin with a sophisticated exploit. A public storage setting, an over-permissioned identity, an exposed secret or an abandoned test environment can create an avoidable path to sensitive data.</p><h2>Start with an accurate inventory</h2><p>You cannot protect assets you do not know exist. Keep an inventory of cloud accounts, projects, subscriptions, storage services, databases, public endpoints, service identities and test environments. Record an owner and business purpose for each important resource. Remove or formally retire assets that are no longer needed.</p><h2>Review identity and access permissions</h2><p>Identity permissions determine who or what can read, change or delete cloud resources. Avoid broad administrator access for routine tasks. Use separate identities for people, applications and automation, and grant only the actions each identity needs.</p><ul class="content-list"><li>Review administrator and privileged accounts regularly.</li><li>Remove inactive users, stale access keys and unused service identities.</li><li>Prefer short-lived credentials or managed identities where supported.</li><li>Require strong authentication for human administrators.</li><li>Separate production access from development and testing access.</li></ul><h2>Check storage and network exposure</h2><p>Review whether object storage, databases, snapshots, backups and file shares are publicly accessible. Public access should be intentional, documented and limited to the exact resources meant to be public. Check network rules for broad inbound access, forgotten temporary rules and management interfaces exposed to the internet.</p><p>Do not assume that a resource is private because its URL is difficult to guess. Access should be enforced by policy and authentication, not by obscurity.</p><h2>Protect secrets and configuration files</h2><p>API keys, signing secrets, database passwords and tokens should not be committed to source control or embedded in frontend code. Store secrets in an approved secret manager, restrict who can retrieve them and rotate credentials if exposure is suspected. Review build logs, deployment settings and old repositories for accidental disclosure.</p><h2>Turn on logging and review it</h2><p>Logging helps answer what happened, when it happened and which identity performed an action. Enable relevant audit logs, protect them from unauthorised changes and define alerts for unusual access or configuration changes. Logging without an owner or response process can create noise rather than useful detection.</p><h2>Prevent configuration drift</h2><p>Where infrastructure is managed as code, review changes through version control and approval. Use policy checks or configuration scanning that fit the environment. Compare deployed settings with the approved baseline after significant changes. Keep emergency changes documented and reconcile them back into the managed configuration.</p><h2>Cloud review checklist</h2><ol class="content-list"><li>Inventory accounts, projects, resources and owners.</li><li>Check public access on storage, databases, snapshots and backups.</li><li>Review privileged roles, service accounts and unused credentials.</li><li>Confirm secrets are not exposed in repositories, browser code or logs.</li><li>Review inbound network rules and administrative endpoints.</li><li>Enable audit logging and assign alert-response ownership.</li><li>Check backup access and perform a restore test.</li><li>Review configuration changes and exceptions on a recurring schedule.</li></ol><p>Use provider-specific guidance and benchmarks for the actual cloud platform. A generic checklist is a starting point, not proof that an environment is secure.</p><div class="article-sources"><h2>Further reading</h2><ul><li><a href="https://www.cisa.gov/resources-tools/resources/cloud-security-technical-reference-architecture" rel="noopener noreferrer" target="_blank">CISA Cloud Security Technical Reference Architecture</a></li><li><a href="https://www.nist.gov/cyberframework" rel="noopener noreferrer" target="_blank">NIST Cybersecurity Framework</a></li><li><a href="https://owasp.org/www-project-top-ten/" rel="noopener noreferrer" target="_blank">OWASP Top 10</a></li></ul></div><p class="related-reading">Related reading: <a href="strong-passwords.html">Strong Passwords and Passkeys: A Practical Account-Security Guide</a>, <a href="ai-cybersecurity.html">AI and Cybersecurity: Risks, Controls and Responsible Use</a></p>
+<p class="related-cta">For an authorized configuration or application review, see the <a href="/services/cybersecurity/">cybersecurity service</a>.</p><p style="margin-top:3rem;"><a class="btn btn-secondary" href="../index.html">← All articles</a></p></div></article>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom" style="border:none;padding-top:0;">
+<span>© 2026 Ovesh Malpura Cyber Labs</span>
+<span class="caption">Educational information only</span>
+</div>
+</div>
+</footer>
+</body>
+</html>

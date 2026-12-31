@@ -1,7 +1,8 @@
 (function () {
   'use strict';
 
-  if (!window.firebase || !window.db) return;
+  const firestore = window.db || (typeof db !== 'undefined' ? db : null);
+  if (!window.firebase || !firestore) return;
 
   const page = getPageKey();
 
@@ -9,6 +10,9 @@
     const path = window.location.pathname.toLowerCase();
     if (path.includes('/services')) return 'services';
     if (path.includes('/blog')) return 'blog';
+    if (path.includes('/contact')) return 'contact';
+    if (path.includes('/about')) return 'about';
+    if (path.includes('/shop')) return 'shop';
     return 'home';
   }
 
@@ -20,6 +24,15 @@
 
   function has(value) {
     return value !== undefined && value !== null && String(value).trim() !== '';
+  }
+
+  function safeUrl(value) {
+    const raw = String(value || '').trim();
+    if (!raw) return '#';
+    if (/^(https?:|mailto:|tel:|\/|\.\/|\.\.\/|#)/i.test(raw)) return raw;
+    if (/^data:image\//i.test(raw)) return raw;
+    if (/^[a-z0-9._-]+(\/[a-z0-9._-]+)*(\.html)?(\?.*)?(#.*)?$/i.test(raw)) return raw;
+    return '#';
   }
 
   function setText(selector, value) {
@@ -40,9 +53,13 @@
     if (el) el.setAttribute(attr, value);
   }
 
+  function isSynced(data) {
+    return !!(data && Number(data.liveSyncVersion || 0) >= 2);
+  }
+
   async function doc(collection, id) {
     try {
-      const snap = await db.collection(collection).doc(id).get();
+      const snap = await firestore.collection(collection).doc(id).get();
       return snap.exists ? snap.data() : {};
     } catch (error) {
       console.warn('CMS read failed:', collection, id, error.message);
@@ -52,13 +69,16 @@
 
   async function list(collection, limit) {
     try {
-      let snap;
-      try {
-        snap = await db.collection(collection).where('status', '==', 'Published').orderBy('order', 'asc').limit(limit || 50).get();
-      } catch (_) {
-        snap = await db.collection(collection).orderBy('order', 'asc').limit(limit || 50).get();
-      }
-      return snap.docs.map((item) => ({ id: item.id, ...item.data() })).filter((item) => (item.status || 'Published') === 'Published');
+      const snap = await firestore.collection(collection).get();
+      return snap.docs
+        .map((item) => ({ id: item.id, ...item.data() }))
+        .filter((item) => isSynced(item) && (item.status || 'Published') === 'Published')
+        .sort((a, b) => {
+          const ao = (a.order === undefined || a.order === null || a.order === '') ? 999999 : Number(a.order);
+          const bo = (b.order === undefined || b.order === null || b.order === '') ? 999999 : Number(b.order);
+          return ao - bo;
+        })
+        .slice(0, limit || 50);
     } catch (error) {
       console.warn('CMS list failed:', collection, error.message);
       return [];
@@ -116,86 +136,117 @@
   }
 
   function applyCompany(company) {
-    if (!company) return;
-    setText('.nav-logo', company.shortName || company.companyName);
-    setAttr('.hero-image img', 'src', company.logo);
+    if (!company || !Object.keys(company).length) return;
+    const brandName = company.shortName || company.companyName;
+    if (has(brandName)) {
+      const logoEl = document.querySelector('.nav-logo');
+      if (logoEl) {
+        if (brandName.toLowerCase().includes('cyber labs')) {
+          const base = brandName.replace(/\s*cyber labs\s*$/i, '').trim();
+          logoEl.innerHTML = esc(base) + ' <span>Cyber Labs</span>';
+        } else {
+          logoEl.textContent = brandName;
+        }
+      }
+    }
+    // Preserve the founder photograph (ovesh-malpura-founder.jpg); never overwrite it with company.logo.
   }
 
   function applyHome(home) {
-    if (page !== 'home' || !home) return;
-    setHtml('.hero-text h1', home.heroTitle);
-    setText('.hero-text .tagline', home.heroSubtitle);
-    setText('.hero-badge', home.heroDescription);
-    setText('.hero-btns .btn-primary', home.heroPrimaryLabel);
-    setAttr('.hero-btns .btn-primary', 'href', home.heroPrimaryUrl);
-    setText('.hero-btns .btn-outline', home.heroSecondaryLabel);
-    setAttr('.hero-btns .btn-outline', 'href', home.heroSecondaryUrl);
-    setAttr('.hero-image img', 'src', home.heroImage);
+    if (page !== 'home' || !home || !Object.keys(home).length) return;
+    setHtml('.hero-content h1', home.heroTitle);
+    setText('.hero-content .eyebrow', home.heroSubtitle);
+    setText('.hero-content .lead', home.heroDescription);
+    setText('.hero-actions .btn-primary', home.heroPrimaryLabel);
+    if (has(home.heroPrimaryUrl)) setAttr('.hero-actions .btn-primary', 'href', safeUrl(home.heroPrimaryUrl));
+    setText('.hero-actions .btn-secondary', home.heroSecondaryLabel);
+    if (has(home.heroSecondaryUrl)) setAttr('.hero-actions .btn-secondary', 'href', safeUrl(home.heroSecondaryUrl));
+    if (has(home.heroImage)) setAttr('.hero-portrait img', 'src', safeUrl(home.heroImage));
     renderStats(home.statistics);
-    renderFeatures(home.features);
+    renderHighlights(home.highlights);
   }
 
   function renderStats(stats) {
     const rows = normalizeLines(stats).map((line) => line.split('|').map((part) => part.trim()));
     if (!rows.length) return;
-    const wrap = document.querySelector('.stat-row');
+    const wrap = document.querySelector('.hero-meta');
     if (!wrap) return;
     wrap.innerHTML = rows.map((row) => `
-      <div class="stat-box"><span class="stat-num">${esc(row[0] || '')}</span><span class="stat-label">${esc(row[1] || '')}</span></div>
+      <div class="hero-meta-item"><strong>${esc(row[0] || '')}</strong><span>${esc(row[1] || '')}</span></div>
     `).join('');
   }
 
-  function renderFeatures(features) {
-    const rows = normalizeLines(features).map((line) => line.split('|').map((part) => part.trim()));
-    if (!rows.length) return;
-    const wrap = document.querySelector('.skills-grid');
-    if (!wrap) return;
-    wrap.innerHTML = rows.map((row) => `
-      <div class="skill-card">
-        <div class="skill-icon">${esc(row[0] || '*')}</div>
-        <div class="skill-name">${esc(row[1] || '')}</div>
-        <div class="skill-desc">${esc(row[2] || '')}</div>
-        <div class="skill-bar-wrap"><div class="skill-bar" data-width="80%"></div></div>
-      </div>
-    `).join('');
+  function renderHighlights(highlights) {
+    const rows = normalizeLines(highlights);
+    if (!rows.length || page !== 'home') return;
+    if (document.querySelector('#cms-highlights')) return;
+    const anchor = document.querySelector('main section.section-dark');
+    if (!anchor) return;
+    const section = document.createElement('section');
+    section.id = 'cms-highlights';
+    section.className = 'section';
+    section.innerHTML = `
+      <div class="container">
+        <p class="eyebrow">Highlights</p>
+        <div class="card-grid">
+          ${rows.map((line) => `<article class="card"><p>${esc(line)}</p></article>`).join('')}
+        </div>
+      </div>`;
+    anchor.parentNode.insertBefore(section, anchor);
   }
 
   function applyContact(contact, social) {
-    if (page !== 'home') return;
-    setText('#contact .contact-info h3', contact.introTitle);
-    setText('#contact .contact-info p', contact.introText);
-    renderSocial(social, contact.email);
+    if (page === 'contact') {
+      if (has(contact.introTitle)) setText('.contact-info h3', contact.introTitle);
+      if (has(contact.introText)) setText('.contact-info p', contact.introText);
+      const emailLinks = document.querySelectorAll('.contact-info .contact-email');
+      if (has(contact.email) && emailLinks[0]) {
+        emailLinks[0].href = 'mailto:' + contact.email;
+        emailLinks[0].textContent = contact.email;
+      }
+      if (has(contact.supportEmail) && emailLinks[1]) {
+        emailLinks[1].href = 'mailto:' + contact.supportEmail;
+        emailLinks[1].textContent = contact.supportEmail;
+      }
+      renderSocial(social, contact.email, '.contact-info .social-row', 'social-link');
+    }
   }
 
-  function renderSocial(social, email) {
-    const wrap = document.querySelector('#contact .social-links');
+  function renderSocial(social, email, selector, linkClass) {
+    const wrap = document.querySelector(selector);
     if (!wrap) return;
     if (social && social.visible === false) {
       wrap.style.display = 'none';
       return;
     }
     const entries = [
-      ['X', social.x],
-      ['Instagram', social.instagram],
-      ['GitHub', social.github],
-      ['LinkedIn', social.linkedin],
-      ['YouTube', social.youtube],
-      ['Facebook', social.facebook],
-      ['Discord', social.discord],
-      ['Website', social.website],
+      ['X', social && social.x],
+      ['Instagram', social && social.instagram],
+      ['GitHub', social && social.github],
+      ['LinkedIn', social && social.linkedin],
+      ['YouTube', social && social.youtube],
+      ['Facebook', social && social.facebook],
+      ['Discord', social && social.discord],
+      ['Website', social && social.website],
       ['Email', email ? 'mailto:' + email : '']
     ].filter((entry) => has(entry[1]));
     if (!entries.length) return;
-    wrap.innerHTML = entries.map(([label, url]) => `<a href="${esc(url)}" target="${url.startsWith('mailto:') ? '_self' : '_blank'}" class="social-btn">${esc(label)}</a>`).join('');
+    wrap.innerHTML = entries
+      .map(([label, url]) => `<a href="${esc(safeUrl(url))}" ${url.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener noreferrer" '}class="${esc(linkClass)}">${esc(label)}</a>`)
+      .join('');
   }
 
   function applyFooter(footer) {
-    if (!footer) return;
-    const footerEl = document.querySelector('footer');
-    if (!footerEl) return;
-    const lines = [footer.copyright, footer.footerText, footer.companyDescription].filter(has);
-    if (!lines.length) return;
-    footerEl.innerHTML = lines.map((line) => `<div>${esc(line)}</div>`).join('');
+    if (!footer || !Object.keys(footer).length) return;
+    const footerBottom = document.querySelector('.footer-bottom');
+    if (footerBottom && has(footer.copyright)) {
+      const firstSpan = footerBottom.querySelector('span');
+      if (firstSpan) firstSpan.textContent = footer.copyright;
+    }
+    if (has(footer.companyDescription)) {
+      const desc = document.querySelector('footer .container > div:first-child > div:first-child p.caption');
+      if (desc) desc.textContent = footer.companyDescription;
+    }
   }
 
   function normalizeLines(value) {
@@ -207,139 +258,221 @@
     if (service.showPrice === false) return '';
     const type = service.priceType || 'Starting at';
     const currency = service.currency === 'USD' ? 'USD' : 'INR';
-    const amount = Number(service.price || 0), sale = Number(service.salePrice || 0);
-    const money = value => new Intl.NumberFormat(currency === 'USD' ? 'en-US' : 'en-IN', {style:'currency', currency, maximumFractionDigits:0}).format(Number(value || 0));
-    if (type === 'Custom Quote' || !amount) return '<div class="service-price">Custom quote' + (has(service.priceNote) ? ' · ' + esc(service.priceNote) : '') + '</div>';
+    const amount = Number(service.priceINR || service.price || 0);
+    const sale = Number(service.salePrice || 0);
+    const money = (value) => new Intl.NumberFormat(currency === 'USD' ? 'en-US' : 'en-IN', {
+      style: 'currency', currency, maximumFractionDigits: 0
+    }).format(Number(value || 0));
+    if (type === 'Custom Quote' || !amount) {
+      return has(service.priceNote)
+        ? `<p class="caption" style="margin-top:0.75rem;color:var(--ink-tertiary);">Custom quote · ${esc(service.priceNote)}</p>`
+        : '';
+    }
     const suffix = type === 'Hourly' ? ' / hour' : type === 'Monthly' ? ' / month' : '';
     const label = type === 'Fixed' ? '' : 'Starting at ';
     const current = sale > 0 && sale < amount ? sale : amount;
-    return '<div class="service-price">' + (current !== amount ? '<del>' + money(amount) + '</del> ' : '') + '<strong>' + label + money(current) + '</strong>' + suffix + (has(service.priceNote) ? '<small>' + esc(service.priceNote) + '</small>' : '') + '</div>';
+    return `<p class="caption" style="margin-top:0.75rem;color:var(--ink-secondary);">${current !== amount ? `<del style="opacity:0.65;margin-right:0.35rem;">${money(amount)}</del>` : ''}<strong>${label}${money(current)}</strong>${suffix}${has(service.priceNote) ? ` · ${esc(service.priceNote)}` : ''}</p>`;
   }
+
   function renderServices(services) {
     if (!services.length) return;
     if (page === 'services') {
-      const grid = document.querySelector('.services-grid-full');
+      const grid = document.querySelector('main section .card-grid');
       if (!grid) return;
-      const existingCards = Array.from(grid.querySelectorAll('.service-card-full'));
-      services.forEach(service => {
+      const existingCards = Array.from(grid.querySelectorAll('.card'));
+      services.forEach((service) => {
         const title = String(service.title || '').trim().toLowerCase();
-        const existing = existingCards.find(card => {
+        const existing = existingCards.find((card) => {
           const heading = card.querySelector('h3');
           return heading && heading.textContent.trim().toLowerCase() === title;
         });
-        const markup = servicePriceMarkup(service);
+        const priceHtml = servicePriceMarkup(service);
         if (existing) {
-          const previous = existing.querySelector('.service-price');
-          if (previous) previous.remove();
-          if (markup) {
-            const enquiry = existing.querySelector('.btn-outline');
-            if (enquiry) enquiry.insertAdjacentHTML('beforebegin', markup);
-            else existing.insertAdjacentHTML('beforeend', markup);
+          if (has(service.description)) {
+            const p = existing.querySelector('p');
+            if (p) p.textContent = service.description;
+          }
+          const prevPrice = existing.querySelector('.cms-service-price');
+          if (prevPrice) prevPrice.remove();
+          if (priceHtml) {
+            const wrap = document.createElement('div');
+            wrap.className = 'cms-service-price';
+            wrap.innerHTML = priceHtml;
+            const link = existing.querySelector('a.text-link');
+            if (link) existing.insertBefore(wrap, link);
+            else existing.appendChild(wrap);
           }
           return;
         }
-        const card = document.createElement('div');
-        card.className = 'service-card-full reveal-up is-visible';
-        card.innerHTML = '<div class="service-icon-full">' + esc(service.icon || '*') + '</div><h3>' + esc(service.title || '') + '</h3><p class="service-desc">' + esc(service.description || '') + '</p>' + (Array.isArray(service.features) && service.features.length ? '<ul class="service-features">' + service.features.map(item => '<li>' + esc(item) + '</li>').join('') + '</ul>' : '') + (Array.isArray(service.technologies) && service.technologies.length ? '<div class="service-tech-row">' + service.technologies.map(item => '<span class="tag">' + esc(item) + '</span>').join('') + '</div>' : '') + (has(service.benefit) ? '<div class="service-benefit">' + esc(service.benefit) + '</div>' : '') + markup + '<a href="../index.html#contact" class="btn-outline">Enquire About This</a>';
-        grid.appendChild(card);
-      });    } else if (page === 'home') {
-      const grid = document.querySelector('#services-preview .preview-grid');
-      if (!grid) return;
-      grid.innerHTML = services.slice(0, 4).map((service) => `
-        <div class="preview-card">
-          <div class="preview-icon">${esc(service.icon || '*')}</div>
-          <h3>${esc(service.title)}</h3>
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-icon" aria-hidden="true">${esc(service.icon || '◈')}</div>
+          <h3>${esc(service.title || '')}</h3>
           <p>${esc(service.description || '')}</p>
-        </div>`).join('');
+          ${priceHtml ? `<div class="cms-service-price">${priceHtml}</div>` : ''}
+          <a class="text-link" href="../contact.html" style="display:inline-block;margin-top:1rem;color:var(--link);font-size:var(--text-caption);font-weight:500;">Enquire →</a>`;
+        grid.appendChild(card);
+      });
+    } else if (page === 'home') {
+      const grid = document.querySelector('main .section-soft .card-grid');
+      if (!grid) return;
+      const existingCards = Array.from(grid.querySelectorAll('.card'));
+      services.forEach((service) => {
+        const title = String(service.title || '').trim().toLowerCase();
+        const existing = existingCards.find((card) => {
+          const heading = card.querySelector('h3');
+          return heading && heading.textContent.trim().toLowerCase() === title;
+        });
+        if (existing) {
+          if (has(service.description)) {
+            const p = existing.querySelector('p');
+            if (p) p.textContent = service.description;
+          }
+          return;
+        }
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <span class="card-icon" aria-hidden="true">${esc(service.icon || '◈')}</span>
+          <h3>${esc(service.title || '')}</h3>
+          <p>${esc(service.description || '')}</p>
+          <a class="card-link" href="contact.html">Enquire</a>`;
+        grid.appendChild(card);
+      });
     }
   }
 
   function renderFaq(items) {
     if (!items.length || page !== 'services') return;
-    const wrap = document.querySelector('.faq-list');
-    if (!wrap) return;
-    wrap.innerHTML = items.map((item) => `
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">${esc(item.question)}</div>
-        <div class="faq-answer"><p>${esc(item.answer || '')}</p></div>
-      </div>`).join('');
+    if (document.querySelector('#cms-faq')) return;
+    const anchor = document.querySelector('#how-we-work');
+    if (!anchor) return;
+    const section = document.createElement('section');
+    section.id = 'cms-faq';
+    section.className = 'section';
+    section.innerHTML = `
+      <div class="container-narrow">
+        <p class="eyebrow">FAQ</p>
+        <h2 style="margin-bottom:var(--space-6);">Frequently Asked Questions</h2>
+        <div style="display:grid;gap:1rem;">
+          ${items.map((item) => `
+            <details style="padding:1rem 1.25rem;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--canvas);">
+              <summary style="font-weight:600;cursor:pointer;">${esc(item.question || '')}</summary>
+              <p style="margin-top:0.65rem;color:var(--ink-secondary);">${esc(item.answer || '')}</p>
+            </details>`).join('')}
+        </div>
+      </div>`;
+    anchor.parentNode.insertBefore(section, anchor);
+  }
+
+  function openBlogModal(post) {
+    let modal = document.getElementById('cmsBlogModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'cmsBlogModal';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;padding:20px;';
+      modal.innerHTML = '<div id="cmsBlogModalBody" style="background:var(--canvas,#fff);color:var(--ink,#111);max-width:760px;width:100%;max-height:88vh;overflow:auto;border-radius:16px;padding:32px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,0.25);"></div>';
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+      document.body.appendChild(modal);
+    }
+    const body = document.getElementById('cmsBlogModalBody');
+    body.innerHTML = `
+      <button type="button" id="cmsBlogClose" aria-label="Close article" style="position:absolute;top:16px;right:16px;border:1px solid var(--hairline,#ddd);background:var(--canvas,#fff);border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:18px;">×</button>
+      <p class="meta" style="color:var(--ink-tertiary,#666);font-size:13px;margin-bottom:8px;">${esc(post.category || 'Article')}${has(post.publishedAt) ? ' · ' + esc(post.publishedAt) : ''}${has(post.readTime) ? ' · ' + esc(post.readTime) : ''}</p>
+      <h2 style="margin-bottom:12px;">${esc(post.title || '')}</h2>
+      ${has(post.author) ? `<p style="color:var(--ink-secondary,#555);font-size:14px;margin-bottom:18px;">By ${esc(post.author)}</p>` : ''}
+      ${has(post.featuredImage) ? `<img src="${esc(safeUrl(post.featuredImage))}" alt="${esc(post.title || '')}" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:20px;">` : ''}
+      <div style="line-height:1.7;">${post.content || '<p>' + esc(post.excerpt || '') + '</p>'}</div>`;
+    document.getElementById('cmsBlogClose').onclick = () => { modal.style.display = 'none'; };
+    modal.style.display = 'flex';
   }
 
   function renderBlogs(posts) {
-    if (!posts.length) return;
-    if (page === 'blog') {
-      const featured = posts.find((post) => post.featured) || posts[0];
-      const featuredBox = document.querySelector('.featured-post');
-      if (featuredBox) {
-        featuredBox.innerHTML = `
-          <div class="featured-visual">${has(featured.featuredImage) ? `<img src="${esc(featured.featuredImage)}" alt="${esc(featured.title)}" style="width:100%;height:100%;object-fit:cover;">` : '<div class="big-icon">*</div>'}</div>
-          <div class="featured-content">
-            <div class="blog-cat">${esc(featured.category || 'Article')}</div>
-            <h2>${esc(featured.title)}</h2>
-            <div class="post-byline"><span>${esc(featured.author || 'Ovesh Malpura')}</span><span>${esc(featured.publishedAt || '')}</span><span>${esc(featured.readTime || '')}</span></div>
-            <p>${esc(featured.excerpt || '')}</p>
-            <a href="#" class="btn-primary" style="align-self:flex-start;">Read Featured Article</a>
-          </div>`;
+    if (!posts.length || page !== 'blog') return;
+    const grid = document.querySelector('.blog-grid');
+    if (!grid) return;
+    const existingCards = Array.from(grid.querySelectorAll('a.blog-card'));
+    posts.forEach((post) => {
+      const slugMatch = post.slug ? `articles/${post.slug}.html` : '';
+      const existing = existingCards.find((card) => {
+        const href = (card.getAttribute('href') || '').toLowerCase();
+        const heading = card.querySelector('h3');
+        return (slugMatch && href.endsWith(slugMatch.toLowerCase())) ||
+               (heading && heading.textContent.trim().toLowerCase() === String(post.title || '').trim().toLowerCase());
+      });
+      if (existing) {
+        const meta = existing.querySelector('.meta');
+        if (meta && has(post.category)) meta.textContent = post.category;
+        const h3 = existing.querySelector('h3');
+        if (h3 && has(post.title)) h3.textContent = post.title;
+        const p = existing.querySelector('.blog-card-body p:not(.meta)');
+        if (p && has(post.excerpt)) p.textContent = post.excerpt;
+        return;
       }
-      const grid = document.querySelector('#blogGrid');
-      if (grid) grid.innerHTML = posts.filter((post) => post.id !== featured.id).map(blogCard).join('');
-    } else if (page === 'home') {
-      const grid = document.querySelector('#blog .blog-grid');
-      if (grid) grid.innerHTML = posts.slice(0, 6).map(blogCard).join('');
-    }
-  }
-
-  function blogCard(post, index) {
-    return `
-      <div class="blog-card reveal-up is-visible" data-cat="${esc(post.category || '')}">
-        <div class="blog-meta"><div class="blog-num">${String((index || 0) + 1).padStart(2, '0')}</div><div><div class="blog-date">${esc(post.publishedAt || '')}</div><div class="blog-cat">${esc(post.category || 'Article')}</div></div></div>
-        <div class="post-byline"><span>${esc(post.author || 'Ovesh Malpura')}</span><span>${esc(post.readTime || '')}</span></div>
-        <div class="blog-body">
-          <h3>${esc(post.title)}</h3>
-          <p>${esc(post.excerpt || '')}</p>
-          <a href="#" class="read-more">READ MORE</a>
-        </div>
+      const card = document.createElement('a');
+      card.className = 'blog-card';
+      card.href = '#post=' + encodeURIComponent(post.slug || post.id);
+      card.innerHTML = `<div class="blog-card-body">
+        ${has(post.featuredImage) ? `<img src="${esc(safeUrl(post.featuredImage))}" alt="${esc(post.title || '')}" style="width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:12px;">` : ''}
+        <p class="meta">${esc(post.category || 'Article')}</p>
+        <h3>${esc(post.title || '')}</h3>
+        <p>${esc(post.excerpt || '')}</p>
+        <span class="read">Read →</span>
       </div>`;
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        openBlogModal(post);
+      });
+      grid.insertBefore(card, grid.firstChild);
+    });
   }
 
   function renderProjects(projects) {
     if (!projects.length || page !== 'home') return;
-    const anchor = document.querySelector('#cta-section');
+    const anchor = document.querySelector('main section.section-dark');
     if (!anchor || document.querySelector('#cms-projects')) return;
     const section = document.createElement('section');
     section.id = 'cms-projects';
+    section.className = 'section';
     section.innerHTML = `
-      <div class="section-label">PROJECTS</div>
-      <h2>Featured Projects</h2>
-      <div class="tools-showcase-grid">${projects.slice(0, 6).map((project) => `
-        <div class="showcase-card">
-          <div class="tool-logo">${esc((project.title || 'Project').slice(0, 10))}</div>
-          <h3>${esc(project.title)}</h3>
-          <p>${esc(project.description || '')}</p>
-          ${Array.isArray(project.technologies) ? `<div class="tag-row">${project.technologies.map((tech) => `<span class="tag">${esc(tech)}</span>`).join('')}</div>` : ''}
-        </div>`).join('')}</div>`;
+      <div class="container">
+        <p class="eyebrow">Projects</p>
+        <h2 class="section-title" style="margin-bottom:var(--space-8);">Featured Projects</h2>
+        <div class="card-grid">${projects.slice(0, 6).map((project) => `
+          <article class="card">
+            ${has(project.image) ? `<img src="${esc(safeUrl(project.image))}" alt="${esc(project.title || '')}" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:1rem;">` : ''}
+            <h3>${esc(project.title || '')}</h3>
+            <p>${esc(project.description || '')}</p>
+            ${has(project.liveDemo) ? `<a class="card-link" href="${esc(safeUrl(project.liveDemo))}" target="_blank" rel="noopener noreferrer">View Live</a>` : (has(project.github) ? `<a class="card-link" href="${esc(safeUrl(project.github))}" target="_blank" rel="noopener noreferrer">GitHub</a>` : '')}
+          </article>`).join('')}</div>
+      </div>`;
     anchor.parentNode.insertBefore(section, anchor);
   }
 
   function renderTestimonials(items) {
     if (!items.length || page !== 'home') return;
-    const anchor = document.querySelector('#contact');
+    const anchor = document.querySelector('main section.section-dark');
     if (!anchor || document.querySelector('#cms-testimonials')) return;
     const section = document.createElement('section');
     section.id = 'cms-testimonials';
+    section.className = 'section section-soft';
     section.innerHTML = `
-      <div class="section-label">TESTIMONIALS</div>
-      <h2>Client Feedback</h2>
-      <div class="preview-grid">${items.slice(0, 4).map((item) => `
-        <div class="preview-card">
-          <h3>${esc(item.client || '')}</h3>
-          <p>${esc(item.quote || '')}</p>
-          <div class="tag-row"><span class="tag">${esc(item.company || '')}</span><span class="tag">${esc(item.rating || '')}/5</span></div>
-        </div>`).join('')}</div>`;
+      <div class="container">
+        <p class="eyebrow">Testimonials</p>
+        <h2 class="section-title" style="margin-bottom:var(--space-8);">Client Feedback</h2>
+        <div class="card-grid">${items.slice(0, 4).map((item) => `
+          <article class="card">
+            <p style="margin-bottom:1rem;">“${esc(item.quote || '')}”</p>
+            <h3>${esc(item.client || '')}</h3>
+            <p class="caption">${esc(item.company || '')}${has(item.rating) ? ` · ${esc(item.rating)}/5` : ''}</p>
+          </article>`).join('')}</div>
+      </div>`;
     anchor.parentNode.insertBefore(section, anchor);
   }
 
   function injectTracking(settings) {
+    if (!settings) return;
     if (has(settings.googleTagManager) && !document.querySelector('[data-cms-gtm]')) {
       const script = document.createElement('script');
       script.dataset.cmsGtm = '1';
@@ -369,23 +502,24 @@
       doc('cms', 'footer'),
       doc('cms', 'seo'),
       doc('cms', 'settings'),
-      list('services', page === 'services' ? 100 : 4),
+      list('services', page === 'services' ? 100 : 12),
       list('faq', 50),
-      list('blogs', page === 'blog' ? 30 : 6),
+      list('blogs', page === 'blog' ? 50 : 6),
       list('projects', 12),
       list('testimonials', 12)
     ]);
-    applySeo(seoDoc ? seoDoc[page] : null);
-    applyCompany(company);
-    applyHome(home);
-    applyContact(contact, social);
-    applyFooter(footer);
+    const seoPage = seoDoc && seoDoc[page];
+    if (isSynced(seoPage)) applySeo(seoPage);
+    if (isSynced(company)) applyCompany(company);
+    if (isSynced(home)) applyHome(home);
+    if (isSynced(contact) || isSynced(social)) applyContact(isSynced(contact) ? contact : {}, isSynced(social) ? social : {});
+    if (isSynced(footer)) applyFooter(footer);
     renderServices(services);
     renderFaq(faq);
     renderBlogs(blogs);
     renderProjects(projects);
     renderTestimonials(testimonials);
-    injectTracking(settings);
+    if (isSynced(settings)) injectTracking(settings);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

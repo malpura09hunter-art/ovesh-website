@@ -78,7 +78,7 @@ h1 { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 700; col
 </head>
 <body>
 
-<a href="../index.html" class="logo-link">← OVESH MALPURA CYBER LABS</a>
+<a href="../index.html" class="logo-link" style="display:inline-flex;align-items:center;gap:8px;"><span>←</span><img src="../images/logo-header.png" alt="Ovesh Malpura Cyber Labs official company logo" height="32" style="height:32px;width:auto;object-fit:contain;"/></a>
 
 <div class="card">
   <div class="eyebrow">Restricted Access</div>
@@ -115,45 +115,18 @@ function showMsg(type, text) {
   formMsg.textContent = text;
 }
 
-// These two verified accounts are permanent Cyber Labs owners.
-// This is a public allowlist, not a password or secret. Firestore rules enforce it too.
-const OWNER_ADMIN_EMAILS = new Set([
-  'malpura09hunter@gmail.com',
-  'oveshmalpuracyberlab@gmail.com'
-]);
-
-async function ensureOwnerAdminRecord(user) {
-  const email = String(user.email || '').trim().toLowerCase();
-  if (!OWNER_ADMIN_EMAILS.has(email)) return false;
-  if (!user.emailVerified) {
-    throw new Error('Verify this email address before using the Cyber Labs Admin Console.');
-  }
-  const adminRef = db.collection('admins').doc(user.uid);
-  const adminDoc = await adminRef.get();
-  if (!adminDoc.exists) {
-    await adminRef.set({
-      email,
-      role: 'admin',
-      permissions: ['full'],
-      owner: true,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-  }
-  return true;
-}
-
-// Existing signed-in owner accounts are bootstrapped on arrival.
+// If already signed in AND already an admin, skip straight to the dashboard.
+// If signed in but NOT an admin, stay on this page silently (don't bounce
+// a logged-in client user around) so they can try a different account.
 auth.onAuthStateChanged(async (user) => {
   if (!user) return;
   try {
-    await ensureOwnerAdminRecord(user);
     const adminDoc = await db.collection('admins').doc(user.uid).get();
     if (adminDoc.exists) window.location.href = 'admin-dashboard.html';
-  } catch (e) { showMsg('error', e.message || 'Could not verify admin access.'); }
+  } catch (e) { /* stay on login */ }
 });
 
 async function verifyAdminThenRedirect(user) {
-  await ensureOwnerAdminRecord(user);
   const adminDoc = await db.collection('admins').doc(user.uid).get();
   if (!adminDoc.exists) {
     await auth.signOut();
@@ -173,8 +146,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     const email = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
     const cred = await auth.signInWithEmailAndPassword(email, password);
-    await cred.user.reload();
-    await verifyAdminThenRedirect(auth.currentUser);
+    await verifyAdminThenRedirect(cred.user);
   } catch (err) {
     showMsg('error', friendlyError(err));
   } finally {

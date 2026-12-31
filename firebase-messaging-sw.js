@@ -14,6 +14,6 @@ firebase.initializeApp({
 const messaging=firebase.messaging();
 messaging.onBackgroundMessage(payload=>{
   const n=payload.notification||{};
-  self.registration.showNotification(n.title||'OVESH CLOUD™ Security Alert',{body:n.body||'New login detected.',icon:'/ovesh-malpura-profile.jpg.PNG',badge:'/ovesh-malpura-profile.jpg.PNG',data:payload.data||{}});
+  self.registration.showNotification(n.title||'OVESH CLOUD™ Security Alert',{body:n.body||'New login detected.',icon:'/ovesh-malpura-profile.jpg',badge:'/ovesh-malpura-profile.jpg',data:payload.data||{}});
 });
-self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const client of list){if('focus'in client)return client.focus();}return clients.openWindow('https://malpuraovesh.vercel.app/ovesh');}));});
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const client of list){if('focus'in client)return client.focus();}return clients.openWindow('https://oveshmalpura.tech/ovesh');}));});

@@ -6,6 +6,22 @@ function detectOS(ua=''){if(/Windows NT 10\.0/i.test(ua))return'Windows 10/11';i
 function detectBrowser(ua=''){if(/Edg\//i.test(ua))return'Microsoft Edge';if(/OPR\//i.test(ua))return'Opera';if(/Chrome\//i.test(ua))return'Google Chrome';if(/Firefox\//i.test(ua))return'Mozilla Firefox';if(/Safari\//i.test(ua))return'Safari';return'Not available'}
 function detectDevice(ua=''){return/Mobi|Android|iPhone|iPad|iPod/i.test(ua)?'Mobile / Tablet':'Desktop / Laptop'}
 async function lookupIp(ip){if(!ip)return{};try{const r=await fetch(`https://ipwho.is/${encodeURIComponent(ip)}`,{signal:AbortSignal.timeout(1800)});if(!r.ok)return{};const x=await r.json();if(x.success===false)return{};const c=x.connection||{},tz=x.timezone||{};return{isp:c.isp||null,organization:c.org||null,asn:c.asn?String(c.asn):null,connectionDomain:c.domain||null,location:[x.city,x.region,x.country].filter(Boolean).join(', ')||null,city:x.city||null,region:x.region||null,country:x.country||null,countryCode:x.country_code||null,postalCode:x.postal||null,timezone:tz.id||null,latitude:Number.isFinite(x.latitude)?x.latitude:null,longitude:Number.isFinite(x.longitude)?x.longitude:null,ipType:x.type||null};}catch{return{}}}
+
+function loginRateRef(req){
+  const ip=String(req.headers['x-real-ip']||req.headers['x-forwarded-for']||req.socket?.remoteAddress||'unknown').split(',')[0].trim().slice(0,120);
+  const id=crypto.createHash('sha256').update(ip+'|ovcloud-owner-login').digest('hex');
+  return getAdminDb().collection('oveshCloudLoginRate').doc(id);
+}
+async function loginIsBlocked(req){
+  const ref=loginRateRef(req),snap=await ref.get(),data=snap.exists?snap.data()||{}:{};
+  const start=Number(data.windowStart||0),count=start&&Date.now()-start<15*60*1000?Number(data.count||0):0;
+  return count>=8;
+}
+async function recordLoginFailure(req){
+  const ref=loginRateRef(req),now=Date.now();
+  await getAdminDb().runTransaction(async tx=>{const snap=await tx.get(ref),data=snap.exists?snap.data()||{}:{},start=Number(data.windowStart||0),active=start&&now-start<15*60*1000,count=active?Number(data.count||0):0;tx.set(ref,{windowStart:active?start:now,count:Math.min(8,count+1),updatedAt:new Date(now)},{merge:true})});
+}
+async function clearLoginFailures(req){await loginRateRef(req).delete();}
 function readCloudSession(req){
   const raw=String(req.headers.cookie||'');
   const item=raw.split(';').map(x=>x.trim()).find(x=>x.startsWith('ovesh_cloud_session='));
@@ -440,12 +456,16 @@ module.exports = async function handler(req,res){
   if(req.method!=='POST')return res.status(405).json({ok:false,error:'Method not allowed'});
   const{username,password,location}=req.body||{};const u=process.env.OVESH_CLOUD_USERNAME||'OVESH',p=process.env.OVESH_CLOUD_PASSWORD;
   if(!p)return res.status(500).json({ok:false,error:'OVESH_CLOUD_PASSWORD is not configured in Vercel'});
+  try{if(await loginIsBlocked(req))return res.status(429).json({ok:false,error:'Too many unsuccessful sign-in attempts. Wait 15 minutes before trying again.'});}
+  catch(error){console.error('OV CLOUD login rate-limit check failed:',error.message);return res.status(503).json({ok:false,error:'Sign-in protection is temporarily unavailable. Please try again shortly.'});}
   if(username!==u||password!==p){
+    try{await recordLoginFailure(req)}catch(error){console.error('OV CLOUD login failure counter failed:',error.message)}
     const ip=(req.headers['x-forwarded-for']||req.headers['x-real-ip']||'').toString().split(',')[0].trim()||null,ua=String(req.headers['user-agent']||''),timestamp=new Date().toISOString();
     const net=await lookupIp(ip);const forwardedHost=String(req.headers['x-forwarded-host']||req.headers.host||'').slice(0,180);
     const securityEventRecorded=await recordSecurityEvent({eventType:'authentication_failure',severity:'high',outcome:'blocked',reason:username===u?'WRONG_PASSWORD':'UNKNOWN_USERNAME',ip,isp:net.isp||null,organization:net.organization||null,asn:net.asn||null,connectionDomain:net.connectionDomain||null,location:net.location||[req.headers['x-vercel-ip-city'],req.headers['x-vercel-ip-country']].filter(Boolean).join(', ')||null,city:net.city||null,region:net.region||null,country:net.country||req.headers['x-vercel-ip-country']||null,countryCode:net.countryCode||null,postalCode:net.postalCode||null,timezone:net.timezone||null,latitude:net.latitude??null,longitude:net.longitude??null,ipType:net.ipType||null,browser:detectBrowser(ua),os:detectOS(ua),device:detectDevice(ua),userAgent:ua,method:req.method,path:'/api/oveshcloud-auth',host:forwardedHost,vercelRequestId:String(req.headers['x-vercel-id']||'').slice(0,180)||null,protocol:String(req.headers['x-forwarded-proto']||'').slice(0,20)||null,timestamp});
     return res.status(401).json({ok:false,error:username===u?'WRONG PASSWORD':'ACCESS DENIED',securityEventRecorded});
   }
+  await clearLoginFailures(req).catch(error=>console.error('OV CLOUD login counter reset failed:',error.message));
   const ip=(req.headers['x-forwarded-for']||req.headers['x-real-ip']||'').toString().split(',')[0].trim()||null,ua=req.headers['user-agent']||'',timestamp=new Date().toISOString();
   const secret=process.env.OVESH_CLOUD_SESSION_SECRET||p,sessionData={u,iat:Date.now(),exp:Date.now()+1000*60*60*12,nonce:crypto.randomBytes(16).toString('hex')},payload=Buffer.from(JSON.stringify(sessionData)).toString('base64url'),signature=crypto.createHmac('sha256',secret).update(payload).digest('base64url'),token=`${payload}.${signature}`;
   const ipInfo=await lookupIp(ip);const os=detectOS(ua),browser=detectBrowser(ua),device=detectDevice(ua),finalLocation=ipInfo.location||location||null;
