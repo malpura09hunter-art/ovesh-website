@@ -150,7 +150,7 @@ $('checkoutForm').onsubmit=async e=>{
       try{
         downloadBtn.disabled=true;
         downloadBtn.textContent='Preparing PDF…';
-        const token=await user.getIdToken();
+        const token=await user.getIdToken(true);
         const r=await fetch('/api/shop-agreement-pdf?orderId='+encodeURIComponent(orderId),{
           headers:{Authorization:'Bearer '+token}
         });

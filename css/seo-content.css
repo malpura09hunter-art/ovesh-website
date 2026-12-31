@@ -1,0 +1,21 @@
+/* Accessible content styles for expanded SEO landing pages and guides. */
+.content-list { list-style: disc; padding-left: 1.35rem; margin: 1.15rem 0 0; color: var(--ink-secondary); }
+.content-list li { display: list-item; margin: .55rem 0; padding-left: .2rem; }
+.faq-list { display: grid; gap: 1.35rem; margin-top: 1.5rem; }
+.faq-item { padding: 1.15rem 0; border-bottom: 1px solid var(--hairline); }
+.faq-item h3 { font-size: 1.05rem; margin-bottom: .55rem; }
+.service-cta-row { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; }
+.related-links { list-style: disc; padding-left:1.35rem; margin-top:1rem; color:var(--ink-secondary); }
+.related-links li { display:list-item; margin:.55rem 0; }
+.related-links a, .article-sources a { color:var(--link); text-decoration:underline; text-underline-offset:3px; }
+.service-footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:var(--space-10); padding-bottom:var(--space-10); border-bottom:1px solid var(--hairline); }
+.service-footer-grid ul { display:flex; flex-direction:column; gap:.5rem; }
+.service-footer-grid li { display:list-item; }
+.service-footer-grid li a { color:var(--ink-secondary); font-size:var(--text-caption); }
+.footer-brand { font-weight:600; margin-bottom:.5rem; }
+.footer-heading { font-weight:600; margin-bottom:.75rem; }
+.article-sources { border-top:1px solid var(--hairline); margin-top:2.5rem; padding-top:1.5rem; }
+.article-sources ul { list-style:disc; padding-left:1.3rem; margin-top:.8rem; }
+.article-sources li { display:list-item; margin:.5rem 0; }
+.article-body .content-list { margin-bottom:1.25rem; }
+@media(max-width:700px){.service-footer-grid{grid-template-columns:1fr;gap:1.5rem}.service-cta-row{align-items:stretch}.service-cta-row .btn{width:100%;text-align:center}}

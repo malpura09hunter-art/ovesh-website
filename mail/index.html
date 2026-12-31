@@ -1,9 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+
 <title>OVESH MAIL — Secure Client Mail</title>
 <style>
 :root{--bg:#050806;--panel:rgba(13,20,16,.82);--panel2:rgba(18,29,22,.72);--line:rgba(153,255,190,.12);--line2:rgba(91,255,143,.3);--green:#62ff9b;--cyan:#73f7d6;--text:#effff3;--muted:#8ca696;--danger:#ff6e80}
@@ -14,7 +15,7 @@
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(13px);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.overlay.open{display:flex}.modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:#08100b;border:1px solid var(--line2);border-radius:20px;padding:22px;box-shadow:0 30px 100px rgba(0,0,0,.65)}.modal h2{margin:0 0 18px}.field{margin-bottom:13px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.field input,.field textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;outline:0}.field textarea{min-height:180px;resize:vertical}.actions{display:flex;gap:9px;justify-content:flex-end}.primary,.ghost{border-radius:10px;padding:10px 14px;font-weight:800}.primary{border:0;background:linear-gradient(135deg,#7dffae,#38df7a);color:#021107}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.notice{font:10px monospace;color:var(--muted);padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:10px}.notice strong{color:var(--green)}
 @media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.layout{grid-template-columns:1fr}.content{padding:16px}.top{padding:0 16px}.search{width:45%}.sidepanel{display:none}}@media(max-width:560px){.hero{display:block}.status{display:inline-block;margin-top:14px}.search{width:48%}.mail{grid-template-columns:30px minmax(0,1fr) auto;padding:14px 11px}.preview{max-width:100%}.top h1{font-size:15px}}
 </style>
-</head>
+<meta content="noindex,nofollow,noarchive" name="robots"/><meta content="noindex,nofollow,noarchive" name="googlebot"/></head>
 <body>
 <div class="app">
 <aside class="side">
@@ -29,17 +30,17 @@
 <button data-folder="archive">▤ Archive</button>
 <button data-folder="trash">⌫ Trash</button>
 </div>
-<div class="account"><div class="avatar" id="accountAvatar">OM</div><div><b>Ovesh Malpura</b><small>Cyber Labs Admin</small></div></div>
+<div class="account"><div class="avatar" id="accountAvatar"><img src="../images/logo-mark-64.png" alt="OM" width="28" height="28" style="width:100%;height:100%;object-fit:contain;border-radius:inherit;"/></div><div><b>Ovesh Malpura</b><small>Cyber Labs Admin</small></div></div>
 </aside>
 <main class="main">
-<header class="top"><h1>Secure Client Mail</h1><input class="search" id="search" placeholder="Search mail…"><a href="login.html" style="color:#8ca696;text-decoration:none;font-size:12px;border:1px solid rgba(153,255,190,.12);padding:9px 11px;border-radius:10px">Account</a></header>
+<header class="top"><h1>Secure Client Mail</h1><input class="search" id="search" placeholder="Search mail…"/><a href="login.html" style="color:#8ca696;text-decoration:none;font-size:12px;border:1px solid rgba(153,255,190,.12);padding:9px 11px;border-radius:10px">Account</a></header>
 <div class="content">
 <div class="hero"><div><div class="eyebrow">OVESH MAIL / PRIVATE WORKSPACE</div><h2>Good evening, Ovesh.</h2><p>One place for secure client communication.</p></div><div class="status">● SESSION PROTECTED</div></div>
 <div class="layout">
 <section class="panel"><div class="toolbar"><button id="refresh">↻ Refresh</button><button id="mark">Mark read</button><button id="delete">Delete</button></div><div id="mailList"></div></section>
 <aside class="panel sidepanel">
 <h3>MAIL IDENTITY</h3>
-<div class="identity"><div class="avatar">OM</div><div><b>Ovesh Malpura</b><span>Ovesh Malpura Cyber Labs</span></div></div>
+<div class="identity"><div class="avatar"><img src="../images/logo-mark-64.png" alt="OM" width="28" height="28" style="width:100%;height:100%;object-fit:contain;border-radius:inherit;"/></div><div><b>Ovesh Malpura</b><span>Ovesh Malpura Cyber Labs</span></div></div>
 <div class="tile"><b>Current address</b><span>Internal identity · external delivery will be connected in Phase 3.</span></div>
 <div class="tile"><b>Security model</b><span>Authentication + authorization + server-side validation. Messages are never trusted just because the UI says so.</span></div>
 <div class="tile"><b>Phase 1 status</b><span>Functional webmail prototype with local test data. No real Internet mail is sent yet.</span></div>
@@ -51,8 +52,8 @@
 <div class="overlay" id="compose">
 <div class="modal">
 <h2>New secure message</h2>
-<div class="field"><label>TO</label><input id="to" placeholder="client@example.com"></div>
-<div class="field"><label>SUBJECT</label><input id="subject" placeholder="Subject"></div>
+<div class="field"><label>TO</label><input id="to" placeholder="client@example.com"/></div>
+<div class="field"><label>SUBJECT</label><input id="subject" placeholder="Subject"/></div>
 <div class="field"><label>MESSAGE</label><textarea id="body" placeholder="Write your message…"></textarea></div>
 <div class="notice"><strong>SECURITY:</strong> This Phase 1 message is stored only in this browser as test data. Internet delivery is intentionally disabled until the mail backend is connected.</div>
 <div class="actions"><button class="ghost" id="close">Cancel</button><button class="primary" id="send">Save to Sent</button></div>

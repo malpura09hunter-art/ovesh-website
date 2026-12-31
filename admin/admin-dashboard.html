@@ -133,7 +133,7 @@ td.empty, td.loading { color: var(--muted); text-align: center; padding: 30px; }
 
 <div id="app" style="display:none;">
 <nav>
-  <a href="dashboard.html" class="nav-logo">OVESH MALPURA CYBER LABS <span class="tag">ADMIN</span></a>
+  <a href="/admin/admin-dashboard.html" class="nav-logo"><img src="../images/logo-header.png" alt="Ovesh Malpura Cyber Labs official company logo" height="34" style="height:34px;width:auto;object-fit:contain;vertical-align:middle;"/><span class="tag">ADMIN</span></a>
   <div class="nav-right">
     <span id="adminEmail"></span>
     <button id="logoutBtn">Logout</button>
@@ -380,6 +380,7 @@ td.empty, td.loading { color: var(--muted); text-align: center; padding: 30px; }
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-storage-compat.js"></script>
 <script src="../firebase-config.js"></script>
 <script>
 let allUsers = [];
@@ -401,28 +402,44 @@ requireAdmin(
     loadRequests();
   },
   (user) => {
-    document.getElementById('gate').innerHTML = 'Access denied — this account is not an authorized admin.<br><br><a href="login.html" style="color:var(--neon3);">Return to admin login</a>';
+    document.getElementById('gate').innerHTML = 'Access denied — this account is not an authorized admin.<br><br><a href="/admin/admin.html" style="color:var(--neon3);">Return to admin login</a>';
   }
 );
 
 document.getElementById('sendTermsPolicyBtn')?.addEventListener('click', sendTermsPolicyEmail);
 
 document.getElementById('logoutBtn').addEventListener('click', () => {
-  auth.signOut().then(() => window.location.href = 'login.html');
+  auth.signOut().then(() => window.location.href = '/admin/admin.html');
 });
 
 function switchPane(paneId, btn) {
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(paneId).classList.add('active');
-  btn.classList.add('active');
+  const targetPane = document.getElementById(paneId);
+  if (targetPane) targetPane.classList.add('active');
+  const activeBtn = btn || document.querySelector(`.side-btn[data-pane="${paneId}"]`);
+  if (activeBtn) activeBtn.classList.add('active');
+  if (paneId === 'pane-pricing' && typeof window.refreshCmsPricing === 'function') window.refreshCmsPricing();
+  if (paneId === 'pane-shop' && typeof window.refreshCmsShopOrders === 'function') window.refreshCmsShopOrders();
+  if (paneId === 'pane-cms' && typeof window.refreshCmsOverview === 'function') window.refreshCmsOverview();
+  if (paneId === 'pane-requests') loadRequests();
+  if (paneId === 'pane-users') loadUsers();
+}
+
+function getTimestampMillis(ts) {
+  if (!ts) return 0;
+  if (typeof ts.toMillis === 'function') return ts.toMillis();
+  const ms = new Date(ts).getTime();
+  return Number.isFinite(ms) ? ms : 0;
 }
 
 // ---- Users ----
 async function loadUsers() {
   try {
-    const snap = await db.collection('users').orderBy('createdAt', 'desc').get();
-    allUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const snap = await db.collection('users').get();
+    allUsers = snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => getTimestampMillis(b.createdAt) - getTimestampMillis(a.createdAt));
   } catch (e) {
     console.error('Failed to load users:', e);
     allUsers = [];
@@ -449,7 +466,7 @@ function renderUsers() {
       <td>${escapeHtml(u.provider || 'email')}</td>
       <td>${fmtDate(u.createdAt)}</td>
       <td>${fmtDate(u.lastLogin)}</td>
-      <td><button class="btn-sm" onclick="openUserModal('${u.id}')">View</button></td>
+      <td><button class="btn-sm" onclick="openUserModal('${escapeHtml(u.id)}')">View</button></td>
     </tr>
   `).join('');
 }
@@ -467,12 +484,8 @@ function openUserModal(uid) {
 
   const toggleBtn = document.getElementById('umToggleAdminBtn');
   const isAdmin = u.role === 'admin';
-  const isPermanentOwner = ['malpura09hunter@gmail.com', 'oveshmalpuracyberlab@gmail.com']
-    .includes(String(u.email || '').trim().toLowerCase());
-  toggleBtn.textContent = isPermanentOwner ? 'Permanent Owner Admin' : (isAdmin ? 'Revoke Admin' : 'Make Admin');
+  toggleBtn.textContent = isAdmin ? 'Revoke Admin' : 'Make Admin';
   toggleBtn.className = isAdmin ? 'btn-sm danger' : 'btn-sm';
-  toggleBtn.disabled = isPermanentOwner;
-  toggleBtn.title = isPermanentOwner ? 'Owner accounts cannot be demoted from the dashboard.' : '';
   toggleBtn.onclick = () => toggleAdmin(u.id, isAdmin);
 
   document.getElementById('userModal').classList.add('open');
@@ -480,12 +493,6 @@ function openUserModal(uid) {
 function closeUserModal() { document.getElementById('userModal').classList.remove('open'); }
 
 async function toggleAdmin(uid, currentlyAdmin) {
-  const targetUser = allUsers.find(u => u.id === uid);
-  const targetEmail = String(targetUser?.email || '').trim().toLowerCase();
-  if (['malpura09hunter@gmail.com', 'oveshmalpuracyberlab@gmail.com'].includes(targetEmail)) {
-    alert('This account is a permanent Cyber Labs owner admin and cannot be demoted.');
-    return;
-  }
   if (uid === currentAdminUid && currentlyAdmin) {
     alert("You can't revoke your own admin access from here.");
     return;
@@ -559,8 +566,10 @@ async function sendTermsPolicyEmail() {
 
 async function loadRequests() {
   try {
-    const snap = await db.collection('service_requests').orderBy('createdAt', 'desc').get();
-    allRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const snap = await db.collection('service_requests').get();
+    allRequests = snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => getTimestampMillis(b.createdAt) - getTimestampMillis(a.createdAt));
   } catch (e) {
     console.error('Failed to load requests:', e);
     allRequests = [];
@@ -571,6 +580,7 @@ async function loadRequests() {
   renderRecentRequests();
   renderRequests();
 }
+window.loadRequests = loadRequests;
 
 function renderRecentRequests() {
   const body = document.getElementById('recentRequestsBody');
@@ -584,7 +594,7 @@ function renderRecentRequests() {
       <td>${escapeHtml(r.fullName || '—')}</td>
       <td>${escapeHtml(r.selectedService || '—')}</td>
       <td>${fmtDate(r.createdAt)}</td>
-      <td><span class="status-pill status-${(r.status || 'Pending').replace(/\s/g,'-')}">${escapeHtml(r.status || 'Pending')}</span></td>
+      <td><span class="status-pill status-${escapeHtml((r.status || 'Pending').replace(/\s/g,'-'))}">${escapeHtml(r.status || 'Pending')}</span></td>
     </tr>
   `).join('');
 }
@@ -610,7 +620,7 @@ function renderRequests() {
       <td style="max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(r.projectDescription || '')}">${escapeHtml(r.projectDescription || '—')}</td>
       <td>${fmtDate(r.createdAt)}</td>
       <td>
-        <select class="status-select" onchange="updateStatus('${r.id}', this.value)">
+        <select class="status-select" onchange="updateStatus('${escapeHtml(r.id)}', this.value)">
           ${['Pending','Reviewing','Accepted','In Progress','Completed','Rejected'].map(s =>
             `<option value="${s}" ${(r.status || 'Pending') === s ? 'selected' : ''}>${s}</option>`
           ).join('')}
@@ -622,12 +632,17 @@ function renderRequests() {
 
 async function updateStatus(reqId, newStatus) {
   try {
-    await db.collection('service_requests').doc(reqId).update({ status: newStatus });
+    await db.collection('service_requests').doc(reqId).update({
+      status: newStatus,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedBy: currentAdminUid || ''
+    });
     const r = allRequests.find(x => x.id === reqId);
     if (r) r.status = newStatus;
     document.getElementById('statPending').textContent = allRequests.filter(r => (r.status || 'Pending') === 'Pending').length;
     document.getElementById('statCompleted').textContent = allRequests.filter(r => r.status === 'Completed').length;
     renderRecentRequests();
+    if (typeof window.refreshCmsShopOrders === 'function') window.refreshCmsShopOrders();
   } catch (e) {
     alert(friendlyError(e));
     renderRequests();

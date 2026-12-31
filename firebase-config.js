@@ -10,9 +10,16 @@ const firebaseConfig = {
   appId: "1:744299528984:web:08bce9e624a382856cd46d"
 };
 
-firebase.initializeApp(firebaseConfig);
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
 const auth = firebase.auth();
 const db = firebase.firestore();
+const storage = (typeof firebase.storage === 'function') ? firebase.storage() : null;
+window.auth = auth;
+window.db = db;
+window.storage = storage;
 const googleProvider = new firebase.auth.GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 const microsoftProvider = new firebase.auth.OAuthProvider('microsoft.com');
@@ -34,24 +41,20 @@ async function syncOAuthUserDoc(user, providerLabel) {
 function syncGoogleUserDoc(user){ return syncOAuthUserDoc(user,'google'); }
 function requireAuth(onReady){
   auth.onAuthStateChanged(user=>{
-    if(!user){ window.location.href = window.location.pathname.includes('/admin/') ? 'login.html' : 'login.html'; return; }
+    if(!user){ window.location.href = window.location.pathname.includes('/admin/') ? 'admin.html' : 'login.html'; return; }
     onReady(user);
   });
 }
 async function requireAdmin(onReady,onDenied){
+  const adminLoginUrl = window.location.pathname.includes('/admin/') ? 'admin.html' : '/admin/admin.html';
   auth.onAuthStateChanged(async user=>{
-    if(!user){window.location.href='login.html';return;}
-    try{const adminDoc=await db.collection('admins').doc(user.uid).get();if(!adminDoc.exists){if(onDenied)onDenied(user);else{alert('This account does not have admin access.');auth.signOut();window.location.href='login.html';}return;}onReady(user,adminDoc.data())}catch(err){console.error('Admin check failed:',err);if(onDenied)onDenied(user)}});
+    if(!user){window.location.href=adminLoginUrl;return;}
+    try{const adminDoc=await db.collection('admins').doc(user.uid).get();if(!adminDoc.exists){if(onDenied)onDenied(user);else{alert('This account does not have admin access.');auth.signOut();window.location.href=adminLoginUrl;}return;}onReady(user,adminDoc.data())}catch(err){console.error('Admin check failed:',err);if(onDenied)onDenied(user)}});
 }
 function fmtDate(ts){if(!ts)return '—';const d=ts.toDate?ts.toDate():new Date(ts);return d.toLocaleDateString('en-IN',{year:'numeric',month:'short',day:'numeric'});}
 function friendlyError(err){const map={'auth/user-not-found':'No account found with that email.','auth/wrong-password':'Incorrect password. Try again.','auth/invalid-credential':'Incorrect email or password.','auth/email-already-in-use':'An account with that email already exists.','auth/weak-password':'Password should be at least 6 characters.','auth/invalid-email':'Please enter a valid email address.','auth/too-many-requests':'Too many attempts. Please wait a moment and try again.','auth/network-request-failed':'Network error — check your connection and try again.','auth/requires-recent-login':'Please log out and log back in, then try this action again.','auth/user-disabled':'This account has been disabled. Contact support.','auth/account-exists-with-different-credential':'An account already exists with this email using a different sign-in method.','auth/popup-blocked':'Your browser blocked the sign-in popup — trying an alternate method.','auth/unauthorized-domain':'This domain is not authorized for Google Sign-In. Contact the site owner.','permission-denied':'You don\'t have permission to do that.','unavailable':'Service temporarily unavailable — check your connection and try again.','deadline-exceeded':'The request timed out. Please try again.'};return map[err.code]||err.message||'Something went wrong. Please try again.';}
 
-if(location.pathname.startsWith('/oveshcloud')){
-  const s=document.createElement('script');
-  s.src='/oveshcloud/hero-security.js?v=20260821';
-  s.defer=true;
-  document.head.appendChild(s);
-}
+/* Removed stale dynamic loader for a script that is not in this release. */
 
 /* Safe compatibility nodes + birthday removal. */
 (function(){

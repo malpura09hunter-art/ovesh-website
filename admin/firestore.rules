@@ -7,25 +7,13 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isOwnerAdminEmail() {
-      return isSignedIn()
-        && request.auth.token.email_verified == true
-        && request.auth.token.email in [
-          'malpura09hunter@gmail.com',
-          'oveshmalpuracyberlab@gmail.com'
-        ];
-    }
-
     function isAdmin() {
       return isSignedIn()
-        && (
-          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-          || isOwnerAdminEmail()
-        );
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
     function isOwner(uid) {
-      return isSignedIn() && request.auth.uid == uid;
+      return isSignedIn() && uid is string && request.auth.uid == uid;
     }
 
     match /users/{uid} {
@@ -36,37 +24,191 @@ service cloud.firestore {
     }
 
     match /admins/{uid} {
-      // Owners can bootstrap only their own admin record after email verification.
-      // Existing admins can manage other admin records from the Cyber Labs console.
-      allow read: if isAdmin();
-      allow create: if isAdmin() && (
-        request.auth.uid == uid
-          && isOwnerAdminEmail()
-          && request.resource.data.email == request.auth.token.email
-          && request.resource.data.role == 'admin'
-        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
-      allow update, delete: if exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update, delete: if isAdmin();
     }
 
+    // Legacy Shop/order requests are stored separately from the Client Portal
+    // dashboard's camelCase serviceRequests collection.
     match /service_requests/{requestId} {
-      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
-      allow read: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn()
+        && (request.resource.data.uid == request.auth.uid
+            || request.resource.data.userId == request.auth.uid);
+      allow read: if isSignedIn()
+        && (resource.data.uid == request.auth.uid
+            || resource.data.userId == request.auth.uid
+            || isAdmin());
       allow update, delete: if isAdmin();
     }
 
-    // Public catalog reads; only authenticated allowlisted admins can write.
+    // Client Portal requests: clients can create and read only their own.
+    match /serviceRequests/{requestId} {
+      allow create: if isSignedIn()
+        && request.resource.data.clientUid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if isSignedIn()
+        && (resource.data.clientUid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    match /clientMessages/{messageId} {
+      allow create: if isSignedIn()
+        && request.resource.data.clientUid == request.auth.uid
+        && request.resource.data.sender == 'client'
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 5000
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() <= 160
+        && request.resource.data.readByAdmin == false;
+      allow read: if isSignedIn()
+        && (resource.data.clientUid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    match /clientFiles/{fileId} {
+      allow read: if isSignedIn()
+        && (resource.data.clientUid == request.auth.uid || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /clientProjects/{projectId} {
+      allow read: if isSignedIn()
+        && (resource.data.clientUid == request.auth.uid || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /invoices/{invoiceId} {
+      allow read: if isSignedIn()
+        && (resource.data.clientUid == request.auth.uid || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /shopAgreements/{agreementId} {
+      allow read: if isSignedIn()
+        && (resource.data.clientUid == request.auth.uid || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /agreements/{agreementId} {
+      allow read: if isSignedIn()
+        && (resource.data.clientUid == request.auth.uid || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    // The public portfolio uses projects without clientUid. Documents that
+    // contain clientUid are private to that client and admins.
+    match /projects/{projectId} {
+      allow read: if isAdmin()
+        || !('clientUid' in resource.data)
+        || (isSignedIn() && resource.data.clientUid == request.auth.uid);
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Public catalogue and CMS content; only admins may modify it.
     match /shop_products/{productId} {
       allow read: if true;
       allow create, update, delete: if isAdmin();
     }
-
-    // Public Services page reads; only authenticated allowlisted admins can write.
     match /services/{serviceId} {
       allow read: if true;
       allow create, update, delete: if isAdmin();
     }
+    match /shop_categories/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /shop_coupons/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /shop_reviews/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /blogs/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /faq/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /testimonials/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /media/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /cms/{docId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
 
+    // OV CLOUD's College workspace uses Firebase anonymous authentication.
+    // Every record is scoped to the authenticated Firebase UID in userId.
+    // The owner-only Backblaze storage and client_accounts APIs remain separate.
+    function isCollegeOwner() {
+      return isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+    function isNewCollegeOwner() {
+      return isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /college_subjects/{id} {
+      allow read, delete: if isCollegeOwner();
+      allow create: if isNewCollegeOwner();
+      allow update: if isCollegeOwner() && request.resource.data.userId == request.auth.uid;
+    }
+    match /collegeFiles/{id} {
+      allow read, delete: if isCollegeOwner();
+      allow create: if isNewCollegeOwner();
+      allow update: if isCollegeOwner() && request.resource.data.userId == request.auth.uid;
+    }
+    match /college_activity/{id} {
+      allow read, delete: if isCollegeOwner();
+      allow create: if isNewCollegeOwner();
+      allow update: if false;
+    }
+    match /college_assignments/{id} {
+      allow read, delete: if isCollegeOwner();
+      allow create: if isNewCollegeOwner();
+      allow update: if isCollegeOwner() && request.resource.data.userId == request.auth.uid;
+    }
+    match /college_practicals/{id} {
+      allow read, delete: if isCollegeOwner();
+      allow create: if isNewCollegeOwner();
+      allow update: if isCollegeOwner() && request.resource.data.userId == request.auth.uid;
+    }
+    match /college_notes/{id} {
+      allow read, delete: if isCollegeOwner();
+      allow create: if isNewCollegeOwner();
+      allow update: if isCollegeOwner() && request.resource.data.userId == request.auth.uid;
+    }
+    match /college_projects/{id} {
+      allow read, delete: if isCollegeOwner();
+      allow create: if isNewCollegeOwner();
+      allow update: if isCollegeOwner() && request.resource.data.userId == request.auth.uid;
+    }
+    match /college_presentations/{id} {
+      allow read, delete: if isCollegeOwner();
+      allow create: if isNewCollegeOwner();
+      allow update: if isCollegeOwner() && request.resource.data.userId == request.auth.uid;
+    }
+    match /college_skills/{id} {
+      allow read, delete: if isCollegeOwner();
+      allow create: if isNewCollegeOwner();
+      allow update: if isCollegeOwner() && request.resource.data.userId == request.auth.uid;
+    }
+    match /college_resources/{id} {
+      allow read, delete: if isCollegeOwner();
+      allow create: if isNewCollegeOwner();
+      allow update: if isCollegeOwner() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // OV CLOUD owner-only Backblaze storage, client account records, sessions,
+    // shares and security events are accessed through authenticated server APIs.
     match /{document=**} {
       allow read, write: if false;
     }

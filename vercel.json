@@ -1,23 +1,43 @@
 {
   "rewrites": [
     {
+      "source": "/api/send-welcome",
+      "destination": "/api/account-mail?handler=welcome"
+    },
+    {
       "source": "/api/send-reset",
       "destination": "/api/account-mail?handler=reset"
     },
     {
-      "source": "/api/send-welcome",
-      "destination": "/api/account-mail?handler=welcome"
+      "source": "/api/shop-country",
+      "destination": "/api/account-mail?handler=country"
+    },
+    {
+      "source": "/api/contact",
+      "destination": "/api/account-mail?handler=contact"
+    },
+    {
+      "source": "/p/dashboard",
+      "destination": "/p/dashboard.html"
+    },
+    {
+      "source": "/p/dashboard/",
+      "destination": "/p/dashboard.html"
+    },
+    {
+      "source": "/p/dashboard.html",
+      "destination": "/p/dashboard.html"
     },
     {
       "source": "/api/oveshcloud-client-admin",
       "destination": "/api/oveshcloud-client-files"
     },
     {
-      "source": "/api/ppc-compile",
-      "destination": "/api/ovesh-compiler-execute?mode=ppc"
+      "source": "/api/verify-reset-token",
+      "destination": "/api/account-mail?handler=reset"
     },
     {
-      "source": "/api/verify-reset-token",
+      "source": "/api/complete-reset",
       "destination": "/api/account-mail?handler=reset"
     },
     {
@@ -43,62 +63,6 @@
     {
       "source": "/shop/",
       "destination": "/shop.html"
-    },
-    {
-      "source": "/styles.css",
-      "destination": "/vitamin-serum/styles.css"
-    },
-    {
-      "source": "/vitaminserum",
-      "destination": "/vitamin-serum/index.html"
-    },
-    {
-      "source": "/vitaminserum/",
-      "destination": "/vitamin-serum/index.html"
-    },
-    {
-      "source": "/vitaminserum/index.html",
-      "destination": "/vitamin-serum/index.html"
-    },
-    {
-      "source": "/vitaminserum/(.*)",
-      "destination": "/vitamin-serum/$1"
-    },
-    {
-      "source": "/formula.html",
-      "destination": "/vitamin-serum/formula.html"
-    },
-    {
-      "source": "/product.html",
-      "destination": "/vitamin-serum/product.html"
-    },
-    {
-      "source": "/science.html",
-      "destination": "/vitamin-serum/science.html"
-    },
-    {
-      "source": "/ingredients.html",
-      "destination": "/vitamin-serum/ingredients.html"
-    },
-    {
-      "source": "/ingredient.html",
-      "destination": "/vitamin-serum/ingredient.html"
-    },
-    {
-      "source": "/routine.html",
-      "destination": "/vitamin-serum/routine.html"
-    },
-    {
-      "source": "/how-it-works.html",
-      "destination": "/vitamin-serum/routine.html"
-    },
-    {
-      "source": "/birthday-edition",
-      "destination": "/birthday-edition/index.html"
-    },
-    {
-      "source": "/birthday-edition/",
-      "destination": "/birthday-edition/index.html"
     },
     {
       "source": "/ovesh/compiler",
@@ -162,11 +126,11 @@
     },
     {
       "source": "/oveshcloud/dashboard",
-      "destination": "/oveshcloud/workspace.html"
+      "destination": "/oveshcloud/index.html"
     },
     {
       "source": "/oveshcloud/workspace",
-      "destination": "/oveshcloud/workspace.html"
+      "destination": "/oveshcloud/index.html"
     },
     {
       "source": "/oveshcloud/college",
@@ -226,6 +190,40 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    },
+    {
+      "source": "/((?!api|oveshcloud|admin|client-|dashboard|login|reset-password|sign-agreement|p/).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://www.gstatic.com https://apis.google.com https://www.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://oveshmalpura.tech; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; frame-src 'self' https://*.googletagmanager.com https://*.firebaseapp.com https://apis.google.com"
+        }
+      ]
+    },
     {
       "source": "/vitaminserum",
       "headers": [

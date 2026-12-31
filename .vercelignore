@@ -1,0 +1,11 @@
+# Internal audit and repair reports — do not deploy
+*.md
+**/*.md
+*.before*
+**/*.before*
+*.before-*
+**/*.before-*
+# Keep README if needed for repo only; exclude all md from deploy
+README.md
+*.md
+*.before-*

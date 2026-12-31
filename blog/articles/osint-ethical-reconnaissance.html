@@ -1,6 +1,133 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OSINT 101: Ethical Reconnaissance Techniques | Ovesh Malpura</title><meta name="description" content="An introduction to responsible open-source intelligence research, verification and privacy safeguards."><meta name="author" content="Ovesh Malpura"><meta name="robots" content="index,follow"><link rel="canonical" href="https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html">
-<meta property="og:type" content="article"><meta property="og:title" content="OSINT 101: Ethical Reconnaissance Techniques | Ovesh Malpura"><meta property="og:description" content="An introduction to responsible open-source intelligence research, verification and privacy safeguards."><meta property="og:url" content="https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html"><meta property="og:image" content="https://oveshmalpura.tech/ovesh-malpura-founder.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="OSINT 101: Ethical Reconnaissance Techniques | Ovesh Malpura"><meta name="twitter:description" content="An introduction to responsible open-source intelligence research, verification and privacy safeguards."><meta name="twitter:image" content="https://oveshmalpura.tech/ovesh-malpura-founder.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"OSINT 101: Ethical Reconnaissance Techniques","description":"An introduction to responsible open-source intelligence research, verification and privacy safeguards.","url":"https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html"},"author":{"@type":"Person","@id":"https://oveshmalpura.tech/#person","name":"Ovesh Malpura","url":"https://oveshmalpura.tech/about-ovesh-malpura.html"},"publisher":{"@type":"Organization","@id":"https://oveshmalpura.tech/#organization","name":"Ovesh Malpura Cyber Labs","url":"https://oveshmalpura.tech/"}}</script>
-<style>:root{color-scheme:dark;--bg:#050b07;--panel:#0b140e;--line:#203b28;--green:#39e66b;--text:#e8f4eb;--muted:#a5b7a9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 Inter,system-ui,sans-serif}.wrap{width:min(820px,calc(100% - 36px));margin:auto}a{color:var(--green)}.top{padding:22px 0;border-bottom:1px solid var(--line)}nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px}nav a{text-decoration:none}.crumb,.meta{color:var(--muted);font-size:13px;margin:30px 0 14px}.tag{color:var(--green);font:12px monospace;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:12px 0}h2{font-size:1.35rem;margin:28px 0 8px}p{color:#c9d8cc;margin:0 0 14px}.intro{font-size:1.12rem;margin:26px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:28px 0}.author{display:flex;gap:14px;align-items:center;margin:30px 0}.author img{width:66px;height:66px;object-fit:cover;border-radius:50%}.author p{font-size:13px;color:var(--muted);margin:0}footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:13px}</style></head><body><div class="wrap"><div class="top"><strong>OVESH MALPURA <span style="color:var(--green)">CYBER LABS</span></strong><nav><a href="/">Home</a><a href="/about-ovesh-malpura.html">Founder Profile</a><a href="/blog/">Blog</a><a href="/services/">Services</a></nav></div><div class="crumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / OSINT 101: Ethical Reconnaissance Techniques</div><header><div class="tag">OSINT</div><h1>OSINT 101: Ethical Reconnaissance Techniques</h1><div class="meta">By <a href="/about-ovesh-malpura.html">Ovesh Malpura</a> · Educational article</div></header><main><p class="intro">Open-source intelligence (OSINT) is the structured collection and analysis of information from publicly available sources. Good OSINT work is scoped, documented and careful about privacy and attribution.</p><section><h2>OSINT fundamentals</h2><p>Write down the purpose, scope, permitted sources and stopping conditions before collecting information. A focused question reduces unnecessary collection.</p></section><section><h2>Practical steps</h2><p>Prefer original public records, official websites, direct statements and source documents. Record access dates and enough context to verify a claim.</p><p>Corroborate important findings with independent sources. Separate direct evidence from interpretation and communicate uncertainty honestly.</p></section><section class="panel"><h2>Key takeaways</h2><p>Do not publish sensitive personal details, attempt unauthorised access, evade privacy controls or harass individuals. Public availability does not automatically make every use appropriate.</p></section><div class="author"><img src="https://oveshmalpura.tech/ovesh-malpura-founder.jpg" alt="Ovesh Malpura, founder of Ovesh Malpura Cyber Labs"><div><strong>Ovesh Malpura</strong><p>Cybersecurity enthusiast, ethical hacker and web developer · Founder of Ovesh Malpura Cyber Labs</p><a href="/about-ovesh-malpura.html">Read the founder profile</a></div></div><p><a href="/blog/">← Back to all articles</a></p></main><footer>© 2026 Ovesh Malpura Cyber Labs · Educational information. Test security controls only on systems you own or are authorised to assess.</footer></div></body></html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-538D3X7N');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="Ovesh Malpura" name="author"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;560;600&amp;display=swap" rel="stylesheet"/>
+<link href="../../favicon.png" rel="icon" type="image/png"/>
+<link href="../../css/main.css" rel="stylesheet"/>
+<title>Ethical OSINT: Responsible Public Research | Ovesh Malpura</title>
+<meta content="Learn a responsible OSINT workflow: define purpose, use lawful public sources, verify claims, document evidence and protect privacy." name="description"/>
+<meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/>
+<meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="googlebot"/>
+<link href="https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Ovesh Malpura Cyber Labs" property="og:site_name"/>
+<meta content="Ethical OSINT: A Responsible Framework for Public-Source Research | Ovesh Malpura Cyber Labs" property="og:title"/>
+<meta content="Learn a responsible OSINT workflow: define purpose, use lawful public sources, verify claims, document evidence and protect privacy." property="og:description"/>
+<meta content="https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html" property="og:url"/>
+<meta content="https://oveshmalpura.tech/ovesh-malpura-founder.jpg" property="og:image"/>
+<meta content="Official imagery of Ovesh Malpura Cyber Labs" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Ethical OSINT: A Responsible Framework for Public-Source Research | Ovesh Malpura Cyber Labs" name="twitter:title"/>
+<meta content="Learn a responsible OSINT workflow: define purpose, use lawful public sources, verify claims, document evidence and protect privacy." name="twitter:description"/>
+<meta content="https://oveshmalpura.tech/ovesh-malpura-founder.jpg" name="twitter:image"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html#article",
+      "mainEntityOfPage": {
+        "@id": "https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html#webpage"
+      },
+      "url": "https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html",
+      "headline": "Ethical OSINT: A Responsible Framework for Public-Source Research",
+      "description": "Learn a responsible OSINT workflow: define purpose, use lawful public sources, verify claims, document evidence and protect privacy.",
+      "image": [
+        "https://oveshmalpura.tech/ovesh-malpura-founder.jpg"
+      ],
+      "author": {
+        "@id": "https://oveshmalpura.tech/#person"
+      },
+      "publisher": {
+        "@id": "https://oveshmalpura.tech/#organization"
+      },
+      "inLanguage": "en-IN",
+      "datePublished": "2026-11-15",
+      "dateModified": "2026-12-30"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html#webpage",
+      "url": "https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html",
+      "name": "Ethical OSINT: A Responsible Framework for Public-Source Research | Ovesh Malpura Cyber Labs",
+      "description": "Learn a responsible OSINT workflow: define purpose, use lawful public sources, verify claims, document evidence and protect privacy.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://oveshmalpura.tech/#website"
+      },
+      "about": {
+        "@id": "https://oveshmalpura.tech/#person"
+      },
+      "publisher": {
+        "@id": "https://oveshmalpura.tech/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://oveshmalpura.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://oveshmalpura.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "OSINT & Ethical Reconnaissance",
+          "item": "https://oveshmalpura.tech/blog/articles/osint-ethical-reconnaissance.html"
+        }
+      ]
+    }
+  ]
+}
+</script><link href="/css/seo-content.css" rel="stylesheet"/><meta property="article:published_time" content="2026-11-15"/>
+<meta property="article:modified_time" content="2026-12-30"/>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-538D3X7N" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site-header">
+<nav class="nav">
+<a class="nav-logo" href="../../index.html"><span>Ovesh Malpura</span> <span class="nav-logo-muted">Cyber Labs</span></a>
+<ul class="nav-links">
+<li><a href="../../about-ovesh-malpura.html">About</a></li>
+
+<li><a href="../index.html">Blog</a></li>
+<li><a href="../../contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<header class="article-header">
+<div class="container-narrow">
+<p class="eyebrow">OSINT</p>
+<h1>Ethical OSINT: A Responsible Framework for Public-Source Research</h1>
+<p class="article-meta">By <a href="../../about-ovesh-malpura.html" style="color:var(--link)">Ovesh Malpura</a> · Educational</p>
+</div>
+</header>
+<article class="article-body"><div class="container-narrow"><p class="lead">Open-source intelligence (OSINT) is the collection and analysis of information from publicly accessible sources. Responsible research is defined by a legitimate purpose, lawful methods, careful verification and respect for privacy.</p><h2>Define the question before collecting information</h2><p>Start with a narrow research question and a reason to answer it. A broad request to “find everything” about a person or organisation is difficult to justify and encourages unnecessary collection. Define the subject, scope, time period, intended use and information that is explicitly out of bounds.</p><h2>Choose sources that fit the purpose</h2><p>Depending on the legitimate question, sources may include official websites, public company filings, published reports, public professional profiles, press releases, public technical documentation and other lawfully accessible material. Prefer original sources over reposts and summaries.</p><h2>Verify before drawing conclusions</h2><p>Search results can be stale. Profiles can be impersonated. A name may refer to several people. A screenshot may lack context. Record the source, publication date, retrieval date and the exact claim it supports. Corroborate important findings with independent sources where possible.</p><h2>Separate facts from inference</h2><p>A report should distinguish directly observed facts, reasonable interpretations and unresolved questions. Do not turn a correlation into proof of identity or intent. If evidence conflicts, explain the conflict rather than choosing the most dramatic explanation.</p><h2>Minimise personal data</h2><p>Collect only what is necessary for the agreed purpose. Avoid sensitive personal details, home addresses, private contact information, family details or information that could enable harassment. Do not publish a person's digital footprint simply because some parts are visible online.</p><h2>Respect legal and technical boundaries</h2><p>Public-source research does not authorise access to private accounts, bypassing authentication, exploiting systems, impersonation, credential collection or social engineering. Do not probe a website or service unless the owner has explicitly authorised that activity. Follow applicable law and platform terms.</p><h2>A responsible OSINT workflow</h2><ol class="content-list"><li>Write down the purpose, authority and intended audience.</li><li>Define the subject and permitted source categories.</li><li>Collect the minimum relevant public information.</li><li>Preserve source references and dates.</li><li>Verify important claims with independent evidence.</li><li>Mark uncertainty and alternative explanations.</li><li>Remove unnecessary personal data from notes and reports.</li><li>Deliver findings securely and explain limitations.</li></ol><h2>What a good report should say</h2><p>A useful report states the question, scope, methods, sources, findings, confidence and limitations. It should not claim that public information proves more than it actually shows. If the available sources cannot answer the question, say so.</p><div class="article-sources"><h2>Further reading</h2><ul><li><a href="https://www.nist.gov/privacy-framework" rel="noopener noreferrer" target="_blank">NIST Privacy Framework</a></li><li><a href="https://www.cisa.gov/secure-our-world" rel="noopener noreferrer" target="_blank">CISA Secure Our World</a></li></ul></div><p class="related-reading">Related reading: <a href="digital-footprint-privacy.html">Your Digital Footprint: How to Review and Reduce Public Exposure</a>, <a href="kali-linux-beginners.html">Kali Linux for Beginners: Safe Setup and Learning Path</a></p>
+<p class="related-cta">For legitimate public-source research with defined privacy boundaries, see the <a href="/services/osint-research/">ethical OSINT service</a>.</p><p style="margin-top:3rem;"><a class="btn btn-secondary" href="../index.html">← All articles</a></p></div></article>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-bottom" style="border:none;padding-top:0;">
+<span>© 2026 Ovesh Malpura Cyber Labs</span>
+<span class="caption">Educational information only</span>
+</div>
+</div>
+</footer>
+</body>
+</html>
