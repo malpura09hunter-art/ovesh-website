@@ -2,7 +2,7 @@
 <ns0:urlset xmlns:ns0="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:ns1="http://www.google.com/schemas/sitemap-image/1.1">
   <ns0:url>
     <ns0:loc>https://oveshmalpura.tech/</ns0:loc>
-    <ns0:lastmod>2026-12-30</ns0:lastmod>
+    <ns0:lastmod>2027-01-01</ns0:lastmod>
     <ns0:changefreq>weekly</ns0:changefreq>
     <ns0:priority>1.0</ns0:priority>
     <ns1:image>
@@ -16,9 +16,14 @@
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://oveshmalpura.tech/about-ovesh-malpura.html</ns0:loc>
-    <ns0:lastmod>2026-12-30</ns0:lastmod>
+    <ns0:lastmod>2027-01-01</ns0:lastmod>
     <ns0:changefreq>monthly</ns0:changefreq>
     <ns0:priority>0.9</ns0:priority>
+    <ns1:image>
+      <ns1:loc>https://oveshmalpura.tech/ovesh-malpura-founder.jpg</ns1:loc>
+      <ns1:title>Ovesh Malpura — Founder of Ovesh Malpura Cyber Labs</ns1:title>
+      <ns1:caption>Portrait of Ovesh Malpura, founder of Ovesh Malpura Cyber Labs in Mumbai, India.</ns1:caption>
+    </ns1:image>
   </ns0:url>
   <ns0:url>
     <ns0:loc>https://oveshmalpura.tech/services/</ns0:loc>
